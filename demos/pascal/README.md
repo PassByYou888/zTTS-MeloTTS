@@ -17,8 +17,14 @@ $env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
 
 - `--auto` 执行 10 项自检：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_melotts`、`synth_melotts`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`。
 - 结果写入 `_1511_ZTTS_MeloTTS_CLI_result.json` 与 `_1511_ZTTS_MeloTTS_CLI_run.log`，WAV 输出到服务 `out_dir`。
-- 实测（2026-12-22，AIBASE5）：`RESULT: 10/10 PASS`，exit 0；证据在 `source-data/demo/`。
+- 实测（2026-12-22，AIBASE5）：`RESULT: 10/10 PASS`，exit 0；合成 6.84 秒 WAV @ 44.1 kHz，synth 11.88 秒，RTF 1.74；证据在 `source-data/demo/`。
+- README 截图 `demos/screenshots/1511_pascal_cli.jpg` 是这次实测输出的终端样式渲染图（内容来自 `_1511_ZTTS_MeloTTS_CLI_run.log`）。
 
 ## 编译
 
 见仓库 `scripts/build_pascal_demo.ps1` 与 `docs/BUILD_AND_RUN.md`。需要 FPC 3.2.2、Z 核心 Pascal 单元与 LingoFuse Pascal 绑定；exe 同级需放 4 个 LingoFuse 原生 DLL（`scripts/fetch_runtime.ps1` 可复制）。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
+powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
+```
