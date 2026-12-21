@@ -33,7 +33,7 @@
 
 ## 3. CPU 可以运行吗？可以，已验证
 
-可以，默认配置就是 CPU（`config/service.json` 的 `device` 为 `cpu`）。在 AIBASE5（Windows x64）实测：
+可以，默认配置就是 CPU（`config/service.json` 的 `device` 为 `cpu`）。在 TestHost-5（Windows x64）实测：
 
 - worker 环境：Python 3.11.18 + `torch 2.6.0`（CPU wheel 亦可；本机安装的是 `2.6.0+cu124`，在 CPU 模式下同样运行）。
 - 自检命令：`python -X utf8 tts_lf_service.py --selftest --engine melotts --text "..."`。
@@ -42,11 +42,11 @@
 
 ## 4. GPU 可以运行吗？可以，已验证
 
-可以。本仓库走 PyTorch，worker 会把 `config/service.json` 里的 `device` 传给 `melo.api.TTS(..., device=...)`；填 `cuda` 或 `cuda:0` 即可使用 NVIDIA GPU。在 AIBASE5（Tesla P40 24GB，CUDA 12.6 驱动，`torch 2.6.0+cu124`）实测：
+可以。本仓库走 PyTorch，worker 会把 `config/service.json` 里的 `device` 传给 `melo.api.TTS(..., device=...)`；填 `cuda` 或 `cuda:0` 即可使用 NVIDIA GPU。在 TestHost-5（独立 NVIDIA GPU，CUDA 12.6 驱动，`torch 2.6.0+cu124`）实测：
 
 - `torch.cuda.is_available()` 为 `True`。
 - 将配置中的 `device` 改为 `cuda` 后执行同一段 28 字自检：`ok=true`，sample_rate 44100，duration_s 3.568，synth_s 7.148，RTF 2.003；同一轮 CPU 对照为 duration_s 3.533，synth_s 8.527，RTF 2.414。
-- P40 属于较老的推理卡，本机单句短文本下 GPU 相对 CPU 只有温和提升，因此**默认仍选 CPU**（兼容性最好、显存占用最低）；有较新 GPU 或批量长文本时再切 `cuda`。
+- NVIDIA GPU 属于较老的推理卡，本机单句短文本下 GPU 相对 CPU 只有温和提升，因此**默认仍选 CPU**（兼容性最好、显存占用最低）；有较新 GPU 或批量长文本时再切 `cuda`。
 - 显存建议至少 4 GB（模型权重约 200 MB + 离线 BERT 约 1.3 GB 文件，实际占用依 batch/文本长度变化）。
 
 切 GPU 的步骤：
@@ -75,7 +75,7 @@ python scripts\download_models.py --hash
 python -m pip install flask requests
 
 # worker venv（Python 3.11）
-C:\Python311\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
+<Python>\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install --upgrade pip
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
@@ -86,13 +86,13 @@ python -X utf8 tts_lf_service.py --engines
 python -X utf8 tts_lf_service.py --selftest --engine melotts
 ```
 
-如果 `C:\Python311` 不存在，把上面的路径替换为本机 Python 3.11 的 `python.exe`。`config/service.json` 里的 `python` 默认指向 `${TTS_LAB_ROOT}\envs\torchbase\Scripts\python.exe`，不需要改路径。
+如果 `<Python>` 不存在，把上面的路径替换为本机 Python 3.11 的 `python.exe`。`config/service.json` 里的 `python` 默认指向 `${TTS_LAB_ROOT}\envs\torchbase\Scripts\python.exe`，不需要改路径。
 
 ## 6. 常见问题
 
 - **`ModuleNotFoundError: No module named 'torch'` 或 `transformers`**：说明 `config/service.json` 指向的 worker Python 没装依赖，检查 `python` 路径并用该解释器执行 `pip install`。
 - **`ModuleNotFoundError: No module named 'flask'`**：这是 HTTP Bridge 的依赖，装到启动 `bridge.py` 的控制进程 Python：`python -m pip install flask requests`。
-- **`Missing deploy\LingoFuse64.dll`**：运行 `powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary`（或把 4 个 DLL 放入 `deploy\`）。
+- **`Missing deploy\LingoFuse64.dll`**：运行 `powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary`（或把 4 个 DLL 放入 `deploy\`）。
 - **模型缺失或校验失败**：运行 `python scripts\download_models.py --check --hash` 定位缺失/异常文件，再 `--hash` 重下；详细说明见 `docs/MODELS.md`。
 - **`torch.cuda.is_available()` 为 False**：确认装的是 `cu124` wheel、驱动正常且 `device` 已改为 `cuda`；CPU 模式不受影响。
 - **端口被占用**：WebUI 默认端口为 8091，HTTP Bridge 默认 8081；可以用 `-WebPort`、`-BridgePort` 或 `serve_web_demo.py --port` 修改（本机 8090 可能被其他 ASR 服务占用）。

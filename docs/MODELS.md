@@ -46,10 +46,10 @@ python scripts\download_models.py --check --hash
 - `[ OK ] bert-base-multilingual-uncased 6 个文件 1.3 GB`
 - `模型完整 2 / 2，缺失文件 0，异常文件 0`
 
-已有模型目录（例如作者机器的 `D:\TTS_Lab`）可以直接把 `TTS_LAB_ROOT` 指向它，再运行 `--check --hash`：
+已有模型目录（例如作者机器的 `<tts-workspace>`）可以直接把 `TTS_LAB_ROOT` 指向它，再运行 `--check --hash`：
 
 ```powershell
-python scripts\download_models.py --dest D:\TTS_Lab --check --hash
+python scripts\download_models.py --dest <tts-workspace> --check --hash
 ```
 
 ## 4. 下载原理与断点续传

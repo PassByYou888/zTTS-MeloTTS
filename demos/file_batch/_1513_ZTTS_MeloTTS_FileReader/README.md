@@ -17,14 +17,14 @@
 
 ```powershell
 cd <仓库目录>
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
 python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
   --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_zh.txt `
-  --out-dir D:\TTS_Lab\out\file_demo_1513 `
+  --out-dir <tts-workspace>\out\file_demo_1513 `
   --title "zTTS-MeloTTS 文件合成演示"
 ```
 
-打开 `D:\TTS_Lab\out\file_demo_1513\report.html` 即可试听与下载。
+打开 `<tts-workspace>\out\file_demo_1513\report.html` 即可试听与下载。
 
 ## 参数
 
@@ -43,7 +43,7 @@ python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py 
 - `report.html`：带播放器与元数据的报告页（无外部依赖，可离线打开）。
 - `manifest.json`：源文件、模式、语音、每段音频路径/时长/耗时/RTF/大小与总耗时。
 
-## 实测（2026-12-22，AIBASE5）
+## 实测（2026-12-22，TestHost-5）
 
 - `sample_zh.txt` 共 3 段：01 8.81 秒 / synth 6.81 秒 / RTF 0.77 / 759.0 KB；02 7.93 秒 / synth 6.51 秒 / RTF 0.82 / 683.0 KB；03 9.14 秒 / synth 7.30 秒 / RTF 0.80 / 787.0 KB。
 - 汇总：3/3 成功，总时长 25.88 秒，平均 RTF 0.80，服务运行 20.6 秒，exit 0。

@@ -16,8 +16,8 @@ zTTS splits every TTS backend into its own downloadable, runnable, independently
 
 ## CPU and GPU
 
-- **CPU: works and is the default.** Set `device` in `config/service.json` to `cpu` (the shipped default) and install the CPU PyTorch wheel. AIBASE5 (Windows x64) self-test: `ok=true`, RTF roughly 0.7–2.5 depending on text length and warm-up.
-- **GPU: works and is verified.** The worker passes `device` into `melo.api.TTS(..., device=...)`; set it to `cuda` or `cuda:0`. On AIBASE5 (Tesla P40 24GB, CUDA 12.6, `torch 2.6.0+cu124`), `torch.cuda.is_available()` is `True`; the same 28-character self-test gave synth 7.148 s / RTF 2.003 on GPU vs synth 8.527 s / RTF 2.414 on CPU. The older P40 gives only a modest short-sentence speedup, so CPU stays the default; newer GPUs or long batches can switch to `cuda`.
+- **CPU: works and is the default.** Set `device` in `config/service.json` to `cpu` (the shipped default) and install the CPU PyTorch wheel. TestHost-5 (Windows x64) self-test: `ok=true`, RTF roughly 0.7–2.5 depending on text length and warm-up.
+- **GPU: works and is verified.** The worker passes `device` into `melo.api.TTS(..., device=...)`; set it to `cuda` or `cuda:0`. On TestHost-5 (独立 NVIDIA GPU, CUDA 12.6, `torch 2.6.0+cu124`), `torch.cuda.is_available()` is `True`; the same 28-character self-test gave synth 7.148 s / RTF 2.003 on GPU vs synth 8.527 s / RTF 2.414 on CPU. The older NVIDIA GPU gives only a modest short-sentence speedup, so CPU stays the default; newer GPUs or long batches can switch to `cuda`.
 - Details, dependency categories and troubleshooting: [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
 
 ## Python dependencies
@@ -65,7 +65,7 @@ python scripts\download_models.py --hash
 python scripts\download_models.py --check --hash
 
 # 2) worker venv (Python 3.11)
-C:\Python311\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
+<Python>\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
 
@@ -77,7 +77,7 @@ python -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，�
 python -m pip install flask requests
 
 # 5) one-command WebUI / service / HTTP bridge
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
 # PC: http://127.0.0.1:8091/   Phone (same Wi-Fi): http://<PC-LAN-IP>:8091/
 # Stop: append -Stop to start_web_demo.ps1
@@ -85,10 +85,10 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\star
 # 6) file batch demo (while service and bridge are running)
 python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
   --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_zh.txt `
-  --out-dir D:\TTS_Lab\out\file_demo_1513 --title "zTTS-MeloTTS 文件合成演示"
+  --out-dir <tts-workspace>\out\file_demo_1513 --title "zTTS-MeloTTS 文件合成演示"
 
 # 7) Pascal demo
-powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --auto
 ```
@@ -110,7 +110,7 @@ flowchart LR
   C --> O["44.1 kHz WAV"]
 ```
 
-## Verified results (2026-12-22, AIBASE5, Windows x64 + Tesla P40 24GB)
+## Verified results (2026-12-22, TestHost-5, Windows x64 + 独立 NVIDIA GPU)
 
 - Pascal CLI `10/10 PASS`, exit 0; 6.84 s WAV @ 44.1 kHz, synth 11.88 s, RTF 1.74.
 - Service self-test CPU: 28 chars, duration 3.533 s, synth 8.527 s, RTF 2.414, `ok=true`.

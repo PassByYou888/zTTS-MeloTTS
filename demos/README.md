@@ -10,8 +10,8 @@ zTTS-MeloTTS 提供 3 个 Demo，统一通过 LingoFuse `TTS` 应用（端点 `i
 ## 一键启动 WebUI（同时启动服务与 HTTP Bridge）
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
 ```
 

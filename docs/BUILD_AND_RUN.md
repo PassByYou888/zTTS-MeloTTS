@@ -4,7 +4,7 @@
 
 ## 已验证环境（L1 运行级）
 
-- 操作系统：Windows x64（Windows 11，AIBASE5，2026-12-22）。
+- 操作系统：Windows x64（Windows 11，TestHost-5，2026-12-22）。
 - 服务控制进程：Python 3.14.7（标准库 + 仓库 `vendor/lingofuse`）；HTTP Bridge 额外使用 Flask 3.1.3 与 requests 2.34.2。
 - MeloTTS worker：Python 3.11.18 虚拟环境，PyTorch 2.6.0（CPU 与 cu124 均实测），`requirements/engine-melotts-py311.txt`；MeloTTS 源码随仓 `engines/MeloTTS/`。
 - Pascal 客户端与 Demo：Lazarus 4.8 / FPC 3.2.2 `x86_64-win64/fpc.exe`。
@@ -25,7 +25,7 @@ python scripts\download_models.py --check --hash
 3. 建 worker 环境（CPU 默认；GPU 见下一节）：
 
 ```powershell
-C:\Python311\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
+<Python>\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
 ```
@@ -49,7 +49,7 @@ C:\Python311\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
 python -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，这是 GPU 自检。"
 ```
 
-返回 JSON 中应有 `"ok": true`。若需恢复 CPU，把 `device` 改回 `cpu` 即可，无需重装依赖。AIBASE5 实测（P40 24GB）：GPU synth 7.148 s / RTF 2.003，CPU 对照 synth 8.527 s / RTF 2.414（同为 28 字）。
+返回 JSON 中应有 `"ok": true`。若需恢复 CPU，把 `device` 改回 `cpu` 即可，无需重装依赖。TestHost-5 实测（独立 NVIDIA GPU）：GPU synth 7.148 s / RTF 2.003，CPU 对照 synth 8.527 s / RTF 2.414（同为 28 字）。
 
 ## 服务端自检与启动
 
@@ -84,8 +84,8 @@ python -X utf8 vendor\lingofuse\bridge.py --endpoint ipc:tts --app TTS --port 80
 一键启动服务 + Bridge + Web 服务器：
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
 ```
 
@@ -101,7 +101,7 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\star
 ```powershell
 python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
   --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_zh.txt `
-  --out-dir D:\TTS_Lab\out\file_demo_1513 --title "zTTS-MeloTTS 文件合成演示"
+  --out-dir <tts-workspace>\out\file_demo_1513 --title "zTTS-MeloTTS 文件合成演示"
 ```
 
 输出 `01_sample_zh.wav`、`02_sample_zh.wav`、`03_sample_zh.wav`、`manifest.json`、`report.html`。其它参数见该目录 `README.md`。
@@ -115,29 +115,29 @@ powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 或手动执行：
 
 ```powershell
-& 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
+& '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
   -Fu"<仓库>\clients\pascal" `
-  -Fu'X:\' `
-  -Fu'X:\LingoFuse\pascal' `
+  -Fu'<core-lib>' `
+  -Fu'<lingofuse-root>\pascal' `
   -FU"<仓库>\Temp\dcu" `
   -o"<仓库>\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe" `
   "<仓库>\demos\pascal\_1511_ZTTS_MeloTTS_CLI\ztTTS_MeloTTS_demo_cli.lpr"
 ```
 
-- 若 Z 系核心 Pascal 单元不在 `X:\`，可改成 `C:\zc\rootlink` 与 `C:\zc\rootlink\LingoFuse\pascal` 等实际挂载路径。
+- 若 Z 系核心 Pascal 单元不在 `<core-lib>`，可改成 `<workspace>\rootlink` 与 `<workspace>\rootlink\LingoFuse\pascal` 等实际挂载路径。
 - 编译输出 exe 的 `Binary\` 目录需存在 4 个 LingoFuse 原生 DLL。
 
 ## 运行 Pascal Demo（1511）
 
 ```powershell
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --auto
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --synth --engine=melotts --text="你好，世界"
 ```
 
 - `--auto`：拉起服务、执行 10 项检查、停止服务；10/10 PASS 时退出码 0。
 - 结果写入 exe 同级的 `_1511_ZTTS_MeloTTS_CLI_result.json` 与 `_1511_ZTTS_MeloTTS_CLI_run.log`，WAV 默认在服务 `out_dir\pascal_melotts_demo.wav`。
-- Demo 通过向上查找父目录或 `TTS_LF_ROOT` 找到仓库根目录的 `tts_lf_service.py`；`TTS_LF_PYTHON` 指定控制进程 Python，未设置时尝试 `C:\Python314\python.exe` 等候选。
+- Demo 通过向上查找父目录或 `TTS_LF_ROOT` 找到仓库根目录的 `tts_lf_service.py`；`TTS_LF_PYTHON` 指定控制进程 Python，未设置时尝试 `<Python>\python.exe` 等候选。
 
 ## 本次交付的实测输出（节选）
 
@@ -146,4 +146,4 @@ $env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
 - CUDA 服务自检（`device=cuda`）：`ok:true`，28 字 duration 3.568 秒、synth 7.148 秒、RTF 2.003。
 - WebUI：`/api/health` `ok=true`；桌面/窄屏真实合成 7.33–7.48 秒 WAV，RTF 0.73–0.93；60 字请求合成 7.832 秒、RTF 1.574。
 - 文件批处理：3/3 段成功，总时长 25.88 秒，平均 RTF 0.80，耗时 20.6 秒。
-- `source-data/download_test.log`：对 `D:\TTS_Lab` 校验 2/2 模型、8/8 文件 SHA256 通过（`check exit=0`）。
+- `source-data/download_test.log`：对 `<tts-workspace>` 校验 2/2 模型、8/8 文件 SHA256 通过（`check exit=0`）。

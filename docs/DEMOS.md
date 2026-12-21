@@ -23,8 +23,8 @@ flowchart LR
 - 常用命令：
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --auto
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --synth --engine=melotts --text="你好，世界"
 ```
@@ -41,15 +41,15 @@ $env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
 - 启动：
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
 ```
 
 - 电脑访问 `http://127.0.0.1:8091/`；手机与电脑在同一局域网时，用浏览器打开脚本打印的 `http://<电脑局域网IP>:8091/`。
 - 停止：在同一条命令末尾加 `-Stop`（或结束 `serve_web_demo.py`、`bridge.py`、`tts_lf_service.py` 进程）。
 - 依赖：HTTP Bridge 需要控制进程 Python 安装 `flask` 和 `requests`；Web 服务器本身只用标准库。
-- 实测（AIBASE5，2026-12-22）：`/api/health` 返回 `ok=true`；桌面端与窄屏页面均成功合成 7.33–7.48 秒 WAV（44.1 kHz），RTF 0.73–0.93，并可在线播放与下载。
+- 实测（TestHost-5，2026-12-22）：`/api/health` 返回 `ok=true`；桌面端与窄屏页面均成功合成 7.33–7.48 秒 WAV（44.1 kHz），RTF 0.73–0.93，并可在线播放与下载。
 - 详细说明：`demos/web/_1512_ZTTS_MeloTTS_WebUI/README.md`。
 
 ## 3. 文本文件批量合成 Demo（1513）
@@ -60,14 +60,14 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\star
 - 启动（需先有服务与 HTTP Bridge，最简单是先运行一次 `start_web_demo.ps1`，或按 `docs/BUILD_AND_RUN.md` 手动启动服务与 Bridge）：
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
 python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
   --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_zh.txt `
-  --out-dir D:\TTS_Lab\out\file_demo_1513
+  --out-dir <tts-workspace>\out\file_demo_1513
 ```
 
 - 常用参数：`--mode paragraph|line`、`--voice ZH`、`--speed 1.0`、`--bridge http://127.0.0.1:8081`、`--title "报告标题"`、`--limit 3`。
-- 实测（AIBASE5，2026-12-22）：3/3 段合成成功，总时长 25.88 秒，服务运行 20.6 秒，平均 RTF 0.80；生成 `01_sample_zh.wav`、`02_sample_zh.wav`、`03_sample_zh.wav`、`manifest.json`、`report.html`。
+- 实测（TestHost-5，2026-12-22）：3/3 段合成成功，总时长 25.88 秒，服务运行 20.6 秒，平均 RTF 0.80；生成 `01_sample_zh.wav`、`02_sample_zh.wav`、`03_sample_zh.wav`、`manifest.json`、`report.html`。
 - 详细说明：`demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md`。
 
 ## 截图资产

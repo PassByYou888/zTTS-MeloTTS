@@ -17,8 +17,8 @@ zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独�
 
 ## CPU 与 GPU 可以运行吗？
 
-- **CPU：可以，默认模式。** `config/service.json` 中 `device` 默认是 `cpu`；只装 CPU 版 PyTorch 即可运行。AIBASE5（Windows x64）实测自检 `ok=true`，RTF 约 0.7–2.5（文本越长、预热后越快）。
-- **GPU：可以，已验证。** worker 把 `device` 传给 `melo.api.TTS(..., device=...)`，填 `cuda` 或 `cuda:0` 即可。AIBASE5（Tesla P40 24GB，CUDA 12.6，`torch 2.6.0+cu124`）实测 `torch.cuda.is_available()=True`；同一段 28 字自检 GPU 为 synth 7.148 秒 / RTF 2.003，CPU 对照为 synth 8.527 秒 / RTF 2.414。P40 较老，单句短文本下 GPU 提升温和，所以默认仍选 CPU；较新 GPU 或长文本可切 `cuda`。
+- **CPU：可以，默认模式。** `config/service.json` 中 `device` 默认是 `cpu`；只装 CPU 版 PyTorch 即可运行。TestHost-5（Windows x64）实测自检 `ok=true`，RTF 约 0.7–2.5（文本越长、预热后越快）。
+- **GPU：可以，已验证。** worker 把 `device` 传给 `melo.api.TTS(..., device=...)`，填 `cuda` 或 `cuda:0` 即可。TestHost-5（独立 NVIDIA GPU，CUDA 12.6，`torch 2.6.0+cu124`）实测 `torch.cuda.is_available()=True`；同一段 28 字自检 GPU 为 synth 7.148 秒 / RTF 2.003，CPU 对照为 synth 8.527 秒 / RTF 2.414。NVIDIA GPU 较老，单句短文本下 GPU 提升温和，所以默认仍选 CPU；较新 GPU 或长文本可切 `cuda`。
 - 详细安装步骤、依赖分类与排错见 [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md)。
 
 ## Python 依赖包说明
@@ -78,12 +78,12 @@ python scripts\download_models.py --hash
 python scripts\download_models.py --check --hash
 ```
 
-如果已有模型（例如作者机器 `D:\TTS_Lab`），可直接把 `TTS_LAB_ROOT` 指向已有数据根后 `--check --hash`。
+如果已有模型（例如作者机器 `<tts-workspace>`），可直接把 `TTS_LAB_ROOT` 指向已有数据根后 `--check --hash`。
 
 ### 3. 准备 worker 的 Python 3.11 环境
 
 ```powershell
-C:\Python311\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
+<Python>\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
 ```
@@ -115,8 +115,8 @@ Bridge 把 HTTP `POST /TTS/tts.synthesize` 转为 LingoFuse Call 发给 App `TTS
 ### 6. 一键启动 WebUI / 手机网页 Demo（同时启动服务 + Bridge + Web）
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
 ```
 
@@ -129,7 +129,7 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\star
 ```powershell
 python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
   --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_zh.txt `
-  --out-dir D:\TTS_Lab\out\file_demo_1513 --title "zTTS-MeloTTS 文件合成演示"
+  --out-dir <tts-workspace>\out\file_demo_1513 --title "zTTS-MeloTTS 文件合成演示"
 ```
 
 打开输出目录的 `report.html` 试听并下载；详见 [`demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md`](demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md)。
@@ -139,16 +139,16 @@ python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py 
 Pascal 端需要 4 个 LingoFuse 原生 DLL（`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`），不随 Git 仓库分发：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ```
 
-编译需要 Lazarus 4.8 / FPC 3.2.2（`C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe`）、Z 系核心库 Pascal 单元（`X:\` 或 `C:\zc\rootlink`）以及 LingoFuse Pascal 绑定（`X:\LingoFuse\pascal` 或 `C:\zc\rootlink\LingoFuse\pascal`）。完整构建说明见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md)。
+编译需要 Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`）、Z 系核心库 Pascal 单元（`<core-lib>` 或 `<workspace>\rootlink`）以及 LingoFuse Pascal 绑定（`<lingofuse-root>\pascal` 或 `<workspace>\rootlink\LingoFuse\pascal`）。完整构建说明见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md)。
 
 ### 9. 运行 Pascal Demo
 
 ```powershell
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'   # 可选：控制进程 Python
+$env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --auto
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --synth --engine=melotts --text="你好，世界"
 ```
@@ -188,14 +188,14 @@ flowchart LR
 - `docs/`：依赖说明、模型说明、Demo 总览、构建运行与 API 文档。
 - `LICENSES/`、`THIRD_PARTY_NOTICES.md`、`LICENSE`：许可证与第三方声明。
 
-## 实测记录（2026-12-22，AIBASE5，Windows x64 + Tesla P40 24GB）
+## 实测记录（2026-12-22，TestHost-5，Windows x64 + 独立 NVIDIA GPU）
 
 - **Pascal Demo 10/10 PASS**：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_melotts`、`synth_melotts`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`；合成 6.84 秒 WAV（44.1 kHz，603,494 B），synth 11.88 秒，RTF 1.74。
 - **服务自检（CPU）**：28 字文本，duration 3.533 秒，synth 8.527 秒，RTF 2.414，`ok=true`。
 - **服务自检（GPU/CUDA）**：同样 28 字，`device=cuda`，duration 3.568 秒，synth 7.148 秒，RTF 2.003，`ok=true`。
 - **WebUI Demo**：`/api/health` 返回 `ok=true`；桌面与窄屏页面真实合成 7.33–7.48 秒 WAV，RTF 0.73–0.93；`/api/synthesize` 60 字长句合成 7.832 秒，RTF 1.574。
 - **文件批处理 Demo**：3/3 段成功，总时长 25.88 秒，平均 RTF 0.80，生成 3 个 WAV、`manifest.json`、`report.html`。
-- **模型校验**：`download_models.py --dest D:\TTS_Lab --check --hash` 返回 2/2 模型完整（`melotts-zh` 2 文件 198.1 MB，`bert-base-multilingual-uncased` 6 文件 1.3 GB）；8/8 文件 ModelScope URL 可达。
+- **模型校验**：`download_models.py --dest <tts-workspace> --check --hash` 返回 2/2 模型完整（`melotts-zh` 2 文件 198.1 MB，`bert-base-multilingual-uncased` 6 文件 1.3 GB）；8/8 文件 ModelScope URL 可达。
 - 证据文件：`source-data/demo/_1511_ZTTS_MeloTTS_CLI_result.json`、`source-data/demo/_1511_ZTTS_MeloTTS_CLI_run.log`、`source-data/demo/pascal_melotts_demo.wav`、`source-data/download_test.log`。
 
 ## 模型与上游
@@ -209,7 +209,7 @@ flowchart LR
 - 仅 Windows x64 上实测；Linux/macOS/ARM 未验证。
 - 仅 MeloTTS 中文（PyTorch）一个后端；不包含其它 TTS 引擎。
 - 桌面没有原生 GUI；提供 Pascal 命令行 Demo、响应式 WebUI（手机/电脑浏览器）与文本文件批量 Demo。
-- 默认 CPU 推理；GPU（CUDA 12.4 wheel + Tesla P40）已实测可用，输出采样的随机性会使个别时长/Rtf 略有波动。
+- 默认 CPU 推理；GPU（CUDA 12.4 wheel + NVIDIA GPU）已实测可用，输出采样的随机性会使个别时长/Rtf 略有波动。
 - 本项目不随 Git 分发模型权重和 LingoFuse 原生 DLL；`engines/MeloTTS` 为随仓上游源码（MIT）。
 
 ## 文档

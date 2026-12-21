@@ -48,7 +48,7 @@
 ```
 
 ```json
-{"ok":true,"data":{"audio_path":"D:\\TTS_Lab\\out\\pascal_melotts_demo.wav","engine":"melotts","voice":"ZH","sample_rate":44100,"duration_s":6.819,"channels":1,"synth_s":10.642,"rtf":1.561,"speaker_id":1,"file_bytes":601446,"text_chars":35,"wall_ms":27583.1}}
+{"ok":true,"data":{"audio_path":"<tts-workspace>\out\pascal_melotts_demo.wav","engine":"melotts","voice":"ZH","sample_rate":44100,"duration_s":6.819,"channels":1,"synth_s":10.642,"rtf":1.561,"speaker_id":1,"file_bytes":601446,"text_chars":35,"wall_ms":27583.1}}
 ```
 
 ## 通过 LingoFuse HTTP Bridge 访问（网页 / 手机 / 文件批量 Demo）
@@ -62,7 +62,7 @@ python -X utf8 vendor\lingofuse\bridge.py --endpoint ipc:tts --app TTS --port 80
 ```
 
 - 语音合成：`POST http://127.0.0.1:8081/TTS/tts.synthesize`
-  - 请求体（JSON）：`{"text":"你好，世界","engine":"melotts","voice":"ZH","speed":1.0}`，可选 `"out":"D:\\TTS_Lab\\out\\demo.wav"`。
+  - 请求体（JSON）：`{"text":"你好，世界","engine":"melotts","voice":"ZH","speed":1.0}`，可选 `"out":"<tts-workspace>\out\demo.wav"`。
   - 返回：`tts.synthesize` 的结果信封（包含 `audio_path`、`duration_s`、`synth_s`、`rtf`、`file_bytes` 等）。
 - 存活检查：`POST http://127.0.0.1:8081/TTS/tts.ping`，请求体 `{}`。
 - 引擎列表：`POST http://127.0.0.1:8081/TTS/tts.list_engines`，请求体 `{}`。

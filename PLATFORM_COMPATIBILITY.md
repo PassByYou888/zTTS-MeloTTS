@@ -9,13 +9,13 @@
 ## 已验证环境（L1）
 
 - **Windows x64 — 服务端**：Python 3.14.7 运行 `tts_lf_service.py --engines`、`--selftest --engine melotts`，返回 `ok: true`；`--engines` 仅 1 个引擎 `melotts`（python_ok=true、model_ok=true）。
-- **Windows x64 — MeloTTS worker（CPU）**：Python 3.11 + PyTorch 2.6.0 + `requirements/engine-melotts-py311.txt`；模型 `melotts-zh` + `bert-base-multilingual-uncased`；44.1 kHz；本轮自检 28 字 duration 3.533 秒、synth 8.527 秒、RTF 2.414；Pascal Demo 合成 6.84 秒、synth 11.88 秒、RTF 1.74（AIBASE5，2026-12-22）。
-- **Windows x64 — MeloTTS worker（GPU）**：`torch 2.6.0+cu124`，Tesla P40 24GB（CUDA 12.6 驱动），`torch.cuda.is_available()=True`；`device=cuda` 时自检 `ok: true`，28 字 duration 3.568 秒、synth 7.148 秒、RTF 2.003（AIBASE5，2026-12-22）。P40 较老，短句提升温和，默认仍为 CPU。
+- **Windows x64 — MeloTTS worker（CPU）**：Python 3.11 + PyTorch 2.6.0 + `requirements/engine-melotts-py311.txt`；模型 `melotts-zh` + `bert-base-multilingual-uncased`；44.1 kHz；本轮自检 28 字 duration 3.533 秒、synth 8.527 秒、RTF 2.414；Pascal Demo 合成 6.84 秒、synth 11.88 秒、RTF 1.74（TestHost-5，2026-12-22）。
+- **Windows x64 — MeloTTS worker（GPU）**：`torch 2.6.0+cu124`，独立 NVIDIA GPU（CUDA 12.6 驱动），`torch.cuda.is_available()=True`；`device=cuda` 时自检 `ok: true`，28 字 duration 3.568 秒、synth 7.148 秒、RTF 2.003（TestHost-5，2026-12-22）。NVIDIA GPU 较老，短句提升温和，默认仍为 CPU。
 - **Windows x64 — Pascal demo（FPC 3.2.2）**：编译 exit 0；`_1511_ZTTS_MeloTTS_CLI.exe --auto` 10/10 PASS，exit 0，覆盖服务拉起/附着、连接、`tts.info`、`tts.list_engines`、`tts.list_voices`、MeloTTS 合成（RIFF/WAVE 校验）、未知引擎错误码、空文本错误码、worker ready、停止服务。证据在 `source-data/demo/`。
 - **Windows x64 — LingoFuse HTTP Bridge**：`vendor/lingofuse/bridge.py`（Flask 3.1.3、requests 2.34.2）监听 8081，`POST /TTS/tts.ping`、`POST /TTS/tts.synthesize` 实测成功；`--timeout 300000` 避免首次加载超时。
 - **Windows x64 — WebUI 1512**：`serve_web_demo.py`（标准库，8091）提供响应式桌面页与窄屏页；`/api/health` 返回 `ok=true`；真实合成 7.33–7.48 秒 WAV（RTF 0.73–0.93），60 字请求合成 7.832 秒（RTF 1.574）；`/audio/<wav>` 支持 Range 206；桌面与窄屏截图已存 `demos/screenshots/`。
 - **Windows x64 — 文件批处理 1513**：`text_file_demo.py` 读取 `sample_zh.txt` 3 段，经 HTTP Bridge 合成 3/3 成功，总时长 25.88 秒，平均 RTF 0.80，生成 3 个 WAV、`manifest.json` 与 `report.html`。
-- **模型下载器**：`download_models.py` 仅用 Python 标准库；对 `D:\TTS_Lab` 执行 `--check --hash` 返回 2/2 模型完整（8/8 文件：`melotts-zh` 2 文件 198.1 MB，`bert-base-multilingual-uncased` 6 文件 1.3 GB）；8/8 文件 ModelScope URL Range 请求返回 HTTP 200/206。
+- **模型下载器**：`download_models.py` 仅用 Python 标准库；对 `<tts-workspace>` 执行 `--check --hash` 返回 2/2 模型完整（8/8 文件：`melotts-zh` 2 文件 198.1 MB，`bert-base-multilingual-uncased` 6 文件 1.3 GB）；8/8 文件 ModelScope URL Range 请求返回 HTTP 200/206。
 
 ## 未验证或明确不支持
 
@@ -31,4 +31,4 @@
 - Worker：Python 3.11 虚拟环境，依赖锁定在 `requirements/engine-melotts-py311.txt`（torch/torchaudio 2.6.0 需先按 CPU 或 CUDA 索引单独安装）；`config/service.json` 的 `python` 指向 `${TTS_LAB_ROOT}/envs/torchbase/Scripts/python.exe`，`repo_dir` 指向 `${REPO_ROOT}/engines/MeloTTS`。
 - 模型文件：`config/models.json` 固定 8 个运行文件的大小与 SHA256，模型源为 `PassByYou888/tts-lf-melotts`（中文模型 prefix 空，BERT prefix `bert-base-multilingual-uncased`）。
 - Pascal Demo：Lazarus 4.8 / FPC 3.2.2，`scripts/build_pascal_demo.ps1` 调用 `fpc.exe -Mdelphi`，链接 `clients/pascal/`、Z 核心库与 LingoFuse Pascal 绑定。
-- 截图规范：真实运行截图 PNG 经 `X:\Z-KB\_tools\png2jpg\png2jpg.exe` 转 JPG（质量 50），尺寸逐一核对，原 PNG 不入库；README 末尾嵌入 JPG 并附说明。
+- 截图规范：真实运行截图 PNG 经 `<docs-kb>\_tools\png2jpg\png2jpg.exe` 转 JPG（质量 50），尺寸逐一核对，原 PNG 不入库；README 末尾嵌入 JPG 并附说明。
