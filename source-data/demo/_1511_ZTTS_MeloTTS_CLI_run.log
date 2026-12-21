@@ -1,0 +1,13 @@
+demo exe dir: U:\zTTS-MeloTTS\demos\pascal\Binary
+service config: python=C:\Python314\python.exe script=U:\zTTS-MeloTTS\tts_lf_service.py
+service search: script found: U:\zTTS-MeloTTS\tts_lf_service.py | python found: C:\Python314\python.exe
+[PASS] service_ready - TTS service ready: zTTS-MeloTTS 0.1.0  app=TTS  default=melotts  engines=1  ready=0  synth=0  fail=0
+[PASS] client_connect - endpoint=ipc:tts
+[PASS] info - zTTS-MeloTTS 0.1.0  app=TTS  default=melotts  engines=1  ready=0  synth=0  fail=0
+[PASS] list_engines - count=1 default=melotts melotts=stopped
+[PASS] list_voices_melotts - count=1 default=ZH
+[PASS] synth_melotts - [melotts voice=ZH] D:\TTS_Lab\out\pascal_melotts_demo.wav  6.82s @44100Hz  synth=10.64s rtf=1.56  file=601446B
+[PASS] error_unknown_engine - code=UNKNOWN_ENGINE msg=unknown engine 'no_such_engine' (known: melotts)
+[PASS] error_empty_text - code=TEXT_EMPTY msg=params.text must be a non-empty string
+[PASS] workers_ready - melotts=ready ready_total=1
+[PASS] service_stopped - service stopped
