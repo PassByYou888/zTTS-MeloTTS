@@ -17,7 +17,7 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 
 - `--auto` 执行 10 项自检：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_melotts`、`synth_melotts`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`。
 - 结果写入 `_1511_ZTTS_MeloTTS_CLI_result.json` 与 `_1511_ZTTS_MeloTTS_CLI_run.log`，WAV 输出到服务 `out_dir`。
-- 实测（2026-12-22，TestHost-5）：`RESULT: 10/10 PASS`，exit 0；合成 6.84 秒 WAV @ 44.1 kHz，synth 11.88 秒，RTF 1.74；证据在 `source-data/demo/`。
+- 实测（2026-12-22，GPU 环境（CUDA））：`RESULT: 10/10 PASS`，exit 0；合成 6.84 秒 WAV @ 44.1 kHz，synth 11.88 秒，RTF 1.74；证据在 `source-data/demo/`。
 - README 截图 `demos/screenshots/1511_pascal_cli.jpg` 是这次实测输出的终端样式渲染图（内容来自 `_1511_ZTTS_MeloTTS_CLI_run.log`）。
 
 ## 编译

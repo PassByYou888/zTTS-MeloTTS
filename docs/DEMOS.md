@@ -49,7 +49,7 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\star
 - 电脑访问 `http://127.0.0.1:8091/`；手机与电脑在同一局域网时，用浏览器打开脚本打印的 `http://<电脑局域网IP>:8091/`。
 - 停止：在同一条命令末尾加 `-Stop`（或结束 `serve_web_demo.py`、`bridge.py`、`tts_lf_service.py` 进程）。
 - 依赖：HTTP Bridge 需要控制进程 Python 安装 `flask` 和 `requests`；Web 服务器本身只用标准库。
-- 实测（TestHost-5，2026-12-22）：`/api/health` 返回 `ok=true`；桌面端与窄屏页面均成功合成 7.33–7.48 秒 WAV（44.1 kHz），RTF 0.73–0.93，并可在线播放与下载。
+- 实测（GPU 环境（CUDA），2026-12-22）：`/api/health` 返回 `ok=true`；桌面端与窄屏页面均成功合成 7.33–7.48 秒 WAV（44.1 kHz），RTF 0.73–0.93，并可在线播放与下载。
 - 详细说明：`demos/web/_1512_ZTTS_MeloTTS_WebUI/README.md`。
 
 ## 3. 文本文件批量合成 Demo（1513）
@@ -67,7 +67,7 @@ python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py 
 ```
 
 - 常用参数：`--mode paragraph|line`、`--voice ZH`、`--speed 1.0`、`--bridge http://127.0.0.1:8081`、`--title "报告标题"`、`--limit 3`。
-- 实测（TestHost-5，2026-12-22）：3/3 段合成成功，总时长 25.88 秒，服务运行 20.6 秒，平均 RTF 0.80；生成 `01_sample_zh.wav`、`02_sample_zh.wav`、`03_sample_zh.wav`、`manifest.json`、`report.html`。
+- 实测（GPU 环境（CUDA），2026-12-22）：3/3 段合成成功，总时长 25.88 秒，服务运行 20.6 秒，平均 RTF 0.80；生成 `01_sample_zh.wav`、`02_sample_zh.wav`、`03_sample_zh.wav`、`manifest.json`、`report.html`。
 - 详细说明：`demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md`。
 
 ## 截图资产

@@ -17,8 +17,8 @@ zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独�
 
 ## CPU 与 GPU 可以运行吗？
 
-- **CPU：可以，默认模式。** `config/service.json` 中 `device` 默认是 `cpu`；只装 CPU 版 PyTorch 即可运行。TestHost-5（Windows x64）实测自检 `ok=true`，RTF 约 0.7–2.5（文本越长、预热后越快）。
-- **GPU：可以，已验证。** worker 把 `device` 传给 `melo.api.TTS(..., device=...)`，填 `cuda` 或 `cuda:0` 即可。TestHost-5（独立 NVIDIA GPU，CUDA 12.6，`torch 2.6.0+cu124`）实测 `torch.cuda.is_available()=True`；同一段 28 字自检 GPU 为 synth 7.148 秒 / RTF 2.003，CPU 对照为 synth 8.527 秒 / RTF 2.414。NVIDIA GPU 较老，单句短文本下 GPU 提升温和，所以默认仍选 CPU；较新 GPU 或长文本可切 `cuda`。
+- **CPU：可以，默认模式。** `config/service.json` 中 `device` 默认是 `cpu`；只装 CPU 版 PyTorch 即可运行。GPU 环境（CUDA，Windows x64）实测自检 `ok=true`，RTF 约 0.7–2.5（文本越长、预热后越快）。
+- **GPU：可以，已验证。** worker 把 `device` 传给 `melo.api.TTS(..., device=...)`，填 `cuda` 或 `cuda:0` 即可。GPU 环境（CUDA，CUDA 12.6，`torch 2.6.0+cu124`）实测 `torch.cuda.is_available()=True`；同一段 28 字自检 GPU 为 synth 7.148 秒 / RTF 2.003，CPU 对照为 synth 8.527 秒 / RTF 2.414。NVIDIA GPU 较老，单句短文本下 GPU 提升温和，所以默认仍选 CPU；较新 GPU 或长文本可切 `cuda`。
 - 详细安装步骤、依赖分类与排错见 [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md)。
 
 ## Python 依赖包说明
@@ -188,7 +188,7 @@ flowchart LR
 - `docs/`：依赖说明、模型说明、Demo 总览、构建运行与 API 文档。
 - `LICENSES/`、`THIRD_PARTY_NOTICES.md`、`LICENSE`：许可证与第三方声明。
 
-## 实测记录（2026-12-22，TestHost-5，Windows x64 + 独立 NVIDIA GPU）
+## 实测记录（2026-12-22，GPU 环境（CUDA），Windows x64 + GPU 环境（CUDA））
 
 - **Pascal Demo 10/10 PASS**：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_melotts`、`synth_melotts`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`；合成 6.84 秒 WAV（44.1 kHz，603,494 B），synth 11.88 秒，RTF 1.74。
 - **服务自检（CPU）**：28 字文本，duration 3.533 秒，synth 8.527 秒，RTF 2.414，`ok=true`。

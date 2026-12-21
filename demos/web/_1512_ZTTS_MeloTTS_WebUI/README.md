@@ -56,7 +56,7 @@ python -X utf8 demos\web\_1512_ZTTS_MeloTTS_WebUI\serve_web_demo.py --port 8091 
 - 手机打不开：确认脚本输出中的局域网 IP 正确、Windows 防火墙允许 Python 入站、手机与电脑在同一网段。
 - 默认端口 8091（不是 8090）是为了避开作者机器上其他 ASR 服务占用的 8090；可自行改端口。
 
-## 实测（2026-12-22，TestHost-5）
+## 实测（2026-12-22，GPU 环境（CUDA））
 
 - `/api/health`：`ok=true`，`bridge_http=200`，`tts.ping` 返回 `pong=true`。
 - `/api/synthesize`：60 字示例文本合成 7.832 秒 WAV @ 44.1 kHz，synth 12.33 秒，RTF 1.574，file_bytes 690,848，返回 `/audio/tts_melotts_20261222_023250_001.wav`。

@@ -16,8 +16,8 @@ zTTS splits every TTS backend into its own downloadable, runnable, independently
 
 ## CPU and GPU
 
-- **CPU: works and is the default.** Set `device` in `config/service.json` to `cpu` (the shipped default) and install the CPU PyTorch wheel. TestHost-5 (Windows x64) self-test: `ok=true`, RTF roughly 0.7–2.5 depending on text length and warm-up.
-- **GPU: works and is verified.** The worker passes `device` into `melo.api.TTS(..., device=...)`; set it to `cuda` or `cuda:0`. On TestHost-5 (独立 NVIDIA GPU, CUDA 12.6, `torch 2.6.0+cu124`), `torch.cuda.is_available()` is `True`; the same 28-character self-test gave synth 7.148 s / RTF 2.003 on GPU vs synth 8.527 s / RTF 2.414 on CPU. The older NVIDIA GPU gives only a modest short-sentence speedup, so CPU stays the default; newer GPUs or long batches can switch to `cuda`.
+- **CPU: works and is the default.** Set `device` in `config/service.json` to `cpu` (the shipped default) and install the CPU PyTorch wheel. GPU 环境（CUDA） (Windows x64) self-test: `ok=true`, RTF roughly 0.7–2.5 depending on text length and warm-up.
+- **GPU: works and is verified.** The worker passes `device` into `melo.api.TTS(..., device=...)`; set it to `cuda` or `cuda:0`. On GPU 环境（CUDA） (GPU 环境（CUDA）, CUDA 12.6, `torch 2.6.0+cu124`), `torch.cuda.is_available()` is `True`; the same 28-character self-test gave synth 7.148 s / RTF 2.003 on GPU vs synth 8.527 s / RTF 2.414 on CPU. The older NVIDIA GPU gives only a modest short-sentence speedup, so CPU stays the default; newer GPUs or long batches can switch to `cuda`.
 - Details, dependency categories and troubleshooting: [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
 
 ## Python dependencies
@@ -110,7 +110,7 @@ flowchart LR
   C --> O["44.1 kHz WAV"]
 ```
 
-## Verified results (2026-12-22, TestHost-5, Windows x64 + 独立 NVIDIA GPU)
+## Verified results (2026-12-22, GPU 环境（CUDA）, Windows x64 + GPU 环境（CUDA）)
 
 - Pascal CLI `10/10 PASS`, exit 0; 6.84 s WAV @ 44.1 kHz, synth 11.88 s, RTF 1.74.
 - Service self-test CPU: 28 chars, duration 3.533 s, synth 8.527 s, RTF 2.414, `ok=true`.

@@ -9,8 +9,8 @@
 ## 已验证环境（L1）
 
 - **Windows x64 — 服务端**：Python 3.14.7 运行 `tts_lf_service.py --engines`、`--selftest --engine melotts`，返回 `ok: true`；`--engines` 仅 1 个引擎 `melotts`（python_ok=true、model_ok=true）。
-- **Windows x64 — MeloTTS worker（CPU）**：Python 3.11 + PyTorch 2.6.0 + `requirements/engine-melotts-py311.txt`；模型 `melotts-zh` + `bert-base-multilingual-uncased`；44.1 kHz；本轮自检 28 字 duration 3.533 秒、synth 8.527 秒、RTF 2.414；Pascal Demo 合成 6.84 秒、synth 11.88 秒、RTF 1.74（TestHost-5，2026-12-22）。
-- **Windows x64 — MeloTTS worker（GPU）**：`torch 2.6.0+cu124`，独立 NVIDIA GPU（CUDA 12.6 驱动），`torch.cuda.is_available()=True`；`device=cuda` 时自检 `ok: true`，28 字 duration 3.568 秒、synth 7.148 秒、RTF 2.003（TestHost-5，2026-12-22）。NVIDIA GPU 较老，短句提升温和，默认仍为 CPU。
+- **Windows x64 — MeloTTS worker（CPU）**：Python 3.11 + PyTorch 2.6.0 + `requirements/engine-melotts-py311.txt`；模型 `melotts-zh` + `bert-base-multilingual-uncased`；44.1 kHz；本轮自检 28 字 duration 3.533 秒、synth 8.527 秒、RTF 2.414；Pascal Demo 合成 6.84 秒、synth 11.88 秒、RTF 1.74（GPU 环境（CUDA），2026-12-22）。
+- **Windows x64 — MeloTTS worker（GPU）**：`torch 2.6.0+cu124`，GPU 环境（CUDA，CUDA 12.6 驱动），`torch.cuda.is_available()=True`；`device=cuda` 时自检 `ok: true`，28 字 duration 3.568 秒、synth 7.148 秒、RTF 2.003（GPU 环境（CUDA），2026-12-22）。NVIDIA GPU 较老，短句提升温和，默认仍为 CPU。
 - **Windows x64 — Pascal demo（FPC 3.2.2）**：编译 exit 0；`_1511_ZTTS_MeloTTS_CLI.exe --auto` 10/10 PASS，exit 0，覆盖服务拉起/附着、连接、`tts.info`、`tts.list_engines`、`tts.list_voices`、MeloTTS 合成（RIFF/WAVE 校验）、未知引擎错误码、空文本错误码、worker ready、停止服务。证据在 `source-data/demo/`。
 - **Windows x64 — LingoFuse HTTP Bridge**：`vendor/lingofuse/bridge.py`（Flask 3.1.3、requests 2.34.2）监听 8081，`POST /TTS/tts.ping`、`POST /TTS/tts.synthesize` 实测成功；`--timeout 300000` 避免首次加载超时。
 - **Windows x64 — WebUI 1512**：`serve_web_demo.py`（标准库，8091）提供响应式桌面页与窄屏页；`/api/health` 返回 `ok=true`；真实合成 7.33–7.48 秒 WAV（RTF 0.73–0.93），60 字请求合成 7.832 秒（RTF 1.574）；`/audio/<wav>` 支持 Range 206；桌面与窄屏截图已存 `demos/screenshots/`。

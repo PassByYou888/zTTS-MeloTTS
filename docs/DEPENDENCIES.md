@@ -33,7 +33,7 @@
 
 ## 3. CPU 可以运行吗？可以，已验证
 
-可以，默认配置就是 CPU（`config/service.json` 的 `device` 为 `cpu`）。在 TestHost-5（Windows x64）实测：
+可以，默认配置就是 CPU（`config/service.json` 的 `device` 为 `cpu`）。在 GPU 环境（CUDA，Windows x64）实测：
 
 - worker 环境：Python 3.11.18 + `torch 2.6.0`（CPU wheel 亦可；本机安装的是 `2.6.0+cu124`，在 CPU 模式下同样运行）。
 - 自检命令：`python -X utf8 tts_lf_service.py --selftest --engine melotts --text "..."`。
@@ -42,7 +42,7 @@
 
 ## 4. GPU 可以运行吗？可以，已验证
 
-可以。本仓库走 PyTorch，worker 会把 `config/service.json` 里的 `device` 传给 `melo.api.TTS(..., device=...)`；填 `cuda` 或 `cuda:0` 即可使用 NVIDIA GPU。在 TestHost-5（独立 NVIDIA GPU，CUDA 12.6 驱动，`torch 2.6.0+cu124`）实测：
+可以。本仓库走 PyTorch，worker 会把 `config/service.json` 里的 `device` 传给 `melo.api.TTS(..., device=...)`；填 `cuda` 或 `cuda:0` 即可使用 NVIDIA GPU。在 GPU 环境（CUDA，`torch 2.6.0+cu124`）实测：
 
 - `torch.cuda.is_available()` 为 `True`。
 - 将配置中的 `device` 改为 `cuda` 后执行同一段 28 字自检：`ok=true`，sample_rate 44100，duration_s 3.568，synth_s 7.148，RTF 2.003；同一轮 CPU 对照为 duration_s 3.533，synth_s 8.527，RTF 2.414。

@@ -4,7 +4,7 @@
 
 ## 已验证环境（L1 运行级）
 
-- 操作系统：Windows x64（Windows 11，TestHost-5，2026-12-22）。
+- 操作系统：Windows x64（Windows 11，GPU 环境（CUDA），2026-12-22）。
 - 服务控制进程：Python 3.14.7（标准库 + 仓库 `vendor/lingofuse`）；HTTP Bridge 额外使用 Flask 3.1.3 与 requests 2.34.2。
 - MeloTTS worker：Python 3.11.18 虚拟环境，PyTorch 2.6.0（CPU 与 cu124 均实测），`requirements/engine-melotts-py311.txt`；MeloTTS 源码随仓 `engines/MeloTTS/`。
 - Pascal 客户端与 Demo：Lazarus 4.8 / FPC 3.2.2 `x86_64-win64/fpc.exe`。
@@ -49,7 +49,7 @@ python scripts\download_models.py --check --hash
 python -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，这是 GPU 自检。"
 ```
 
-返回 JSON 中应有 `"ok": true`。若需恢复 CPU，把 `device` 改回 `cpu` 即可，无需重装依赖。TestHost-5 实测（独立 NVIDIA GPU）：GPU synth 7.148 s / RTF 2.003，CPU 对照 synth 8.527 s / RTF 2.414（同为 28 字）。
+返回 JSON 中应有 `"ok": true`。若需恢复 CPU，把 `device` 改回 `cpu` 即可，无需重装依赖。GPU 环境（CUDA） 实测（GPU 环境（CUDA））：GPU synth 7.148 s / RTF 2.003，CPU 对照 synth 8.527 s / RTF 2.414（同为 28 字）。
 
 ## 服务端自检与启动
 
