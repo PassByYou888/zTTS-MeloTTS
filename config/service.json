@@ -1,0 +1,41 @@
+{
+  "app": "TTS",
+  "endpoint": "ipc:tts",
+  "out_dir": "${TTS_LAB_ROOT}/out",
+  "log_dir": "logs",
+  "default_engine": "melotts",
+  "max_text_chars": 2000,
+  "worker_start_timeout_s": 240,
+  "worker_call_timeout_s": 300,
+  "engines": {
+    "melotts": {
+      "title": "MeloTTS 中文（myshell-ai，PyTorch）— zTTS-MeloTTS 独立版",
+      "upstream": "https://github.com/myshell-ai/MeloTTS",
+      "license": "MIT",
+      "adapter": "melotts",
+      "enabled": true,
+      "python": "${TTS_LAB_ROOT}/envs/torchbase/Scripts/python.exe",
+      "repo_dir": "${REPO_ROOT}/engines/MeloTTS",
+      "model_dir": "${TTS_LAB_ROOT}/models/melotts-zh",
+      "models_root": "${TTS_LAB_ROOT}/models",
+      "bert_multilingual_dir": "${TTS_LAB_ROOT}/models/bert-base-multilingual-uncased",
+      "required_files": [
+        "checkpoint.pth",
+        "config.json"
+      ],
+      "language": "ZH",
+      "languages": [
+        "zh"
+      ],
+      "device": "cpu",
+      "default_voice": "ZH",
+      "voices": [
+        {
+          "id": "ZH",
+          "name": "中文女声（ZH）"
+        }
+      ],
+      "notes": "44.1 kHz；CPU RTF≈1.8（P40 GPU 实测反而更慢，默认 CPU）"
+    }
+  }
+}
