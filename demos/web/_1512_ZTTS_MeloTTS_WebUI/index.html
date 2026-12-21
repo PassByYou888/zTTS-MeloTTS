@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zTTS-MeloTTS · 中文语音工坊</title>
+<style>
+:root {
+  --bg: #07101f;
+  --panel: rgba(16, 30, 54, 0.82);
+  --panel-2: rgba(12, 22, 42, 0.72);
+  --line: rgba(125, 211, 252, 0.16);
+  --text: #f3f7ff;
+  --muted: #93a7c4;
+  --cyan: #38bdf8;
+  --teal: #2dd4bf;
+  --violet: #a78bfa;
+  --amber: #fbbf24;
+  --danger: #fb7185;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  --radius: 24px; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(900px 520px at 8% -8%, rgba(56, 189, 248, 0.22), transparent 62%),
+    radial-gradient(760px 520px at 96% 4%, rgba(167, 139, 250, 0.22), transparent 64%),
+    radial-gradient(700px 520px at 50% 112%, rgba(45, 212, 191, 0.16), transparent 64%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 86%);
+}
+.wrap { width: min(1180px, 100%); margin: 0 auto; padding: 30px 24px 44px; position: relative; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+.brand { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.logo {
+  width: 54px; height: 54px; border-radius: 18px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  background: conic-gradient(from 210deg, #38bdf8, #2dd4bf, #a78bfa, #38bdf8);
+  box-shadow: 0 12px 34px rgba(56, 189, 248, 0.35), inset 0 0 0 1px rgba(255,255,255,0.25);
+  position: relative;
+}
+.logo::after { content: ""; position: absolute; inset: 5px; border-radius: 14px; background: #0b1830; }
+.logo svg { width: 29px; height: 29px; position: relative; z-index: 1; }
+h1 { margin: 0; font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.03em; line-height: 1.1; }
+.subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; letter-spacing: 0.02em; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 9px 13px; border-radius: 999px; font-size: 12px; color: #cfe4ff;
+  border: 1px solid var(--line); background: rgba(8, 18, 35, 0.72); backdrop-filter: blur(10px);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.12); }
+.status.ok .dot { background: var(--teal); box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.14); }
+.status.bad .dot { background: var(--danger); box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.14); }
+.hero {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; margin-bottom: 18px; border-radius: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(120deg, rgba(56, 189, 248, 0.11), rgba(167, 139, 250, 0.10) 55%, rgba(45, 212, 191, 0.08));
+  box-shadow: var(--shadow);
+}
+.hero h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: 0.01em; }
+.hero p { margin: 0; color: #b9c9e2; font-size: 13px; line-height: 1.65; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.pill { font-size: 11px; color: #c7d8f2; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(8, 17, 31, 0.42); padding: 5px 9px; border-radius: 999px; }
+.hero-badge { flex: 0 0 auto; text-align: right; }
+.hero-badge strong { display: block; font-size: 26px; letter-spacing: -0.04em; background: linear-gradient(100deg, #7dd3fc, #5eead4 52%, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-badge span { font-size: 11px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr); gap: 18px; align-items: stretch; }
+.card {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+  background: linear-gradient(180deg, rgba(17, 32, 57, 0.88), rgba(10, 20, 38, 0.88));
+  box-shadow: var(--shadow); backdrop-filter: blur(16px); position: relative; overflow: hidden;
+}
+.card::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(125,211,252,0.5), transparent); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.card-title { margin: 0; font-size: 15px; letter-spacing: 0.03em; display: flex; align-items: center; gap: 9px; }
+.card-title svg { width: 17px; height: 17px; color: var(--cyan); }
+.mini-tag { font-size: 11px; color: var(--muted); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 999px; padding: 4px 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.chip {
+  cursor: pointer; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(15, 28, 50, 0.7); color: #cfe0f8;
+  border-radius: 999px; padding: 6px 11px; font-size: 12px; transition: 0.18s ease;
+}
+.chip:hover { border-color: rgba(56, 189, 248, 0.65); background: rgba(56, 189, 248, 0.12); transform: translateY(-1px); }
+textarea {
+  width: 100%; min-height: 168px; resize: vertical; color: var(--text);
+  border: 1px solid rgba(125, 211, 252, 0.23); border-radius: 16px; padding: 15px 16px;
+  background: rgba(4, 12, 26, 0.66); font: inherit; font-size: 15px; line-height: 1.75;
+  outline: none; transition: 0.18s ease;
+}
+textarea:focus { border-color: rgba(56, 189, 248, 0.78); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.10); }
+.counter { margin-top: 7px; font-size: 11px; color: var(--muted); text-align: right; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.field { border: 1px solid rgba(148, 163, 184, 0.16); background: rgba(8, 17, 32, 0.52); border-radius: 14px; padding: 10px 12px; }
+.field label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 5px; }
+.field select { width: 100%; border: 0; outline: 0; color: var(--text); background: transparent; font: inherit; font-size: 13px; }
+.field select option { color: #0b1830; }
+.field input[type=range] { width: 100%; accent-color: #38bdf8; }
+.speed-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.speed-val { color: #7dd3fc; font-size: 12px; font-variant-numeric: tabular-nums; }
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.btn-primary {
+  flex: 1; cursor: pointer; border: 0; border-radius: 15px; padding: 14px 18px;
+  color: #03121e; font: inherit; font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
+  background: linear-gradient(102deg, #38bdf8, #2dd4bf 54%, #a7f3d0);
+  box-shadow: 0 14px 34px rgba(45, 212, 191, 0.25), inset 0 1px 0 rgba(255,255,255,0.45);
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; transition: 0.18s ease;
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.btn-primary:disabled { opacity: 0.55; cursor: wait; }
+.btn-primary svg { width: 18px; height: 18px; }
+.hint { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 12px; }
+.output { display: flex; flex-direction: column; min-height: 100%; }
+.wave {
+  position: relative; height: 108px; border-radius: 16px; margin-bottom: 14px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.10), rgba(45, 212, 191, 0.04));
+  border: 1px solid rgba(125, 211, 252, 0.15);
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 18px;
+}
+.wave span { flex: 1; max-width: 6px; border-radius: 999px; background: linear-gradient(to top, rgba(45,212,191,0.25), rgba(125,211,252,0.8)); opacity: 0.55; transition: height 0.35s ease, opacity 0.35s ease; }
+.wave.active span { animation: pulse 1s ease-in-out infinite alternate; opacity: 0.95; }
+.wave.done span { opacity: 0.9; }
+@keyframes pulse { from { transform: scaleY(0.55); } to { transform: scaleY(1.12); } }
+.placeholder { color: var(--muted); text-align: center; padding: 28px 12px; }
+.placeholder strong { display: block; color: #cfe4ff; font-size: 14px; margin-bottom: 7px; }
+.placeholder span { font-size: 12px; line-height: 1.6; }
+audio { width: 100%; margin: 2px 0 12px; border-radius: 12px; background: #0a172c; filter: invert(0.92) hue-rotate(180deg); }
+.meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.meta { border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 13px; padding: 10px 12px; background: rgba(6, 15, 29, 0.48); }
+.meta b { display: block; font-size: 15px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.meta span { color: var(--muted); font-size: 11px; }
+.download-row { display: flex; gap: 9px; margin-top: 13px; }
+.btn-ghost { flex: 1; text-align: center; text-decoration: none; color: #d9ecff; border: 1px solid rgba(125, 211, 252, 0.28); background: rgba(56, 189, 248, 0.08); border-radius: 12px; padding: 10px 12px; font-size: 12px; transition: 0.18s ease; }
+.btn-ghost:hover { background: rgba(56, 189, 248, 0.16); border-color: rgba(125, 211, 252, 0.5); }
+.error-box { margin-top: 12px; border: 1px solid rgba(251, 113, 133, 0.36); background: rgba(251, 113, 133, 0.10); color: #ffd3da; border-radius: 13px; padding: 11px 12px; font-size: 12px; line-height: 1.6; display: none; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 18px; padding: 0 4px; color: var(--muted); font-size: 11px; }
+.foot b { color: #c5d7f0; font-weight: 600; }
+@media (max-width: 860px) {
+  .wrap { padding: 22px 15px 32px; }
+  header { align-items: flex-start; flex-direction: column; margin-bottom: 18px; }
+  .status { margin-left: 69px; }
+  .hero { padding: 17px 17px; align-items: flex-start; }
+  .hero-badge { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 18px; border-radius: 21px; }
+  .controls { grid-template-columns: 1fr; }
+  textarea { min-height: 146px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .logo { width: 48px; height: 48px; border-radius: 15px; }
+  .logo::after { inset: 4px; border-radius: 12px; }
+  .status { margin-left: 63px; }
+  h1 { font-size: 24px; }
+  .wave { height: 92px; }
+  .actions { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 7v10"/><path d="M20 10v4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>zTTS MeloTTS</h1>
+        <p class="subtitle">中文语音工坊 · LingoFuse HTTP Bridge 驱动</p>
+      </div>
+    </div>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">正在检测服务…</span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>输入文字，生成清晰自然的中文语音</h2>
+      <p>桌面端与手机端共用这一页。请求经 LingoFuse HTTP Bridge 的 POST /TTS/tts.synthesize 进入 <b>ipc:tts</b>，由 MeloTTS 中文模型在本机完成合成。</p>
+      <div class="pill-row">
+        <span class="pill">MeloTTS 中文 · ZH</span>
+        <span class="pill">44.1 kHz WAV</span>
+        <span class="pill">CPU 推理可用</span>
+        <span class="pill">手机 / 平板 / 电脑</span>
+      </div>
+    </div>
+    <div class="hero-badge"><strong>Bridge → ipc:tts</strong><span>LingoFuse 标准 POST 网页协议</span></div>
+  </section>
+
+  <main class="grid">
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          输入文本
+        </h2>
+        <span class="mini-tag">最多 2000 字</span>
+      </div>
+      <div class="chips">
+        <button class="chip" data-text="你好，欢迎使用 zTTS-MeloTTS。这是通过 LingoFuse HTTP Bridge 驱动的中文语音合成演示。">问候示例</button>
+        <button class="chip" data-text="夜色渐深，城市的灯光像一条温柔的河流。感谢你收听今晚的语音节目。">旁白示例</button>
+        <button class="chip" data-text="您好，您已到达目的地，请带好随身物品，祝您旅途愉快。">提示音示例</button>
+      </div>
+      <textarea id="text" maxlength="2000">你好，欢迎使用 zTTS-MeloTTS。这是通过 LingoFuse HTTP Bridge 驱动的中文语音合成演示。</textarea>
+      <div class="counter"><span id="count">0</span> / 2000</div>
+      <div class="controls">
+        <div class="field">
+          <label for="voice">语音</label>
+          <select id="voice"><option value="ZH">ZH · 中文女声</option></select>
+        </div>
+        <div class="field">
+          <label for="speed">语速</label>
+          <div class="speed-line">
+            <input id="speed" type="range" min="0.5" max="2.0" step="0.05" value="1.0">
+            <span class="speed-val" id="speedVal">1.00×</span>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="synthBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M4 10v4"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>
+          <span id="btnText">开始合成</span>
+        </button>
+      </div>
+      <p class="hint">手机打开方式：与这台电脑连接同一局域网，在手机浏览器访问 <b>http://电脑局域网IP:8091</b>。合成完成后可直接在线播放或下载 WAV。</p>
+    </section>
+
+    <section class="card output">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4"/><path d="M8 18V6"/><path d="M12 15V9"/><path d="M16 18V6"/><path d="M20 14v-4"/></svg>
+          合成结果
+        </h2>
+        <span class="mini-tag" id="engineTag">melotts · ZH</span>
+      </div>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="placeholder" id="placeholder">
+        <strong>等待合成</strong>
+        <span>点击左侧「开始合成」，音频、时长与性能数据会显示在这里。</span>
+      </div>
+      <audio id="audio" controls preload="metadata" style="display:none;"></audio>
+      <div class="meta-grid" id="metaGrid" style="display:none;">
+        <div class="meta"><b id="mDuration">—</b><span>音频时长</span></div>
+        <div class="meta"><b id="mSynth">—</b><span>合成耗时</span></div>
+        <div class="meta"><b id="mRtf">—</b><span>实时率 RTF</span></div>
+        <div class="meta"><b id="mSize">—</b><span>文件大小</span></div>
+      </div>
+      <div class="download-row" id="downloadRow" style="display:none;">
+        <a class="btn-ghost" id="downloadLink" download>下载 WAV</a>
+        <a class="btn-ghost" id="openLink" target="_blank" rel="noopener">新标签打开</a>
+      </div>
+      <div class="error-box" id="errorBox"></div>
+    </section>
+  </main>
+
+  <div class="foot">
+    <span><b>zTTS-MeloTTS</b> · 单后端中文 TTS 服务</span>
+    <span>WebUI 1512 · Pascal CLI 1511 · File Batch 1513</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var textEl = $('text'), countEl = $('count'), speedEl = $('speed'), speedVal = $('speedVal');
+  var btn = $('synthBtn'), btnText = $('btnText');
+  var wave = $('wave'), placeholder = $('placeholder'), audio = $('audio');
+  var metaGrid = $('metaGrid'), downloadRow = $('downloadRow'), errBox = $('errorBox');
+  var statusEl = $('status'), statusText = $('statusText');
+  var loading = false;
+
+  for (var i = 0; i < 44; i++) {
+    var bar = document.createElement('span');
+    var h = 16 + Math.round(58 * Math.abs(Math.sin(i * 0.82) * Math.cos(i * 0.27)));
+    bar.style.height = h + 'px';
+    bar.style.animationDelay = (i * 0.045) + 's';
+    wave.appendChild(bar);
+  }
+  function updateCount() { countEl.textContent = String(textEl.value.length); }
+  textEl.addEventListener('input', updateCount);
+  updateCount();
+  speedEl.addEventListener('input', function () { speedVal.textContent = Number(speedEl.value).toFixed(2) + '×'; });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (chip) {
+    chip.addEventListener('click', function () { textEl.value = chip.getAttribute('data-text') || ''; updateCount(); textEl.focus(); });
+  });
+
+  function setStatus(ok, label) {
+    statusEl.className = 'status ' + (ok ? 'ok' : 'bad');
+    statusText.textContent = label;
+  }
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+  }
+  function clearError() { errBox.style.display = 'none'; errBox.textContent = ''; }
+
+  function fmtBytes(n) {
+    n = Number(n || 0);
+    if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
+    if (n >= 1024) return (n / 1024).toFixed(1) + ' KB';
+    return n + ' B';
+  }
+
+  function synthesize() {
+    if (loading) return;
+    var text = textEl.value.trim();
+    if (!text) { showError('请先输入要合成的文字。'); textEl.focus(); return; }
+    clearError();
+    loading = true;
+    btn.disabled = true;
+    btnText.textContent = '正在合成…';
+    placeholder.querySelector('strong').textContent = 'MeloTTS 正在生成语音';
+    placeholder.querySelector('span').textContent = '首次请求需要加载模型，约 10–30 秒，请稍候…';
+    placeholder.style.display = 'block';
+    audio.style.display = 'none';
+    metaGrid.style.display = 'none';
+    downloadRow.style.display = 'none';
+    wave.classList.remove('done');
+    wave.classList.add('active');
+    fetch('/api/synthesize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ text: text, voice: $('voice').value, speed: Number(speedEl.value) })
+    }).then(function (resp) { return resp.json().then(function (obj) { return { status: resp.status, obj: obj }; }); })
+      .then(function (res) {
+        var obj = res.obj;
+        if (!obj || !obj.ok) {
+          var e = (obj && obj.error) || {};
+          throw new Error((e.code ? '[' + e.code + '] ' : '') + (e.message || '合成失败'));
+        }
+        var d = obj.data || {};
+        audio.src = d.audio_url + '?t=' + Date.now();
+        audio.style.display = 'block';
+        audio.load();
+        $('mDuration').textContent = Number(d.duration_s || 0).toFixed(2) + ' s';
+        $('mSynth').textContent = Number(d.synth_s || 0).toFixed(2) + ' s';
+        $('mRtf').textContent = Number(d.rtf || 0).toFixed(2);
+        $('mSize').textContent = fmtBytes(d.file_bytes);
+        $('downloadLink').href = d.audio_url;
+        $('downloadLink').setAttribute('download', d.audio_name || 'melotts_demo.wav');
+        $('openLink').href = d.audio_url;
+        placeholder.style.display = 'none';
+        metaGrid.style.display = 'grid';
+        downloadRow.style.display = 'flex';
+        wave.classList.remove('active');
+        wave.classList.add('done');
+        setStatus(true, 'LingoFuse Bridge 已连接 · 合成完成');
+      })
+      .catch(function (err) {
+        wave.classList.remove('active', 'done');
+        placeholder.querySelector('strong').textContent = '合成未完成';
+        placeholder.querySelector('span').textContent = '请检查 MeloTTS 服务与 LingoFuse HTTP Bridge 是否已启动。';
+        showError(err && err.message ? err.message : String(err));
+      })
+      .then(function () {
+        loading = false;
+        btn.disabled = false;
+        btnText.textContent = '开始合成';
+      });
+  }
+  btn.addEventListener('click', synthesize);
+
+  function checkHealth() {
+    fetch('/api/health').then(function (r) { return r.json(); }).then(function (h) {
+      if (h && h.ok) setStatus(true, 'LingoFuse Bridge 已连接');
+      else setStatus(false, 'LingoFuse Bridge 未连接');
+    }).catch(function () { setStatus(false, '服务状态未知'); });
+  }
+  checkHealth();
+
+  var qs = new URLSearchParams(window.location.search);
+  if (qs.get('text')) { textEl.value = qs.get('text'); updateCount(); }
+  if (qs.get('speech')) { speedEl.value = qs.get('speech'); speedVal.textContent = Number(speedEl.value).toFixed(2) + '×'; }
+  if (qs.get('autosynth') === '1') {
+    setTimeout(function () { if (qs.get('autotext')) { textEl.value = qs.get('autotext'); updateCount(); } synthesize(); }, 900);
+  }
+})();
+</script>
+</body>
+</html>
