@@ -5,7 +5,7 @@ Purpose: standalone single-backend TTS project for MeloTTS Chinese (myshell-ai, 
 Primary files:
 - tts_lf_service.py: service entry (--info, --engines, --selftest --engine melotts, resident server).
 - src/ttslf/: config.py, engine.py, lfbridge.py, proto.py, workers/melotts.py, workers/worker_main.py.
-- engines/MeloTTS/: vendored upstream MeloTTS source (MIT, 91 files).
+- engines/MeloTTS/: vendored upstream MeloTTS source (MIT, 90 files).
 - config/models.json: 2 models (melotts-zh 2 files 198.1 MB + bert-base-multilingual-uncased 6 files 1.3 GB; sizes and SHA256) from ModelScope PassByYou888/tts-lf-melotts.
 - config/service.json: single engine "melotts"; data root via TTS_LAB_ROOT or <repo>/data; repo_dir=${REPO_ROOT}/engines/MeloTTS.
 - download_models.py / scripts/download_models.py: stdlib model downloader and verifier (--check, --hash, --dest, --force).

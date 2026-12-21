@@ -8,7 +8,7 @@ The zTTS series splits every TTS backend into an independently downloadable, run
 
 - Single-engine Python service: `tts_lf_service.py` exposes App `TTS` (endpoint `ipc:tts`) over LingoFuse and registers only the `melotts` engine.
 - MeloTTS Chinese (PyTorch): female voice `ZH`, 44.1 kHz, CPU inference by default (on Tesla P40 GPU it was slower in earlier tests); offline BERT is mapped to local folders with no HuggingFace network access.
-- Vendored upstream source: `engines/MeloTTS/` (myshell-ai/MeloTTS, MIT, 91 files) ships in Git, so no clone is needed; `melo/text/__init__.py` has a small Windows-friendly lazy BERT import patch for the enabled language.
+- Vendored upstream source: `engines/MeloTTS/` (myshell-ai/MeloTTS, MIT, 90 files) ships in Git, so no clone is needed; `melo/text/__init__.py` has a small Windows-friendly lazy BERT import patch for the enabled language.
 - Standalone model downloader: `download_models.py` (Python standard library only) reads `config/models.json` and downloads 2 model groups with 8 files (MeloTTS Chinese 198.1 MB + `bert-base-multilingual-uncased` 1.3 GB) from `PassByYou888/tts-lf-melotts`, with size verification, SHA256 verification and `.part` resume support.
 - Pascal client and CLI demo: `clients/pascal/` contains the Pascal units; `demos/pascal/_1511_ZTTS_MeloTTS_CLI/ztTTS_MeloTTS_demo_cli.lpr` is copied from `TTSPascal_Demo` and adapted into a 10-check single-backend self-test.
 - Verified on Windows x64: compiled with FPC 3.2.2; `_1511_ZTTS_MeloTTS_CLI.exe --auto` returned 10/10 PASS on AIBASE5; `download_models.py --check --hash` verified 2/2 models complete (8/8 files).

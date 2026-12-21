@@ -4,7 +4,7 @@ zTTS-MeloTTS 自有代码与文档（`tts_lf_service.py`、`src/ttslf/`、`clien
 
 ## 1. 随仓库包含的第三方源码
 
-- **MeloTTS 上游源码 `engines/MeloTTS/`（91 文件）**：来源 https://github.com/myshell-ai/MeloTTS ，Copyright (c) 2024 MyShell.ai，MIT 许可，许可证原文见 `LICENSES/MeloTTS-MIT.txt`。本地修改：`melo/text/__init__.py` 的 `get_bert` 改为按当前语言按需导入 BERT 模块（避免 Windows 上未安装日/韩/法/西依赖时导入失败），仅服务于中文 `ZH` / `ZH_MIX_EN` 路径；其余文件为上游副本。
+- **MeloTTS 上游源码 `engines/MeloTTS/`（90 文件）**：来源 https://github.com/myshell-ai/MeloTTS ，Copyright (c) 2024 MyShell.ai，MIT 许可，许可证原文见 `LICENSES/MeloTTS-MIT.txt`。本地修改：`melo/text/__init__.py` 的 `get_bert` 改为按当前语言按需导入 BERT 模块（避免 Windows 上未安装日/韩/法/西依赖时导入失败），仅服务于中文 `ZH` / `ZH_MIX_EN` 路径；其余文件为上游副本。
 - **LingoFuse Python 绑定 `vendor/lingofuse/`**：来源 LingoFuse 项目（作者 `X:\LingoFuse\py\lingofuse`），许可 MIT（Copyright (c) 2026 老张），仅 Python 源码，供服务进程调用 LingoFuse 原生 DLL；未修改。许可证原文见 `LICENSES/lingofuse-MIT.txt`。
 - **Pascal 侧 LingoFuse 绑定 `clients/pascal/lingofuse_import.pas`、`lingofuse_helper.pas`**：同上，MIT。
 - **Pascal 客户端与 Demo 单元 `clients/pascal/TTS.*.pas` 与 `demos/pascal/_1511_ZTTS_MeloTTS_CLI/ztTTS_MeloTTS_demo_cli.lpr`**：来自本项目的 TTS-LF / TTSPascal_Demo（Apache-2.0，作者），已按单后端 MeloTTS 改编（8 引擎断言改为 10 项单引擎检查，demo 编号 1511）。

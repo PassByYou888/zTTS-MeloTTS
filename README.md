@@ -8,7 +8,7 @@ zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独�
 
 - 单引擎 Python 服务：`tts_lf_service.py` 通过 LingoFuse 暴露 App `TTS`（端点 `ipc:tts`），只注册 `melotts` 一个引擎，模型加载与合成都由 `src/ttslf/workers/melotts.py` 完成。
 - MeloTTS 中文（PyTorch）：中文女声 `ZH`，44.1 kHz；默认 CPU 推理（P40 GPU 实测反而更慢）；离线 BERT 通过本地目录映射，不访问 HuggingFace。
-- 随仓内置上游源码：`engines/MeloTTS/`（myshell-ai/MeloTTS，MIT，91 文件）随 Git 分发，无需联网克隆；仅在 `melo/text/__init__.py` 做了按语言按需导入 BERT 模块的 Windows 兼容精简。
+- 随仓内置上游源码：`engines/MeloTTS/`（myshell-ai/MeloTTS，MIT，90 文件）随 Git 分发，无需联网克隆；仅在 `melo/text/__init__.py` 做了按语言按需导入 BERT 模块的 Windows 兼容精简。
 - 独立模型下载器：`download_models.py`（仅 Python 标准库）按 `config/models.json` 从 `PassByYou888/tts-lf-melotts` 下载 2 组模型共 8 个文件（MeloTTS 中文 198.1 MB + `bert-base-multilingual-uncased` 1.3 GB），支持大小校验、SHA256 校验与 `.part` 断点续传。
 - Pascal 客户端与命令行 Demo：`clients/pascal/` 为客户端单元，`demos/pascal/_1511_ZTTS_MeloTTS_CLI/ztTTS_MeloTTS_demo_cli.lpr` 复制自 `TTSPascal_Demo` 的 Pascal 命令行示例并改编为单后端 10 项自检。
 - 实测验证：Windows x64 上 FPC 3.2.2 编译通过；`_1511_ZTTS_MeloTTS_CLI.exe --auto` 在 AIBASE5 上 10/10 PASS；`download_models.py --check --hash` 2/2 模型完整（8/8 文件）。
