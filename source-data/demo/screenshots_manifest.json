@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-22",
+  "host": "AIBASE5 (Windows x64, Tesla P40 24GB)",
+  "note": "Demo screenshots captured from real runs; PNG converted to quality-50 JPG with X:\\Z-KB\\_tools\\png2jpg\\png2jpg.exe; PNG dimensions checked equal to JPG dimensions; no mouse cursor.",
+  "screenshots": [
+    {"file": "demos/screenshots/1511_pascal_cli.jpg", "width": 1280, "height": 590, "bytes": 58192, "source": "Pascal CLI _1511_ZTTS_MeloTTS_CLI.exe --auto output rendered from _1511_ZTTS_MeloTTS_CLI_run.log (10/10 PASS)"},
+    {"file": "demos/screenshots/1512_webui_desktop.jpg", "width": 1440, "height": 900, "bytes": 63115, "source": "WebUI 1512 desktop, real synthesis via LingoFuse HTTP Bridge: 7.33 s WAV, synth 6.84 s, RTF 0.93"},
+    {"file": "demos/screenshots/1512_webui_mobile.jpg", "width": 500, "height": 1400, "bytes": 53288, "source": "WebUI 1512 narrow/mobile layout, real synthesis: 7.48 s WAV, synth 5.47 s, RTF 0.73"},
+    {"file": "demos/screenshots/1513_file_batch.jpg", "width": 1280, "height": 900, "bytes": 66472, "source": "File Batch 1513 report.html from real run: 3/3 paragraphs, total 25.88 s, avg RTF 0.80"}
+  ]
+}

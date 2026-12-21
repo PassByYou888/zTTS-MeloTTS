@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "data": {
+    "sample_rate": 44100,
+    "duration_s": 3.568,
+    "channels": 1,
+    "synth_s": 7.148,
+    "rtf": 2.003,
+    "speaker_id": 1,
+    "audio_path": "D:\\TTS_Lab\\out\\tts_melotts_20261222_024538_001.wav",
+    "file_bytes": 314726,
+    "engine": "melotts",
+    "voice": "ZH",
+    "speed": 1.0,
+    "text_chars": 28,
+    "wall_ms": 26051.1
+  }
+}
