@@ -86,7 +86,7 @@ melo "Text to read" output.wav --speed 1.5
 **Use a different language:**
 
 ```bash
-melo "text-to-speech 领域近年来发展迅速" zh.wav -l ZH
+melo "Text-to-speech has advanced rapidly in recent years." zh.wav -l ZH
 ```
 
 **Load from a file:**
@@ -187,7 +187,7 @@ from melo.api import TTS
 speed = 1.0
 device = 'cpu' # or cuda:0
 
-text = "我最近在学习machine learning，希望能够在未来的artificial intelligence领域有所建树。"
+text = "I am learning machine learning and hope to contribute to the artificial intelligence field."
 model = TTS(language='ZH', device=device)
 speaker_ids = model.hps.data.spk2id
 
@@ -204,7 +204,7 @@ from melo.api import TTS
 speed = 1.0
 device = 'cpu' # or cuda:0
 
-text = "彼は毎朝ジョギングをして体を健康に保っています。"
+text = "He goes jogging every morning to stay healthy."
 model = TTS(language='JP', device=device)
 speaker_ids = model.hps.data.spk2id
 

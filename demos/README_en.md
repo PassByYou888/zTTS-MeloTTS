@@ -1,6 +1,6 @@
 # Demos
 
-zTTS-MeloTTS ships three runnable demos, all using the LingoFuse `TTS` app (`ipc:tts`) to synthesize 44.1 kHz Chinese speech.
+zTTS-MeloTTS ships three runnable demos, all using the LingoFuse `TTS` app (`ipc:tts`) to synthesize 44.1 kHz speech.
 
 - `pascal/_1511_ZTTS_MeloTTS_CLI/`: Pascal CLI client with a 10-check `--auto` self-test.
 - `web/_1512_ZTTS_MeloTTS_WebUI/`: responsive desktop/mobile web page. It posts to the LingoFuse HTTP Bridge (`POST /TTS/tts.synthesize`), plays the WAV, and offers a download link.
@@ -10,7 +10,7 @@ zTTS-MeloTTS ships three runnable demos, all using the LingoFuse `TTS` app (`ipc
 Start the service, HTTP Bridge, and WebUI in one command:
 
 ```powershell
-$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LAB_ROOT = '<data-root>'
 $env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
 ```

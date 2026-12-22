@@ -39,7 +39,7 @@ Russian
 - [зрелый мужской голос](https://app.myshell.ai/widget/NB7jmm)
 
 Chinese
-- [甜美女声](https://app.myshell.ai/widget/ymeUjm)
-- [青年男声](https://app.myshell.ai/widget/NZnERb)
+- [Sweet female voice](https://app.myshell.ai/widget/ymeUjm)
+- [Young male voice](https://app.myshell.ai/widget/NZnERb)
 
 More can be found at the widget center of [MyShell.ai](https://app.myshell.ai/robot-workshop).

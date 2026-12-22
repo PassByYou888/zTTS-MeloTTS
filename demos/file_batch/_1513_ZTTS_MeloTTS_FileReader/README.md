@@ -1,56 +1,55 @@
-# 1513 — zTTS-MeloTTS 文本文件批量合成 Demo
+# 1513 — zTTS-MeloTTS Text-File Batch Synthesis Demo
 
-## 用途
+## Purpose
 
-读取一个文本文件，逐段调用 LingoFuse HTTP Bridge 合成 MeloTTS 中文语音，输出编号 WAV、`manifest.json` 与一个自包含的 `report.html`（内含每段文字、音频播放器、时长、耗时、RTF、文件大小、下载按钮）。适合旁白稿、字幕稿、提示音批量生成。
+Reads a text file, calls the LingoFuse HTTP Bridge for each segment to synthesize MeloTTS Chinese speech, and writes numbered WAV files, `manifest.json`, and a self-contained `report.html` (including each segment's text, audio player, duration, synthesis time, RTF, file size, and download button). Useful for batch generation of narration, subtitle voice tracks, and prompts.
 
-报告页截图见 `../../screenshots/1513_file_batch.jpg`。
+Report screenshot: `../../screenshots/1513_file_batch.jpg`.
 
-## 文件
+## Files
 
-- `text_file_demo.py`：仅用 Python 标准库；通过 `urllib` 向 `http://127.0.0.1:8081/TTS/tts.synthesize` 发 POST。
-- `sample_zh.txt`：3 段中文示例文本（空行分隔）。
+- `text_file_demo.py`: Python standard library only; sends POST requests to `http://127.0.0.1:8081/TTS/tts.synthesize` via `urllib`.
+- `sample_en.txt`: three English sample paragraphs separated by blank lines.
 
-## 用法
+## Usage
 
-先启动服务和 HTTP Bridge（最简单：运行一次 WebUI 的 `start_web_demo.ps1`，它会同时启动服务、Bridge 和网页；或者按 `docs/BUILD_AND_RUN.md` 手动启动前两个）。
+Start the service and HTTP Bridge first. The easiest way is to run the WebUI `start_web_demo.ps1` once (it starts the service, Bridge, and web server), or start the first two processes manually as described in `docs/BUILD_AND_RUN.md`.
 
 ```powershell
-cd <仓库目录>
-$env:TTS_LAB_ROOT = '<tts-workspace>'
+cd <repository>
+$env:TTS_LAB_ROOT = '<data-root>'
 python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
-  --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_zh.txt `
-  --out-dir <tts-workspace>\out\file_demo_1513 `
-  --title "zTTS-MeloTTS 文件合成演示"
+  --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_en.txt `
+  --out-dir <data-root>\out\file_demo_1513 `
+  --title "zTTS-MeloTTS File Batch Demo"
 ```
 
-打开 `<tts-workspace>\out\file_demo_1513\report.html` 即可试听与下载。
+Open `<data-root>\out\file_demo_1513\report.html` to listen and download.
 
-## 参数
+## Options
 
-- `--file`：必填，输入文本文件；支持 UTF-8（带/不带 BOM）与 GB18030 回退。
-- `--mode paragraph|line`：默认 `paragraph`，按空行分段并把段内换行合并为空格；`line` 表示每个非空行一段。
-- `--bridge`：默认 `http://127.0.0.1:8081`。
-- `--voice`：默认 `ZH`。
-- `--speed`：默认 `1.0`，范围 0.5–2.0。
-- `--title`：报告标题；默认是输入文件名（不含扩展名）。
-- `--out-dir`：输出目录；默认在服务 `out_dir` 下创建 `file_demo_<时间戳>`。
-- `--limit`：最多合成前 N 段，默认 0 表示全部。
+- `--file`: required input text file; supports UTF-8 (with or without BOM) and GB18030 fallback.
+- `--mode paragraph|line`: default `paragraph` splits by blank lines and joins line breaks inside a paragraph with spaces; `line` treats each non-empty line as one segment.
+- `--bridge`: default `http://127.0.0.1:8081`.
+- `--voice`: default `ZH`.
+- `--speed`: default `1.0`, range 0.5-2.0.
+- `--title`: report title; defaults to the input filename without extension.
+- `--out-dir`: output directory; defaults to `file_demo_<timestamp>` under the service `out_dir`.
+- `--limit`: synthesize only the first N segments; default 0 means all.
 
-## 输出
+## Output
 
-- `01_<stem>.wav`、`02_<stem>.wav` …：每段一个 44.1 kHz 单声道 WAV。
-- `report.html`：带播放器与元数据的报告页（无外部依赖，可离线打开）。
-- `manifest.json`：源文件、模式、语音、每段音频路径/时长/耗时/RTF/大小与总耗时。
+- `01_<stem>.wav`, `02_<stem>.wav`, ...: one 44.1 kHz mono WAV per segment.
+- `report.html`: styled report page with audio players and metadata (no external dependencies; opens offline).
+- `manifest.json`: source file, mode, voice, and each segment's audio path, duration, synthesis time, RTF, file size, and total elapsed time.
 
-## 实测（2026-12-22，GPU 环境（CUDA））
+## Verified results
 
-- `sample_zh.txt` 共 3 段：01 8.81 秒 / synth 6.81 秒 / RTF 0.77 / 759.0 KB；02 7.93 秒 / synth 6.51 秒 / RTF 0.82 / 683.0 KB；03 9.14 秒 / synth 7.30 秒 / RTF 0.80 / 787.0 KB。
-- 汇总：3/3 成功，总时长 25.88 秒，平均 RTF 0.80，服务运行 20.6 秒，exit 0。
-- 报告页截图：`demos/screenshots/1513_file_batch.jpg`。
+- The three English sample paragraphs synthesize successfully; the latest per-segment and total metrics are recorded in `source-data/demo/`.
+- Report screenshot: `demos/screenshots/1513_file_batch.jpg`.
 
-## 排错
+## Troubleshooting
 
-- `LingoFuse HTTP Bridge 不可达`：先运行 `powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1`，或手动启动 `tts_lf_service.py` 与 `vendor\lingofuse\bridge.py`。
-- 某段失败会返回非零退出码并在 stderr 打印段号与错误详情；`manifest.json` 只在全部段成功后写入。
-- 长文本耗时会按段累加；首次调用包含模型加载时间，后续段会明显更快。
+- `LingoFuse HTTP Bridge unreachable`: first run `powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1`, or start `tts_lf_service.py` and `vendor\lingofuse\bridge.py` manually.
+- If any segment fails, the program exits with a non-zero code and prints the segment number and error details to stderr; `manifest.json` is written only when all segments succeed.
+- Long text takes time proportional to the number of segments; the first call includes model loading, and later segments are noticeably faster.
