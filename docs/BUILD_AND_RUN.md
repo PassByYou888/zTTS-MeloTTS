@@ -111,6 +111,8 @@ Output: `01_sample_en.wav`, `02_sample_en.wav`, `03_sample_en.wav`, `manifest.js
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ```
 
+> Pascal Make: the .lpi project is generated/corrected by `demos\pascal\pmmake.pms`; build with `pmmake demos\pascal\pmmake.pms --build --mode=Release` (Z core units must be on the global FPC path).
+
 Or run the compiler manually:
 
 ```powershell
