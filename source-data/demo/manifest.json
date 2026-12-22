@@ -1,0 +1,58 @@
+{
+  "tool": "zTTS-MeloTTS File Batch Demo 1513",
+  "source_file": "demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/sample_en.txt",
+  "title": "zTTS-MeloTTS File Batch Report",
+  "mode": "paragraph",
+  "bridge": "http://127.0.0.1:8081",
+  "voice": "ZH",
+  "speed": 1.0,
+  "segments_total": 3,
+  "total_duration_s": 28.513,
+  "total_synth_s": 16.004,
+  "elapsed_s": 16.54,
+  "created_at": "2026-12-22T09:19:44",
+  "segments": [
+    {
+      "index": 1,
+      "text": "Welcome to the zTTS-MeloTTS file batch synthesis demo. Prepare a text file and generate multiple speech segments in one run.",
+      "audio_path": "out/file_demo_1513/01_sample_en.wav",
+      "audio_name": "01_sample_en.wav",
+      "duration_s": 9.144,
+      "synth_s": 4.486,
+      "rtf": 0.491,
+      "sample_rate": 44100,
+      "file_bytes": 806560,
+      "wall_ms": 4487.5,
+      "voice": "ZH",
+      "speaker_id": 1
+    },
+    {
+      "index": 2,
+      "text": "Separate paragraphs with blank lines. The program calls the LingoFuse HTTP Bridge for each segment and creates an HTML report with audio players.",
+      "audio_path": "out/file_demo_1513/02_sample_en.wav",
+      "audio_name": "02_sample_en.wav",
+      "duration_s": 10.027,
+      "synth_s": 5.767,
+      "rtf": 0.575,
+      "sample_rate": 44100,
+      "file_bytes": 884384,
+      "wall_ms": 5768.3,
+      "voice": "ZH",
+      "speaker_id": 1
+    },
+    {
+      "index": 3,
+      "text": "All speech is synthesized locally by the MeloTTS Chinese model at 44.1 kHz. You can listen online or download the WAV files.",
+      "audio_path": "out/file_demo_1513/03_sample_en.wav",
+      "audio_name": "03_sample_en.wav",
+      "duration_s": 9.342,
+      "synth_s": 5.751,
+      "rtf": 0.616,
+      "sample_rate": 44100,
+      "file_bytes": 823968,
+      "wall_ms": 5752.9,
+      "voice": "ZH",
+      "speaker_id": 1
+    }
+  ]
+}

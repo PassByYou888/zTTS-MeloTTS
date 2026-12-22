@@ -1,0 +1,6 @@
+[file-demo] source=<repo>\demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_en.txt mode=paragraph segments=3
+[file-demo] bridge=http://127.0.0.1:8081 out_dir=out\file_demo_1513
+[1/3] OK  01_sample_en.wav    9.14s audio  synth  4.49s  RTF 0.49  787.7 KB
+[2/3] OK  02_sample_en.wav   10.03s audio  synth  5.77s  RTF 0.57  863.7 KB
+[3/3] OK  03_sample_en.wav    9.34s audio  synth  5.75s  RTF 0.62  804.7 KB
+[file-demo] DONE 3/3 segments, report=out\file_demo_1513\report.html, manifest=out\file_demo_1513\manifest.json, elapsed=16.5s

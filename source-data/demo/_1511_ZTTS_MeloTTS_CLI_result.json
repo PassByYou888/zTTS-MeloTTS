@@ -1,1 +1,76 @@
-{"demo":"_1511_ZTTS_MeloTTS_CLI","time":"2026-12-22 01:58:42","endpoint":"ipc:tts","passed":10,"total":10,"ok":true,"checks":[{"name":"service_ready","ok":true,"detail":"TTS service ready: zTTS-MeloTTS 0.1.0  app=TTS  default=melotts  engines=1  ready=0  synth=0  fail=0"},{"name":"client_connect","ok":true,"detail":"endpoint=ipc:tts"},{"name":"info","ok":true,"detail":"zTTS-MeloTTS 0.1.0  app=TTS  default=melotts  engines=1  ready=0  synth=0  fail=0"},{"name":"list_engines","ok":true,"detail":"count=1 default=melotts melotts=stopped"},{"name":"list_voices_melotts","ok":true,"detail":"count=1 default=ZH"},{"name":"synth_melotts","ok":true,"detail":"[melotts voice=ZH] D:\\TTS_Lab\\out\\pascal_melotts_demo.wav  6.82s @44100Hz  synth=10.64s rtf=1.56  file=601446B"},{"name":"error_unknown_engine","ok":true,"detail":"code=UNKNOWN_ENGINE msg=unknown engine 'no_such_engine' (known: melotts)"},{"name":"error_empty_text","ok":true,"detail":"code=TEXT_EMPTY msg=params.text must be a non-empty string"},{"name":"workers_ready","ok":true,"detail":"melotts=ready ready_total=1"},{"name":"service_stopped","ok":true,"detail":"service stopped"}],"synth":[{"ok":true,"engine":"melotts","voice":"ZH","audio_path":"D:\\TTS_Lab\\out\\pascal_melotts_demo.wav","sample_rate":44100,"duration_s":6.819,"synth_s":10.642,"rtf":1.561,"wall_ms":27583.1,"file_bytes":601446,"error_code":"","error_message":""}]}
+{
+  "demo": "_1511_ZTTS_MeloTTS_CLI",
+  "time": "2026-12-22 09:22:35",
+  "endpoint": "ipc:tts",
+  "passed": 10,
+  "total": 10,
+  "ok": true,
+  "checks": [
+    {
+      "name": "service_ready",
+      "ok": true,
+      "detail": "TTS service ready: zTTS-MeloTTS 0.1.0  app=TTS  default=melotts  engines=1  ready=0  synth=0  fail=0"
+    },
+    {
+      "name": "client_connect",
+      "ok": true,
+      "detail": "endpoint=ipc:tts"
+    },
+    {
+      "name": "info",
+      "ok": true,
+      "detail": "zTTS-MeloTTS 0.1.0  app=TTS  default=melotts  engines=1  ready=0  synth=0  fail=0"
+    },
+    {
+      "name": "list_engines",
+      "ok": true,
+      "detail": "count=1 default=melotts melotts=stopped"
+    },
+    {
+      "name": "list_voices_melotts",
+      "ok": true,
+      "detail": "count=1 default=ZH"
+    },
+    {
+      "name": "synth_melotts",
+      "ok": true,
+      "detail": "[melotts voice=ZH] out\\pascal_melotts_demo.wav  7.45s @44100Hz  synth=12.73s rtf=1.71  file=656742B"
+    },
+    {
+      "name": "error_unknown_engine",
+      "ok": true,
+      "detail": "code=UNKNOWN_ENGINE msg=unknown engine 'no_such_engine' (known: melotts)"
+    },
+    {
+      "name": "error_empty_text",
+      "ok": true,
+      "detail": "code=TEXT_EMPTY msg=params.text must be a non-empty string"
+    },
+    {
+      "name": "workers_ready",
+      "ok": true,
+      "detail": "melotts=ready ready_total=1"
+    },
+    {
+      "name": "service_stopped",
+      "ok": true,
+      "detail": "service stopped"
+    }
+  ],
+  "synth": [
+    {
+      "ok": true,
+      "engine": "melotts",
+      "voice": "ZH",
+      "audio_path": "out\\pascal_melotts_demo.wav",
+      "sample_rate": 44100,
+      "duration_s": 7.446,
+      "synth_s": 12.733,
+      "rtf": 1.71,
+      "wall_ms": 31892.5,
+      "file_bytes": 656742,
+      "error_code": "",
+      "error_message": ""
+    }
+  ]
+}

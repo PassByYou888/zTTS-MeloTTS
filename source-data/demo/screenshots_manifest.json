@@ -1,11 +1,39 @@
 {
-  "date": "2026-12-22",
-  "host": "AIBASE5 (Windows x64, Tesla P40 24GB)",
-  "note": "Demo screenshots captured from real runs; PNG converted to quality-50 JPG with X:\\Z-KB\\_tools\\png2jpg\\png2jpg.exe; PNG dimensions checked equal to JPG dimensions; no mouse cursor.",
+  "project": "zTTS-MeloTTS",
+  "generated_at": "2026-12-22T09:24:32",
+  "note": "Demo screenshots captured from real English runs on Windows x64; PNG was converted to quality-50 JPG with a local png2jpg tool; PNG dimensions were checked equal to JPG dimensions; no mouse cursor.",
   "screenshots": [
-    {"file": "demos/screenshots/1511_pascal_cli.jpg", "width": 1280, "height": 590, "bytes": 58192, "source": "Pascal CLI _1511_ZTTS_MeloTTS_CLI.exe --auto output rendered from _1511_ZTTS_MeloTTS_CLI_run.log (10/10 PASS)"},
-    {"file": "demos/screenshots/1512_webui_desktop.jpg", "width": 1440, "height": 900, "bytes": 63115, "source": "WebUI 1512 desktop, real synthesis via LingoFuse HTTP Bridge: 7.33 s WAV, synth 6.84 s, RTF 0.93"},
-    {"file": "demos/screenshots/1512_webui_mobile.jpg", "width": 500, "height": 1400, "bytes": 53288, "source": "WebUI 1512 narrow/mobile layout, real synthesis: 7.48 s WAV, synth 5.47 s, RTF 0.73"},
-    {"file": "demos/screenshots/1513_file_batch.jpg", "width": 1280, "height": 900, "bytes": 66472, "source": "File Batch 1513 report.html from real run: 3/3 paragraphs, total 25.88 s, avg RTF 0.80"}
+    {
+      "file": "demos/screenshots/1511_pascal_cli.jpg",
+      "width": 1280,
+      "height": 590,
+      "bytes": 65198,
+      "sha256": "3ef94882d5d290c0e365b726423640c42a031af76a5705c86e3f8b1ec224138e",
+      "source": "Pascal CLI 1511 --auto real-run output (10/10 PASS, 7.45 s WAV, 44.1 kHz) rendered as a terminal-style page from _1511_ZTTS_MeloTTS_CLI_run.log"
+    },
+    {
+      "file": "demos/screenshots/1512_webui_desktop.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 66771,
+      "sha256": "895787ca31cd02fce5644f16dec88bc54b1cf2b786addd908b3b088909fe0f6d",
+      "source": "WebUI 1512 desktop, real English synthesis via LingoFuse HTTP Bridge: 9.45 s WAV, RTF 0.61, English UI"
+    },
+    {
+      "file": "demos/screenshots/1512_webui_mobile.jpg",
+      "width": 500,
+      "height": 1520,
+      "bytes": 59849,
+      "sha256": "c35ac3b4758c5c52b53322f5b6f1f8c0b30701e78540fd4d0b35f39bab934360",
+      "source": "WebUI 1512 narrow/mobile layout, real English synthesis: 9.28 s WAV, RTF 0.60, English UI"
+    },
+    {
+      "file": "demos/screenshots/1513_file_batch.jpg",
+      "width": 1280,
+      "height": 1040,
+      "bytes": 71769,
+      "sha256": "25777c5dd31faa8e640705f81de8e8582e494e93bdf35ed68f6794ac6275a005",
+      "source": "File Batch 1513 English report.html from real run: 3/3 English paragraphs, total 28.51 s, average RTF 0.56"
+    }
   ]
 }

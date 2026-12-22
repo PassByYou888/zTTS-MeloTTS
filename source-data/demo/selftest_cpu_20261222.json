@@ -2,17 +2,17 @@
   "ok": true,
   "data": {
     "sample_rate": 44100,
-    "duration_s": 3.533,
+    "duration_s": 5.812,
     "channels": 1,
-    "synth_s": 8.527,
-    "rtf": 2.414,
+    "synth_s": 14.717,
+    "rtf": 2.532,
     "speaker_id": 1,
-    "audio_path": "D:\\TTS_Lab\\out\\tts_melotts_20261222_024509_001.wav",
-    "file_bytes": 311654,
+    "audio_path": "out\\tts_melotts_20261222_091402_001.wav",
+    "file_bytes": 512672,
     "engine": "melotts",
     "voice": "ZH",
     "speed": 1.0,
-    "text_chars": 28,
-    "wall_ms": 26708.6
+    "text_chars": 71,
+    "wall_ms": 50639.2
   }
 }

@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "data": {
+    "sample_rate": 44100,
+    "duration_s": 9.325,
+    "channels": 1,
+    "synth_s": 11.799,
+    "rtf": 1.265,
+    "speaker_id": 1,
+    "audio_path": "out\\tts_melotts_20261222_091744_001.wav",
+    "file_bytes": 822548,
+    "engine": "melotts",
+    "voice": "ZH",
+    "speed": 1.0,
+    "text_chars": 112,
+    "wall_ms": 27420.0,
+    "audio_url": "/audio/tts_melotts_20261222_091744_001.wav",
+    "audio_name": "tts_melotts_20261222_091744_001.wav"
+  }
+}

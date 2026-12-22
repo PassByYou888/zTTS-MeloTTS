@@ -1,4 +1,4 @@
-检查根目录: D:\TTS_Lab  (含 SHA256)
-  [ OK ] melotts-zh                       2 个文件  198.1 MB
-  [ OK ] bert-base-multilingual-uncased   6 个文件  1.3 GB
-汇总: 模型完整 2 / 2，缺失文件 0，异常文件 0
+Checking root: <data-root>  (with SHA256)
+  [ OK ] melotts-zh                       2 files  198.1 MB
+  [ OK ] bert-base-multilingual-uncased   6 files  1.3 GB
+Summary: complete models 2 / 2, missing files 0, bad files 0

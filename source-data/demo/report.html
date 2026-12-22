@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zTTS-MeloTTS File Batch Report · zTTS-MeloTTS File Synthesis Report</title>
+<style>
+:root { --bg:#07101f; --panel:rgba(16,30,54,.9); --line:rgba(125,211,252,.17); --text:#f3f7ff; --muted:#94a9c7; --cyan:#38bdf8; --teal:#2dd4bf; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); font-family:"Segoe UI",system-ui,sans-serif;
+  background: radial-gradient(900px 500px at 8% -10%, rgba(56,189,248,.25), transparent 60%),
+              radial-gradient(760px 480px at 96% 0%, rgba(167,139,250,.22), transparent 62%),
+              radial-gradient(700px 500px at 50% 110%, rgba(45,212,191,.16), transparent 62%), var(--bg);
+  -webkit-font-smoothing:antialiased; }
+.wrap { width:min(1020px,100%); margin:0 auto; padding:30px 22px 42px; }
+.hero { border:1px solid var(--line); border-radius:24px; padding:24px 26px; margin-bottom:18px;
+  background:linear-gradient(125deg, rgba(56,189,248,.13), rgba(167,139,250,.11) 55%, rgba(45,212,191,.08));
+  box-shadow:0 24px 70px rgba(0,0,0,.42); display:flex; justify-content:space-between; gap:18px; align-items:flex-end; }
+.kicker { color:#7dd3fc; font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+h1 { margin:0 0 8px; font-size:29px; letter-spacing:-.03em; }
+.sub { margin:0; color:#b9cae3; font-size:13px; line-height:1.7; }
+.summary { display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+.stat { min-width:104px; padding:11px 13px; border-radius:15px; border:1px solid rgba(148,163,184,.18); background:rgba(6,15,29,.45); text-align:right; }
+.stat b { display:block; font-size:20px; letter-spacing:-.02em; color:#dff4ff; font-variant-numeric:tabular-nums; }
+.stat span { color:var(--muted); font-size:11px; }
+.seg { border:1px solid var(--line); border-radius:20px; padding:19px 21px; margin-top:13px;
+  background:linear-gradient(180deg, rgba(18,33,59,.88), rgba(10,20,38,.9)); box-shadow:0 16px 42px rgba(0,0,0,.3); }
+.seg-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.num { width:31px; height:31px; border-radius:10px; display:grid; place-items:center; color:#03121e; font-weight:800; font-size:12px;
+  background:linear-gradient(135deg,#38bdf8,#2dd4bf); box-shadow:0 8px 20px rgba(45,212,191,.25); }
+.seg-title { font-weight:700; font-size:14px; }
+.badge { margin-left:auto; font-size:11px; color:#bcd3ef; border:1px solid rgba(148,163,184,.2); border-radius:999px; padding:4px 9px; background:rgba(8,17,32,.5); }
+.text { margin:0 0 13px; font-size:16px; line-height:1.8; color:#e8f2ff; }
+audio { width:100%; height:40px; margin-bottom:10px; }
+.seg-foot { display:flex; align-items:center; gap:15px; color:var(--muted); font-size:11px; }
+.seg-foot .dl { margin-left:auto; text-decoration:none; color:#d8f3ff; border:1px solid rgba(125,211,252,.3); background:rgba(56,189,248,.09); border-radius:9px; padding:6px 10px; }
+.foot { margin-top:18px; color:var(--muted); font-size:11px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+@media (max-width:640px) { .hero { flex-direction:column; align-items:flex-start; } .summary { justify-content:flex-start; } .badge { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">zTTS-MeloTTS · File Batch Demo 1513</div>
+      <h1>zTTS-MeloTTS File Batch Report</h1>
+      <p class="sub">Source: sample_en.txt · 3 segments · Synthesized via LingoFuse HTTP Bridge POST /TTS/tts.synthesize · Voice ZH</p>
+    </div>
+    <div class="summary">
+      <div class="stat"><b>3</b><span>Segments</span></div>
+      <div class="stat"><b>28.51 s</b><span>Total duration</span></div>
+      <div class="stat"><b>0.56</b><span>Average RTF</span></div>
+    </div>
+  </section>
+
+    <article class="seg">
+      <div class="seg-head">
+        <div class="num">01</div>
+        <div class="seg-title">Segment 01</div>
+        <div class="badge">9.14 s · RTF 0.49 · 787.7 KB</div>
+      </div>
+      <p class="text">Welcome to the zTTS-MeloTTS file batch synthesis demo. Prepare a text file and generate multiple speech segments in one run.</p>
+      <audio controls preload="metadata" src="01_sample_en.wav"></audio>
+      <div class="seg-foot"><span>Synthesis 4.49 s</span><span>01_sample_en.wav</span><a class="dl" href="01_sample_en.wav" download>Download WAV</a></div>
+    </article>
+
+    <article class="seg">
+      <div class="seg-head">
+        <div class="num">02</div>
+        <div class="seg-title">Segment 02</div>
+        <div class="badge">10.03 s · RTF 0.57 · 863.7 KB</div>
+      </div>
+      <p class="text">Separate paragraphs with blank lines. The program calls the LingoFuse HTTP Bridge for each segment and creates an HTML report with audio players.</p>
+      <audio controls preload="metadata" src="02_sample_en.wav"></audio>
+      <div class="seg-foot"><span>Synthesis 5.77 s</span><span>02_sample_en.wav</span><a class="dl" href="02_sample_en.wav" download>Download WAV</a></div>
+    </article>
+
+    <article class="seg">
+      <div class="seg-head">
+        <div class="num">03</div>
+        <div class="seg-title">Segment 03</div>
+        <div class="badge">9.34 s · RTF 0.62 · 804.7 KB</div>
+      </div>
+      <p class="text">All speech is synthesized locally by the MeloTTS Chinese model at 44.1 kHz. You can listen online or download the WAV files.</p>
+      <audio controls preload="metadata" src="03_sample_en.wav"></audio>
+      <div class="seg-foot"><span>Synthesis 5.75 s</span><span>03_sample_en.wav</span><a class="dl" href="03_sample_en.wav" download>Download WAV</a></div>
+    </article>
+  <div class="foot"><span><b>zTTS-MeloTTS</b> · MeloTTS ZH voice · 44.1 kHz WAV</span><span>Service runtime 16.0 s · 2026-12-22 09:19</span></div>
+</div>
+</body>
+</html>
