@@ -1,5 +1,7 @@
 # zTTS-MeloTTS
 
+> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+
 **Standalone single-backend text-to-speech (TTS) project: MeloTTS Chinese (myshell-ai, PyTorch, MIT) + LingoFuse service + Pascal client and CLI demo + responsive WebUI / mobile web demo + text-file batch synthesis demo.**
 
 The zTTS series splits every TTS backend into its own downloadable, runnable, independently published open-source repository. This is project 2 of the series: `zTTS-MeloTTS`. It contains only the MeloTTS Chinese backend and downloads its model weights and offline BERT model from the dedicated ModelScope repository `PassByYou888/tts-lf-melotts`. It does not depend on a multi-engine bundle.
@@ -265,10 +267,12 @@ Classified by source files:
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and an average of 1.5 failed attempts (1 success + 1.5 failed retries = 2.5 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
 
 - Source size: about 464,188 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 5,802,350 input tokens, about 2,320,940 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥115 ($16.18)
-- Claude (Claude Sonnet 5.5/5.6): about ¥247 ($34.81)
-- GPT (GPT-6.2 Sol): about ¥247 ($34.81)
+- Estimated token consumption: about 9,283,760 input tokens, about 3,713,504 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥184 ($25.89)
+- Claude (Claude Sonnet 5.5/5.6): about ¥395 ($55.70)
+- GPT (GPT-6.2 Sol): about ¥395 ($55.70)
