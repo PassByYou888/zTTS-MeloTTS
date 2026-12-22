@@ -9,7 +9,7 @@
   "worker_call_timeout_s": 300,
   "engines": {
     "melotts": {
-      "title": "MeloTTS 中文（myshell-ai，PyTorch）— zTTS-MeloTTS 独立版",
+      "title": "MeloTTS Chinese (myshell-ai, PyTorch) - zTTS-MeloTTS standalone edition",
       "upstream": "https://github.com/myshell-ai/MeloTTS",
       "license": "MIT",
       "adapter": "melotts",
@@ -32,10 +32,10 @@
       "voices": [
         {
           "id": "ZH",
-          "name": "中文女声（ZH）"
+          "name": "Chinese female voice (ZH)"
         }
       ],
-      "notes": "44.1 kHz；CPU RTF≈1.8（P40 GPU 实测反而更慢，默认 CPU）"
+      "notes": "44.1 kHz; CPU is the default; CUDA can be enabled by setting device to cuda"
     }
   }
 }

@@ -5,7 +5,7 @@ unit TTS.Client;
       Client := TTTSClient.Create(TTS_DEFAULT_ENDPOINT, TTS_SERVICE_APP_NAME);
       try
         if Client.Connect then
-          R := Client.Synthesize('你好，世界', 'melotts');
+          R := Client.Synthesize('Hello, world.', 'melotts');
       finally
         Client.Free;
       end;

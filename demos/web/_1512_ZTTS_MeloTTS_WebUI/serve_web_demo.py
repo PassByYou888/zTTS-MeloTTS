@@ -73,11 +73,11 @@ class DemoHandler(BaseHTTPRequestHandler):
     def _read_json(self) -> dict:
         length = int(self.headers.get("Content-Length") or "0")
         if length <= 0 or length > 1024 * 1024:
-            raise ValueError("请求体为空或过大")
+            raise ValueError("Request body is empty or too large")
         raw = self.rfile.read(length)
         obj = json.loads(raw.decode("utf-8"))
         if not isinstance(obj, dict):
-            raise ValueError("请求体必须是 JSON 对象")
+            raise ValueError("Request body must be a JSON object")
         return obj
 
     def _bridge_post(self, api: str, payload: dict, timeout: float = 330.0) -> tuple[int, dict]:
@@ -99,7 +99,7 @@ class DemoHandler(BaseHTTPRequestHandler):
                 obj = {"ok": False, "error": {"code": "BRIDGE_HTTP_%s" % exc.code, "message": text[:500]}}
             return exc.code, obj
         except Exception as exc:
-            return 502, {"ok": False, "error": {"code": "BRIDGE_UNREACHABLE", "message": "LingoFuse HTTP Bridge 未启动或不可达：%s" % exc}}
+            return 502, {"ok": False, "error": {"code": "BRIDGE_UNREACHABLE", "message": "LingoFuse HTTP Bridge is not running or unreachable: %s" % exc}}
 
     # ------------------------------------------------------------------ routes
     def do_GET(self) -> None:  # noqa: N802
@@ -159,7 +159,7 @@ class DemoHandler(BaseHTTPRequestHandler):
             return
         text = str(body.get("text") or "").strip()
         if not text:
-            self._json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": {"code": "TEXT_EMPTY", "message": "请输入要合成的文本"}})
+            self._json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": {"code": "TEXT_EMPTY", "message": "Please enter text to synthesize"}})
             return
         voice = str(body.get("voice") or "ZH").strip() or "ZH"
         try:
@@ -178,7 +178,7 @@ class DemoHandler(BaseHTTPRequestHandler):
         audio_path = str(data.get("audio_path") or "")
         name = _safe_wav_name(os.path.basename(audio_path)) if audio_path else None
         if not name or not (self.out_dir / name).is_file():
-            self._json(HTTPStatus.BAD_GATEWAY, {"ok": False, "error": {"code": "AUDIO_NOT_FOUND", "message": "合成返回但未找到 WAV：%s" % audio_path}})
+            self._json(HTTPStatus.BAD_GATEWAY, {"ok": False, "error": {"code": "AUDIO_NOT_FOUND", "message": "Synthesis returned but WAV was not found: %s" % audio_path}})
             return
         data = dict(data)
         data["audio_url"] = "/audio/" + urllib.parse.quote(name)

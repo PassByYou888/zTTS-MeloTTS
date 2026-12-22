@@ -1,0 +1,5 @@
+Welcome to the zTTS-MeloTTS file batch synthesis demo. Prepare a text file and generate multiple speech segments in one run.
+
+Separate paragraphs with blank lines. The program calls the LingoFuse HTTP Bridge for each segment and creates an HTML report with audio players.
+
+All speech is synthesized locally by the MeloTTS Chinese model at 44.1 kHz. You can listen online or download the WAV files.

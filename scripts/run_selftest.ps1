@@ -2,13 +2,13 @@
 .SYNOPSIS
   In-process self-test for one zTTS-MeloTTS engine (spawns the worker, synthesizes a short sentence, prints JSON result).
 .EXAMPLE
-  powershell -File D:\git\zTTS-MeloTTS\scripts\run_selftest.ps1 -Engine melotts
-  powershell -File D:\git\zTTS-MeloTTS\scripts\run_selftest.ps1 -Engine melotts -Text "你好，世界"
+  powershell -File scripts\run_selftest.ps1 -Engine melotts
+  powershell -File scripts\run_selftest.ps1 -Engine melotts -Text "Hello, world."
 #>
 param(
-    [string]$Python = $(if ($env:TTS_LF_PYTHON) { $env:TTS_LF_PYTHON } else { 'C:\Python314\python.exe' }),
+    [string]$Python = $(if ($env:TTS_LF_PYTHON) { $env:TTS_LF_PYTHON } else { 'python' }),
     [string]$Engine = 'melotts',
-    [string]$Text = '你好，这是 zTTS-MeloTTS 的自检合成。'
+    [string]$Text = 'Hello, this is the zTTS-MeloTTS self-test synthesis.'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

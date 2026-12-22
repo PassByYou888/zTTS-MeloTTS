@@ -4,7 +4,7 @@ program tts_demo_cli;
 
   Usage:
     _1511_ZTTS_MeloTTS_CLI.exe --auto                 run the 10-check single-engine self test (default)
-    _1511_ZTTS_MeloTTS_CLI.exe --synth --engine=melotts --text="你好"
+    _1511_ZTTS_MeloTTS_CLI.exe --synth --engine=melotts --text="Hello, world."
     options: --endpoint=ipc:tts  --keep-service (do not stop a service we start)
 
   Writes Binary\_1511_ZTTS_MeloTTS_CLI_result.json and Binary\_1511_ZTTS_MeloTTS_CLI_run.log.
@@ -343,7 +343,7 @@ begin
   if not HasArg('--voice=', Voice) then
     Voice := '';
   if not HasArg('--text=', Text) or (Text = '') then
-    Text := '你好，这里是 Pascal 通过 LingoFuse 调用 zTTS-MeloTTS 单后端语音服务的合成测试。';
+    Text := 'Hello, this is the Pascal to LingoFuse synthesis test for the zTTS-MeloTTS single-backend speech service.';
   if not HasArg('--out=', OutPath) then
     OutPath := '';
   SingleMode := HasFlag('--synth');

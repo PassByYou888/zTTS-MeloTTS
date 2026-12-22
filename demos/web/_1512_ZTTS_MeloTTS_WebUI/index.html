@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>zTTS-MeloTTS · 中文语音工坊</title>
+<title>zTTS-MeloTTS · Speech Studio</title>
 <style>
 :root {
   --bg: #07101f;
@@ -24,7 +24,7 @@
 html, body { margin: 0; min-height: 100%; }
 body {
   color: var(--text);
-  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   background:
     radial-gradient(900px 520px at 8% -8%, rgba(56, 189, 248, 0.22), transparent 62%),
     radial-gradient(760px 520px at 96% 4%, rgba(167, 139, 250, 0.22), transparent 64%),
@@ -181,24 +181,24 @@ audio { width: 100%; margin: 2px 0 12px; border-radius: 12px; background: #0a172
       </div>
       <div>
         <h1>zTTS MeloTTS</h1>
-        <p class="subtitle">中文语音工坊 · LingoFuse HTTP Bridge 驱动</p>
+        <p class="subtitle">Speech Studio · Powered by LingoFuse HTTP Bridge</p>
       </div>
     </div>
-    <div class="status" id="status"><span class="dot"></span><span id="statusText">正在检测服务…</span></div>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking service...</span></div>
   </header>
 
   <section class="hero">
     <div>
-      <h2>输入文字，生成清晰自然的中文语音</h2>
-      <p>桌面端与手机端共用这一页。请求经 LingoFuse HTTP Bridge 的 POST /TTS/tts.synthesize 进入 <b>ipc:tts</b>，由 MeloTTS 中文模型在本机完成合成。</p>
+      <h2>Type text, generate clear and natural speech</h2>
+      <p>The same page works on desktop and mobile. Requests go through the LingoFuse HTTP Bridge endpoint POST /TTS/tts.synthesize to <b>ipc:tts</b>, where the local MeloTTS Chinese model synthesizes audio on this machine.</p>
       <div class="pill-row">
-        <span class="pill">MeloTTS 中文 · ZH</span>
+        <span class="pill">MeloTTS Chinese · ZH</span>
         <span class="pill">44.1 kHz WAV</span>
-        <span class="pill">CPU 推理可用</span>
-        <span class="pill">手机 / 平板 / 电脑</span>
+        <span class="pill">CPU inference ready</span>
+        <span class="pill">Phone / tablet / desktop</span>
       </div>
     </div>
-    <div class="hero-badge"><strong>Bridge → ipc:tts</strong><span>LingoFuse 标准 POST 网页协议</span></div>
+    <div class="hero-badge"><strong>Bridge → ipc:tts</strong><span>LingoFuse standard HTTP POST protocol</span></div>
   </section>
 
   <main class="grid">
@@ -206,69 +206,69 @@ audio { width: 100%; margin: 2px 0 12px; border-radius: 12px; background: #0a172
       <div class="card-head">
         <h2 class="card-title">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          输入文本
+          Input Text
         </h2>
-        <span class="mini-tag">最多 2000 字</span>
+        <span class="mini-tag">Up to 2000 characters</span>
       </div>
       <div class="chips">
-        <button class="chip" data-text="你好，欢迎使用 zTTS-MeloTTS。这是通过 LingoFuse HTTP Bridge 驱动的中文语音合成演示。">问候示例</button>
-        <button class="chip" data-text="夜色渐深，城市的灯光像一条温柔的河流。感谢你收听今晚的语音节目。">旁白示例</button>
-        <button class="chip" data-text="您好，您已到达目的地，请带好随身物品，祝您旅途愉快。">提示音示例</button>
+        <button class="chip" data-text="Hello and welcome to zTTS-MeloTTS. This is a speech synthesis demo powered by the LingoFuse HTTP Bridge.">Greeting</button>
+        <button class="chip" data-text="The night grows deeper, and the city lights flow like a gentle river. Thank you for listening to tonight's program.">Narration</button>
+        <button class="chip" data-text="You have arrived at your destination. Please take your belongings with you and enjoy your journey.">Announcement</button>
       </div>
-      <textarea id="text" maxlength="2000">你好，欢迎使用 zTTS-MeloTTS。这是通过 LingoFuse HTTP Bridge 驱动的中文语音合成演示。</textarea>
+      <textarea id="text" maxlength="2000">Hello and welcome to zTTS-MeloTTS. This is a speech synthesis demo powered by the LingoFuse HTTP Bridge.</textarea>
       <div class="counter"><span id="count">0</span> / 2000</div>
       <div class="controls">
         <div class="field">
-          <label for="voice">语音</label>
-          <select id="voice"><option value="ZH">ZH · 中文女声</option></select>
+          <label for="voice">Voice</label>
+          <select id="voice"><option value="ZH">ZH · Chinese female voice</option></select>
         </div>
         <div class="field">
-          <label for="speed">语速</label>
+          <label for="speed">Speed</label>
           <div class="speed-line">
             <input id="speed" type="range" min="0.5" max="2.0" step="0.05" value="1.0">
-            <span class="speed-val" id="speedVal">1.00×</span>
+            <span class="speed-val" id="speedVal">1.00x</span>
           </div>
         </div>
       </div>
       <div class="actions">
         <button class="btn-primary" id="synthBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M4 10v4"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>
-          <span id="btnText">开始合成</span>
+          <span id="btnText">Synthesize</span>
         </button>
       </div>
-      <p class="hint">手机打开方式：与这台电脑连接同一局域网，在手机浏览器访问 <b>http://电脑局域网IP:8091</b>。合成完成后可直接在线播放或下载 WAV。</p>
+      <p class="hint">On mobile: connect to the same local network as this PC and open <b>http://&lt;PC-LAN-IP&gt;:8091</b> in the phone browser. After synthesis you can play the audio online or download the WAV file.</p>
     </section>
 
     <section class="card output">
       <div class="card-head">
         <h2 class="card-title">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4"/><path d="M8 18V6"/><path d="M12 15V9"/><path d="M16 18V6"/><path d="M20 14v-4"/></svg>
-          合成结果
+          Result
         </h2>
         <span class="mini-tag" id="engineTag">melotts · ZH</span>
       </div>
       <div class="wave" id="wave" aria-hidden="true"></div>
       <div class="placeholder" id="placeholder">
-        <strong>等待合成</strong>
-        <span>点击左侧「开始合成」，音频、时长与性能数据会显示在这里。</span>
+        <strong>Waiting for synthesis</strong>
+        <span>Click "Synthesize" on the left. Audio, duration, and performance data will appear here.</span>
       </div>
       <audio id="audio" controls preload="metadata" style="display:none;"></audio>
       <div class="meta-grid" id="metaGrid" style="display:none;">
-        <div class="meta"><b id="mDuration">—</b><span>音频时长</span></div>
-        <div class="meta"><b id="mSynth">—</b><span>合成耗时</span></div>
-        <div class="meta"><b id="mRtf">—</b><span>实时率 RTF</span></div>
-        <div class="meta"><b id="mSize">—</b><span>文件大小</span></div>
+        <div class="meta"><b id="mDuration">-</b><span>Audio duration</span></div>
+        <div class="meta"><b id="mSynth">-</b><span>Synthesis time</span></div>
+        <div class="meta"><b id="mRtf">-</b><span>Real-time factor</span></div>
+        <div class="meta"><b id="mSize">-</b><span>File size</span></div>
       </div>
       <div class="download-row" id="downloadRow" style="display:none;">
-        <a class="btn-ghost" id="downloadLink" download>下载 WAV</a>
-        <a class="btn-ghost" id="openLink" target="_blank" rel="noopener">新标签打开</a>
+        <a class="btn-ghost" id="downloadLink" download>Download WAV</a>
+        <a class="btn-ghost" id="openLink" target="_blank" rel="noopener">Open in new tab</a>
       </div>
       <div class="error-box" id="errorBox"></div>
     </section>
   </main>
 
   <div class="foot">
-    <span><b>zTTS-MeloTTS</b> · 单后端中文 TTS 服务</span>
+    <span><b>zTTS-MeloTTS</b> · Single-backend speech synthesis service</span>
     <span>WebUI 1512 · Pascal CLI 1511 · File Batch 1513</span>
   </div>
 </div>
@@ -293,7 +293,7 @@ audio { width: 100%; margin: 2px 0 12px; border-radius: 12px; background: #0a172
   function updateCount() { countEl.textContent = String(textEl.value.length); }
   textEl.addEventListener('input', updateCount);
   updateCount();
-  speedEl.addEventListener('input', function () { speedVal.textContent = Number(speedEl.value).toFixed(2) + '×'; });
+  speedEl.addEventListener('input', function () { speedVal.textContent = Number(speedEl.value).toFixed(2) + 'x'; });
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (chip) {
     chip.addEventListener('click', function () { textEl.value = chip.getAttribute('data-text') || ''; updateCount(); textEl.focus(); });
   });
@@ -318,13 +318,13 @@ audio { width: 100%; margin: 2px 0 12px; border-radius: 12px; background: #0a172
   function synthesize() {
     if (loading) return;
     var text = textEl.value.trim();
-    if (!text) { showError('请先输入要合成的文字。'); textEl.focus(); return; }
+    if (!text) { showError('Please enter some text to synthesize.'); textEl.focus(); return; }
     clearError();
     loading = true;
     btn.disabled = true;
-    btnText.textContent = '正在合成…';
-    placeholder.querySelector('strong').textContent = 'MeloTTS 正在生成语音';
-    placeholder.querySelector('span').textContent = '首次请求需要加载模型，约 10–30 秒，请稍候…';
+    btnText.textContent = 'Synthesizing...';
+    placeholder.querySelector('strong').textContent = 'MeloTTS is generating speech';
+    placeholder.querySelector('span').textContent = 'The first request loads the model and may take 10-30 seconds. Please wait...';
     placeholder.style.display = 'block';
     audio.style.display = 'none';
     metaGrid.style.display = 'none';
@@ -340,7 +340,7 @@ audio { width: 100%; margin: 2px 0 12px; border-radius: 12px; background: #0a172
         var obj = res.obj;
         if (!obj || !obj.ok) {
           var e = (obj && obj.error) || {};
-          throw new Error((e.code ? '[' + e.code + '] ' : '') + (e.message || '合成失败'));
+          throw new Error((e.code ? '[' + e.code + '] ' : '') + (e.message || 'Synthesis failed'));
         }
         var d = obj.data || {};
         audio.src = d.audio_url + '?t=' + Date.now();
@@ -358,33 +358,33 @@ audio { width: 100%; margin: 2px 0 12px; border-radius: 12px; background: #0a172
         downloadRow.style.display = 'flex';
         wave.classList.remove('active');
         wave.classList.add('done');
-        setStatus(true, 'LingoFuse Bridge 已连接 · 合成完成');
+        setStatus(true, 'LingoFuse Bridge connected · Synthesis complete');
       })
       .catch(function (err) {
         wave.classList.remove('active', 'done');
-        placeholder.querySelector('strong').textContent = '合成未完成';
-        placeholder.querySelector('span').textContent = '请检查 MeloTTS 服务与 LingoFuse HTTP Bridge 是否已启动。';
+        placeholder.querySelector('strong').textContent = 'Synthesis incomplete';
+        placeholder.querySelector('span').textContent = 'Check that the MeloTTS service and LingoFuse HTTP Bridge are running.';
         showError(err && err.message ? err.message : String(err));
       })
       .then(function () {
         loading = false;
         btn.disabled = false;
-        btnText.textContent = '开始合成';
+        btnText.textContent = 'Synthesize';
       });
   }
   btn.addEventListener('click', synthesize);
 
   function checkHealth() {
     fetch('/api/health').then(function (r) { return r.json(); }).then(function (h) {
-      if (h && h.ok) setStatus(true, 'LingoFuse Bridge 已连接');
-      else setStatus(false, 'LingoFuse Bridge 未连接');
-    }).catch(function () { setStatus(false, '服务状态未知'); });
+      if (h && h.ok) setStatus(true, 'LingoFuse Bridge connected');
+      else setStatus(false, 'LingoFuse Bridge not connected');
+    }).catch(function () { setStatus(false, 'Service status unknown'); });
   }
   checkHealth();
 
   var qs = new URLSearchParams(window.location.search);
   if (qs.get('text')) { textEl.value = qs.get('text'); updateCount(); }
-  if (qs.get('speech')) { speedEl.value = qs.get('speech'); speedVal.textContent = Number(speedEl.value).toFixed(2) + '×'; }
+  if (qs.get('speech')) { speedEl.value = qs.get('speech'); speedVal.textContent = Number(speedEl.value).toFixed(2) + 'x'; }
   if (qs.get('autosynth') === '1') {
     setTimeout(function () { if (qs.get('autotext')) { textEl.value = qs.get('autotext'); updateCount(); } synthesize(); }, 900);
   }

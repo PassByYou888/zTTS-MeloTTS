@@ -11,7 +11,7 @@
   Stop the demo processes launched from this repository (service, bridge, web server).
 #>
 param(
-    [string]$Python = $(if ($env:TTS_LF_PYTHON) { $env:TTS_LF_PYTHON } else { 'C:\Python314\python.exe' }),
+    [string]$Python = $(if ($env:TTS_LF_PYTHON) { $env:TTS_LF_PYTHON } else { 'python' }),
     [string]$Endpoint = 'ipc:tts',
     [int]$BridgePort = 8081,
     [int]$WebPort = 8091,
@@ -29,7 +29,7 @@ function Get-RepoPids([string]$Pattern) {
 }
 
 if ($Stop) {
-    foreach ($pat in @('serve_web_demo\.py', 'vendor\\lingofuse\\bridge\.py', 'tts_lf_service\.py')) {
+    foreach ($pat in @('serve_web_demo\.py', 'vendor.{1,2}lingofuse.{1,2}bridge\.py', 'tts_lf_service\.py')) {
         $pids = @(Get-RepoPids $pat)
         foreach ($procId in $pids) {
             try { Stop-Process -Id $procId -Force -ErrorAction Stop; Write-Host ("stopped pid={0} ({1})" -f $procId, $pat) } catch { }
@@ -38,9 +38,12 @@ if ($Stop) {
     exit 0
 }
 
-if (-not (Test-Path -LiteralPath $Python)) { throw "Python not found: $Python (set TTS_LF_PYTHON or pass -Python)" }
+if (-not (Test-Path -LiteralPath $Python)) {
+    $cmd = Get-Command $Python -ErrorAction SilentlyContinue
+    if ($cmd) { $Python = $cmd.Source } else { throw "Python not found: $Python (set TTS_LF_PYTHON or pass -Python)" }
+}
 if (-not (Test-Path -LiteralPath (Join-Path $root 'deploy\LingoFuse64.dll'))) {
-    throw "Missing deploy\LingoFuse64.dll. Run: powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary"
+    throw "Missing deploy\LingoFuse64.dll. Run: powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary"
 }
 
 function Test-Port([int]$Port) {

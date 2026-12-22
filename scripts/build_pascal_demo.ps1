@@ -2,31 +2,35 @@
 .SYNOPSIS
   Compile the zTTS-MeloTTS Pascal CLI demo with FPC 3.2.2 (Windows x64).
 .DESCRIPTION
-  -Fu includes this repo's clients\pascal, the Z core Pascal units directory and the LingoFuse Pascal binding directory.
+  -Fu includes this repo's clients\pascal, a Z core Pascal units directory, and a LingoFuse Pascal binding directory.
   Output defaults to demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe.
   If deploy\ contains the four LingoFuse native DLLs, they are copied next to the exe.
 #>
 param(
-    [string]$Fpc = 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe',
-    [string]$ZCoreDir = '',
-    [string]$LingoFusePascalDir = '',
+    [string]$Fpc = $(if ($env:FPC) { $env:FPC } else { 'fpc.exe' }),
+    [string]$ZCoreDir = $(if ($env:Z_CORE_DIR) { $env:Z_CORE_DIR } else { '' }),
+    [string]$LingoFusePascalDir = $(if ($env:LINGOFUSE_PASCAL_DIR) { $env:LINGOFUSE_PASCAL_DIR } else { '' }),
     [string]$Out = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+$parent = Split-Path -Parent $root
 if (-not $ZCoreDir) {
-    foreach ($c in @('X:\', 'C:\zc\rootlink')) {
-        if (Test-Path -LiteralPath (Join-Path $c 'Z.Core.pas')) { $ZCoreDir = $c; break }
+    foreach ($c in @($parent, (Join-Path $parent 'rootlink'), (Join-Path $root '..\rootlink'))) {
+        if ($c -and (Test-Path -LiteralPath (Join-Path $c 'Z.Core.pas'))) { $ZCoreDir = $c; break }
     }
 }
 if (-not $LingoFusePascalDir) {
-    foreach ($c in @('X:\LingoFuse\pascal', 'C:\zc\rootlink\LingoFuse\pascal')) {
-        if (Test-Path -LiteralPath (Join-Path $c 'lingofuse_import.pas')) { $LingoFusePascalDir = $c; break }
+    foreach ($c in @((Join-Path $parent 'LingoFuse\pascal'), (Join-Path $parent 'rootlink\LingoFuse\pascal'))) {
+        if ($c -and (Test-Path -LiteralPath (Join-Path $c 'lingofuse_import.pas'))) { $LingoFusePascalDir = $c; break }
     }
 }
-if (-not $ZCoreDir) { throw 'Z core Pascal units not found; pass -ZCoreDir <dir containing Z.Core.pas>' }
-if (-not $LingoFusePascalDir) { throw 'LingoFuse Pascal bindings not found; pass -LingoFusePascalDir <dir containing lingofuse_import.pas>' }
-if (-not (Test-Path -LiteralPath $Fpc)) { throw "FPC not found: $Fpc" }
+if (-not $ZCoreDir) { throw 'Z core Pascal units not found; pass -ZCoreDir <dir containing Z.Core.pas> or set Z_CORE_DIR' }
+if (-not $LingoFusePascalDir) { throw 'LingoFuse Pascal bindings not found; pass -LingoFusePascalDir <dir containing lingofuse_import.pas> or set LINGOFUSE_PASCAL_DIR' }
+if (-not (Test-Path -LiteralPath $Fpc)) {
+    $cmd = Get-Command $Fpc -ErrorAction SilentlyContinue
+    if ($cmd) { $Fpc = $cmd.Source } else { throw "FPC not found: $Fpc" }
+}
 $outDir = Join-Path $root 'demos\pascal\Binary'
 $dcuDir = Join-Path $root 'Temp\dcu'
 New-Item -ItemType Directory -Force -Path $outDir, $dcuDir | Out-Null

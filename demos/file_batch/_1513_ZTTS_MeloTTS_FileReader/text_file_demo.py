@@ -79,10 +79,10 @@ def bridge_synthesize(bridge: str, payload: dict, timeout: float = 330.0) -> dic
         text = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError("bridge HTTP %s: %s" % (exc.code, text[:600]))
     except Exception as exc:
-        raise RuntimeError("LingoFuse HTTP Bridge 不可达（%s）：%s" % (url, exc))
+        raise RuntimeError("LingoFuse HTTP Bridge unreachable (%s): %s" % (url, exc))
     if not isinstance(obj, dict) or not obj.get("ok"):
         err = obj.get("error") if isinstance(obj, dict) else obj
-        raise RuntimeError("合成失败：%s" % json.dumps(err, ensure_ascii=False)[:600])
+        raise RuntimeError("Synthesis failed: %s" % json.dumps(err, ensure_ascii=False)[:600])
     return obj.get("data") or {}
 
 
@@ -113,26 +113,26 @@ def build_report_html(title: str, segments: list[dict], source_name: str, engine
     <article class="seg">
       <div class="seg-head">
         <div class="num">%02d</div>
-        <div class="seg-title">语音片段 %02d</div>
+        <div class="seg-title">Segment %02d</div>
         <div class="badge">%.2f s · RTF %.2f · %s</div>
       </div>
       <p class="text">%s</p>
       <audio controls preload="metadata" src="%s"></audio>
-      <div class="seg-foot"><span>合成耗时 %.2f s</span><span>%s</span><a class="dl" href="%s" download>下载 WAV</a></div>
+      <div class="seg-foot"><span>Synthesis %.2f s</span><span>%s</span><a class="dl" href="%s" download>Download WAV</a></div>
     </article>"""
             % (idx, idx, dur, rtf, size, text, wav, synth, html.escape(os.path.basename(seg["audio_path"])), wav)
         )
     cards_html = "\n".join(cards)
     return """<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%s · zTTS-MeloTTS 文件合成报告</title>
+<title>%s · zTTS-MeloTTS File Synthesis Report</title>
 <style>
 :root { --bg:#07101f; --panel:rgba(16,30,54,.9); --line:rgba(125,211,252,.17); --text:#f3f7ff; --muted:#94a9c7; --cyan:#38bdf8; --teal:#2dd4bf; }
 * { box-sizing:border-box; }
-body { margin:0; color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+body { margin:0; color:var(--text); font-family:"Segoe UI",system-ui,sans-serif;
   background: radial-gradient(900px 500px at 8%% -10%%, rgba(56,189,248,.25), transparent 60%%),
               radial-gradient(760px 480px at 96%% 0%%, rgba(167,139,250,.22), transparent 62%%),
               radial-gradient(700px 500px at 50%% 110%%, rgba(45,212,191,.16), transparent 62%%), var(--bg);
@@ -169,16 +169,16 @@ audio { width:100%%; height:40px; margin-bottom:10px; }
     <div>
       <div class="kicker">zTTS-MeloTTS · File Batch Demo 1513</div>
       <h1>%s</h1>
-      <p class="sub">源文件 %s · 共 %d 段 · 通过 LingoFuse HTTP Bridge POST /TTS/tts.synthesize 合成 · %s</p>
+      <p class="sub">Source: %s · %d segments · Synthesized via LingoFuse HTTP Bridge POST /TTS/tts.synthesize · Voice %s</p>
     </div>
     <div class="summary">
-      <div class="stat"><b>%d</b><span>语音片段</span></div>
-      <div class="stat"><b>%.2f s</b><span>总时长</span></div>
-      <div class="stat"><b>%.2f</b><span>平均 RTF</span></div>
+      <div class="stat"><b>%d</b><span>Segments</span></div>
+      <div class="stat"><b>%.2f s</b><span>Total duration</span></div>
+      <div class="stat"><b>%.2f</b><span>Average RTF</span></div>
     </div>
   </section>
 %s
-  <div class="foot"><span><b>zTTS-MeloTTS</b> · MeloTTS 中文 ZH · 44.1 kHz WAV</span><span>服务运行 %.1f s · %s</span></div>
+  <div class="foot"><span><b>zTTS-MeloTTS</b> · MeloTTS ZH voice · 44.1 kHz WAV</span><span>Service runtime %.1f s · %s</span></div>
 </div>
 </body>
 </html>

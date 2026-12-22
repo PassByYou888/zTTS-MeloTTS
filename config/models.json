@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "description": "zTTS-MeloTTS 模型清单：MeloTTS 中文模型与离线 BERT（bert-base-multilingual-uncased）；默认从独立 ModelScope 仓库 PassByYou888/tts-lf-melotts 下载，权重不入 Git 仓库。",
+  "description": "zTTS-MeloTTS model manifest: the MeloTTS Chinese model and offline BERT (bert-base-multilingual-uncased). By default, files are downloaded from the dedicated ModelScope repository PassByYou888/tts-lf-melotts; weights are not committed to Git.",
   "default_source": "modelscope",
   "sources": {
     "modelscope": {
-      "label": "独立 ModelScope 仓库（默认）",
+      "label": "Dedicated ModelScope repository (default)",
       "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
     }
   },
@@ -12,7 +12,7 @@
   "models": [
     {
       "name": "melotts-zh",
-      "title": "MeloTTS 中文模型（myshell-ai）",
+      "title": "MeloTTS Chinese model (myshell-ai)",
       "license": "MIT",
       "license_note": "",
       "used_by": [
@@ -42,7 +42,7 @@
     },
     {
       "name": "bert-base-multilingual-uncased",
-      "title": "BERT base multilingual uncased（MeloTTS 中英混合与英文 BERT 特征）",
+      "title": "BERT base multilingual uncased (Chinese-English mixed and English BERT features for MeloTTS)",
       "license": "Apache-2.0",
       "license_note": "",
       "used_by": [
