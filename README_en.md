@@ -1,133 +1,229 @@
 # zTTS-MeloTTS
 
-**Standalone single-backend text-to-speech (TTS) project: MeloTTS Chinese (myshell-ai, PyTorch, MIT) + LingoFuse service + Pascal CLI demo + responsive WebUI/mobile demo + text-file batch demo.**
+**Standalone single-backend text-to-speech (TTS) project: MeloTTS Chinese (myshell-ai, PyTorch, MIT) + LingoFuse service + Pascal client and CLI demo + responsive WebUI / mobile web demo + text-file batch synthesis demo.**
 
-zTTS splits every TTS backend into its own downloadable, runnable, independently published open-source repository. This is project 2 of the series: `zTTS-MeloTTS`, containing only the MeloTTS Chinese backend. Model weights are downloaded from the dedicated ModelScope repository `PassByYou888/tts-lf-melotts`; the repository does not ship weights.
+The zTTS series splits every TTS backend into its own downloadable, runnable, independently published open-source repository. This is project 2 of the series: `zTTS-MeloTTS`. It contains only the MeloTTS Chinese backend and downloads its model weights and offline BERT model from the dedicated ModelScope repository `PassByYou888/tts-lf-melotts`. It does not depend on a multi-engine bundle.
 
 ## Highlights
 
-- Single-engine Python service: `tts_lf_service.py` exposes LingoFuse App `TTS` (endpoint `ipc:tts`) with only the `melotts` engine; model loading and synthesis live in `src/ttslf/workers/melotts.py`.
-- MeloTTS Chinese: voice `ZH`, 44.1 kHz, PyTorch; **CPU is the default**, **GPU (CUDA) is also supported and verified**.
-- Vendored upstream source: `engines/MeloTTS/` (myshell-ai/MeloTTS, MIT, 90 files) ships in Git; only `melo/text/__init__.py` has a local Windows-friendly lazy-import tweak for BERT.
-- Standalone model downloader: `download_models.py` (stdlib only) downloads 2 model groups / 8 files from `PassByYou888/tts-lf-melotts` (MeloTTS Chinese 198 MB + `bert-base-multilingual-uncased` 1.3 GB) with size checks, SHA256 checks and `.part` resume.
-- **Pascal CLI demo (1511)**: `demos/pascal/_1511_ZTTS_MeloTTS_CLI/`, copied from `TTSPascal_Demo` and adapted to the single backend; 10 checks, `RESULT: 10/10 PASS`.
-- **WebUI / mobile demo (1512)**: `demos/web/_1512_ZTTS_MeloTTS_WebUI/`, responsive page; browser/phone posts to LingoFuse HTTP Bridge `POST /TTS/tts.synthesize`, plays and downloads WAV.
-- **Text-file batch demo (1513)**: `demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/`, reads a `.txt` file, synthesizes each paragraph, writes numbered WAVs, `manifest.json` and a styled `report.html` with audio players.
+- **Single-engine Python service:** `tts_lf_service.py` exposes LingoFuse App `TTS` (endpoint `ipc:tts`) and registers only the `melotts` engine. Model loading and synthesis are implemented in `src/ttslf/workers/melotts.py`.
+- **MeloTTS Chinese (PyTorch):** female voice `ZH`, 44.1 kHz. CPU inference is the default; GPU (CUDA) inference is also supported. Both modes have been tested on Windows x64.
+- **Vendored upstream source:** `engines/MeloTTS/` (myshell-ai/MeloTTS, MIT, 90 files) is shipped with the repository and does not require a network clone. A small Windows-friendly change in `melo/text/__init__.py` imports BERT modules lazily by language.
+- **Standalone model downloader:** `download_models.py` uses only the Python standard library and downloads 2 model groups (8 files in total) from `PassByYou888/tts-lf-melotts`: MeloTTS Chinese (198.1 MB) and `bert-base-multilingual-uncased` (1.3 GB). It supports size checks, SHA256 checks, and `.part` resume.
+- **Pascal client and CLI demo (1511):** client units live in `clients/pascal/`; `demos/pascal/_1511_ZTTS_MeloTTS_CLI/ztTTS_MeloTTS_demo_cli.lpr` was copied from `TTSPascal_Demo` and adapted into a single-backend, 10-check self-test.
+- **Responsive WebUI / mobile web demo (1512):** `demos/web/_1512_ZTTS_MeloTTS_WebUI/` lets desktop and mobile browsers submit text through the LingoFuse HTTP Bridge (`POST /TTS/tts.synthesize`), play the result, and download a WAV file.
+- **Text-file batch synthesis demo (1513):** `demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/` reads a `.txt` file, synthesizes each paragraph, and writes numbered WAV files, `manifest.json`, and a browser-ready `report.html` with audio players.
+- **Verified on Windows x64:** FPC 3.2.2 build succeeds; the Pascal demo reports `10/10 PASS`; service self-tests pass on both CPU and CUDA (`ok=true`); WebUI and file-batch demos synthesize real audio; model verification reports `2/2` model groups (8/8 files).
 
-## CPU and GPU
+## Can it run on CPU and GPU?
 
-- **CPU: works and is the default.** Set `device` in `config/service.json` to `cpu` (the shipped default) and install the CPU PyTorch wheel. GPU 环境（CUDA） (Windows x64) self-test: `ok=true`, RTF roughly 0.7–2.5 depending on text length and warm-up.
-- **GPU: works and is verified.** The worker passes `device` into `melo.api.TTS(..., device=...)`; set it to `cuda` or `cuda:0`. On GPU 环境（CUDA） (GPU 环境（CUDA）, CUDA 12.6, `torch 2.6.0+cu124`), `torch.cuda.is_available()` is `True`; the same 28-character self-test gave synth 7.148 s / RTF 2.003 on GPU vs synth 8.527 s / RTF 2.414 on CPU. The older NVIDIA GPU gives only a modest short-sentence speedup, so CPU stays the default; newer GPUs or long batches can switch to `cuda`.
-- Details, dependency categories and troubleshooting: [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
+- **CPU: yes, and it is the default.** `config/service.json` ships with `device` set to `cpu`. A CPU-only PyTorch wheel is sufficient. CPU self-tests pass with `ok=true`; RTF is roughly 0.7-2.5 depending on text length and warm-up.
+- **GPU: yes, and it has been verified.** The worker passes `device` to `melo.api.TTS(..., device=...)`; set it to `cuda` or `cuda:0`. On a Windows x64 CUDA environment with `torch 2.6.0+cu124`, `torch.cuda.is_available()` is `True`. For the same short test sentence, GPU and CPU both pass; GPU speedup is modest on older cards and short sentences, so CPU remains the default. Use `cuda` on newer GPUs or for long batches.
+- For installation steps, dependency groups, and troubleshooting, see [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
 
 ## Python dependencies
 
-1. **Control process / tools** (`tts_lf_service.py`, `download_models.py`, `src/ttslf/`): Python 3.10+ (tested 3.14.7), stdlib + vendored `vendor/lingofuse`; no third-party packages.
-2. **MeloTTS worker** (`src/ttslf/workers/melotts.py`): Python 3.11 (tested 3.11.18). Install `torch==2.6.0` and `torchaudio==2.6.0`, then `requirements/engine-melotts-py311.txt` (97 pinned packages):
-   - text/multilingual frontend: `transformers==4.27.4`, `tokenizers==0.13.3`, `cn2an==0.5.24`, `pypinyin==0.56.0`, `jieba==0.42.1`, `g2p-en==2.1.0`, `eng_to_ipa==0.0.2`, `fugashi==1.3.0`, `unidic-lite==1.0.8`, `mecab-python3==1.0.9`, `langid==1.1.6`, `num2words==0.5.14`, etc.;
-   - audio I/O and DSP: `soundfile==0.14.0`, `librosa==0.9.1`, `pydub==0.25.1`, `resampy==0.4.3`, `scipy==1.17.1`, `numpy==2.4.6`, `numba==0.68.1`, etc.;
-   - model/cache helpers: `huggingface_hub==0.36.2`, `cached_path==1.8.10`, `requests==2.34.2`, etc.
-   - `engines/MeloTTS` is vendored; **`pip install melo` is NOT needed**; BERT is loaded from a local directory, never HuggingFace.
-3. **LingoFuse HTTP Bridge + optional demos**: install `flask` and `requests` into the control-process Python (tested Flask 3.1.3, requests 2.34.2). `serve_web_demo.py` and `text_file_demo.py` themselves use only the standard library. Pascal demo needs neither Flask nor requests.
+The project uses three separate Python environments. Do not mix them into one environment.
+
+1. **Control process and tools** (`tts_lf_service.py`, `download_models.py`, `src/ttslf/`): Python 3.10+ (tested with 3.14.7), standard library plus the vendored `vendor/lingofuse` binding. No third-party packages are required.
+2. **MeloTTS worker inference environment** (`src/ttslf/workers/melotts.py`): Python 3.11 (tested with 3.11.18). Install `torch==2.6.0` and `torchaudio==2.6.0`, then install the 97 pinned packages in `requirements/engine-melotts-py311.txt`:
+   - Text and multilingual frontend: `transformers==4.27.4`, `tokenizers==0.13.3`, `cn2an==0.5.24`, `pypinyin==0.56.0`, `jieba==0.42.1`, `g2p-en==2.1.0`, `eng_to_ipa==0.0.2`, `fugashi==1.3.0`, `unidic-lite==1.0.8`, `mecab-python3==1.0.9`, `langid==1.1.6`, `num2words==0.5.14`, and related packages.
+   - Audio I/O and resampling: `soundfile==0.14.0`, `librosa==0.9.1`, `pydub==0.25.1`, `resampy==0.4.3`, `scipy==1.17.1`, `numpy==2.4.6`, `numba==0.68.1`, and related packages.
+   - Model/cache helpers: `huggingface_hub==0.36.2`, `cached_path==1.8.10`, `requests==2.34.2`, and related packages.
+   - `engines/MeloTTS` is already vendored; **`pip install melo` is not needed**. BERT is loaded from a local directory and never from HuggingFace at runtime.
+3. **LingoFuse HTTP Bridge and optional demos:** install `flask` and `requests` in the control-process Python (tested with Flask 3.1.3 and requests 2.34.2). `serve_web_demo.py` and `text_file_demo.py` themselves use only the standard library. The Pascal demo does not need Flask or requests.
+
+CPU and GPU worker installation commands:
 
 ```powershell
-# CPU worker (default, recommended first)
+# CPU worker (default; recommended first)
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
 
-# CUDA 12.4 worker (then set "device": "cuda" in config\service.json)
+# GPU worker (CUDA 12.4 wheel; then set "device": "cuda" in config\service.json)
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 ```
 
-## Models: where to download
+## Where are the models downloaded from?
 
-- ModelScope repository: https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts
-- 2 model groups, 8 files, ~1.55 GB:
-  - `melotts-zh`: `checkpoint.pth` (207,770,124 B) + `config.json` (2,296 B) -> `%TTS_LAB_ROOT%\models\melotts-zh\`
-  - `bert-base-multilingual-uncased`: `config.json`, `model.safetensors`, `pytorch_model.bin`, `tokenizer.json`, `tokenizer_config.json`, `vocab.txt` -> `%TTS_LAB_ROOT%\models\bert-base-multilingual-uncased\`
+- Dedicated ModelScope repository: https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts
+- Two model groups, eight files, about 1.55 GB:
+  - `melotts-zh`: `checkpoint.pth` (207,770,124 bytes) and `config.json` (2,296 bytes), stored under `%TTS_LAB_ROOT%\models\melotts-zh\`.
+  - `bert-base-multilingual-uncased`: `config.json`, `model.safetensors`, `pytorch_model.bin`, `tokenizer.json`, `tokenizer_config.json`, and `vocab.txt`, stored under `%TTS_LAB_ROOT%\models\bert-base-multilingual-uncased\`.
+- Download and verify:
 
 ```powershell
 $env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
-python scripts\download_models.py --hash
-python scripts\download_models.py --check --hash
+python scripts\download_models.py --hash          # download with .part resume and size checks
+python scripts\download_models.py --check --hash  # verify local sizes and SHA256 only
 ```
 
-Expected: `模型完整 2 / 2，缺失文件 0，异常文件 0`. See [`docs/MODELS.md`](docs/MODELS.md) for sizes, SHA256 values and offline BERT mapping.
+Expected result: `2 / 2 models complete, 0 missing files, 0 abnormal files`. Model weights are not committed to Git; `engines/MeloTTS` is vendored upstream source (MIT). See [`docs/MODELS.md`](docs/MODELS.md) for model sources and licenses.
 
 ## Quick start (Windows x64)
 
-```powershell
-cd <repo>
-$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
+### 1. Prepare the data root
 
-# 1) models
+The service uses `TTS_LAB_ROOT` as its data root for models, the worker virtual environment, and output files. If it is not set, the default is `<repository>\data`. The examples below use a `data` folder inside the repository:
+
+```powershell
+cd <repository>
+$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
+```
+
+### 2. Download and verify the models
+
+```powershell
 python scripts\download_models.py --hash
 python scripts\download_models.py --check --hash
+```
 
-# 2) worker venv (Python 3.11)
+If models already exist in an existing data root, point `TTS_LAB_ROOT` at that root and run `--check --hash`.
+
+### 3. Prepare the worker Python 3.11 environment
+
+```powershell
 <Python>\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
-
-# 3) service self-test
-python -X utf8 tts_lf_service.py --engines
-python -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，这里是 zTTS-MeloTTS 单后端语音服务的合成自检。"
-
-# 4) HTTP bridge dependency (optional, for WebUI / file batch demos)
-python -m pip install flask requests
-
-# 5) one-command WebUI / service / HTTP bridge
-$env:TTS_LF_PYTHON = '<Python>\python.exe'
-powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
-# PC: http://127.0.0.1:8091/   Phone (same Wi-Fi): http://<PC-LAN-IP>:8091/
-# Stop: append -Stop to start_web_demo.ps1
-
-# 6) file batch demo (while service and bridge are running)
-python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
-  --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_zh.txt `
-  --out-dir <tts-workspace>\out\file_demo_1513 --title "zTTS-MeloTTS 文件合成演示"
-
-# 7) Pascal demo
-powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
-powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
-.\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --auto
 ```
 
-The service registers LingoFuse App `TTS` at `ipc:tts`. The HTTP Bridge listens on port 8081 (`--timeout 300000`), runs `POST /TTS/tts.synthesize`, and converts HTTP JSON to LingoFuse Call. The Web server defaults to port 8091 (8090 may be used by other local ASR services). See [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) and [`docs/API.md`](docs/API.md).
+In `config\service.json`, the engine's `python` defaults to `${TTS_LAB_ROOT}\envs\torchbase\Scripts\python.exe`; change it if your virtual environment is elsewhere. The MeloTTS source path is `${REPO_ROOT}\engines\MeloTTS`, so no separate clone is required.
+
+### 4. Start the service and run a self-test
+
+The control process only needs the Python standard library (tested with Python 3.14.7):
+
+```powershell
+python -X utf8 tts_lf_service.py --engines
+python -X utf8 tts_lf_service.py --selftest --engine melotts --text "Hello from zTTS-MeloTTS."
+# Resident service: registers LingoFuse App TTS / endpoint ipc:tts
+python -X utf8 tts_lf_service.py --endpoint ipc:tts
+# Or use the helper script
+powershell -ExecutionPolicy Bypass -File scripts\start_service.ps1 -Foreground
+```
+
+### 5. Start the LingoFuse HTTP Bridge (required by the WebUI and file-batch demos)
+
+```powershell
+python -m pip install flask requests
+python -X utf8 vendor\lingofuse\bridge.py --endpoint ipc:tts --app TTS --port 8081 --timeout 300000 --no-precheck
+```
+
+The bridge translates HTTP `POST /TTS/tts.synthesize` into a LingoFuse Call to App `TTS` (`ipc:tts`).
+
+### 6. Start the WebUI / mobile web demo in one command (service + bridge + web server)
+
+```powershell
+$env:TTS_LAB_ROOT = '<data-root>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
+powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
+```
+
+- On the PC, open `http://127.0.0.1:8091/`. On a phone connected to the same Wi-Fi network, open the `http://<PC-LAN-IP>:8091/` address printed by the script.
+- Stop: append `-Stop` to the same command.
+- The default web port is 8091 to avoid conflicts with services on 8090. Change it with `-WebPort` or `-BridgePort`.
+
+### 7. Run the text-file batch demo
+
+```powershell
+python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
+  --file demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\sample_en.txt `
+  --out-dir <data-root>\out\file_demo_1513 --title "zTTS-MeloTTS File Batch Demo"
+```
+
+Open `report.html` in the output directory to listen to and download the generated files. See [`demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md`](demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md).
+
+### 8. Prepare LingoFuse native DLLs and build the Pascal demo
+
+The Pascal demo requires four LingoFuse native DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, and `mimalloc-redirect.dll`). They are not distributed in the Git repository:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
+powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
+```
+
+Building requires Lazarus 4.8 / FPC 3.2.2 (`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`), the Z core Pascal units (`<core-lib>` or `<workspace>\rootlink`), and the LingoFuse Pascal bindings (`<lingofuse-root>\pascal` or `<workspace>\rootlink\LingoFuse\pascal`). See [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) for full build instructions.
+
+### 9. Run the Pascal demo
+
+```powershell
+$env:TTS_LF_PYTHON = '<Python>\python.exe'   # optional: control-process Python
+.\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --auto
+.\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --synth --engine=melotts --text="Hello, world."
+```
+
+`--auto` starts the single-engine service, runs 10 checks, and stops the service. Results are written to `demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI_result.json` and `_run.log`. Expected result: `RESULT: 10/10 PASS` (exit 0).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  P["Pascal CLI 1511"] -->|"LingoFuse ipc:tts (App TTS)"| S["tts_lf_service.py"]
-  W["WebUI 1512 (desktop / phone)"] --> H["serve_web_demo.py :8091"]
-  F["File Batch 1513"] -->|"POST /TTS/tts.synthesize"| B["LingoFuse HTTP Bridge :8081"]
+  P["Pascal CLI 1511"] -->|"LingoFuse ipc:tts (App TTS)"| S["tts_lf_service.py (Python control process)"]
+  W["WebUI 1512 (desktop / mobile browser)"] --> H["serve_web_demo.py :8091"]
+  F["File Batch 1513 (text_file_demo.py)"] -->|"POST /TTS/tts.synthesize"| B["LingoFuse HTTP Bridge :8081 (vendor/lingofuse/bridge.py)"]
   H -->|"POST /TTS/tts.synthesize"| B
   B --> S
-  S --> C["worker melotts.py (torchbase, CPU default / CUDA optional)"]
-  C --> D["engines/MeloTTS (vendored)"]
+  S --> C["worker melotts.py (torchbase venv + PyTorch, CPU default / CUDA optional)"]
+  C --> D["engines/MeloTTS (vendored upstream source)"]
   C --> E["models/melotts-zh + bert-base-multilingual-uncased"]
-  C --> O["44.1 kHz WAV"]
+  C --> O["44.1 kHz WAV output"]
 ```
 
-## Verified results (2026-12-22, GPU 环境（CUDA）, Windows x64 + GPU 环境（CUDA）)
+## Repository layout
 
-- Pascal CLI `10/10 PASS`, exit 0; 6.84 s WAV @ 44.1 kHz, synth 11.88 s, RTF 1.74.
-- Service self-test CPU: 28 chars, duration 3.533 s, synth 8.527 s, RTF 2.414, `ok=true`.
-- Service self-test CUDA (`device=cuda`): duration 3.568 s, synth 7.148 s, RTF 2.003, `ok=true`.
-- WebUI: `/api/health` `ok=true`; real desktop and narrow-screen syntheses 7.33–7.48 s WAV, RTF 0.73–0.93; 60-char request 7.832 s, RTF 1.574.
-- File batch: 3/3 paragraphs, total duration 25.88 s, average RTF 0.80, 3 WAVs + `manifest.json` + `report.html`.
-- Model check: 2/2 groups, 8/8 files SHA256 pass; ModelScope URLs reachable (HTTP 200/206 on Range requests).
-- Evidence: `source-data/demo/` and `source-data/download_test.log`.
+- `tts_lf_service.py`: service entry point (`--info`, `--engines`, `--selftest --engine melotts`, resident service).
+- `src/ttslf/`: service config, engine manager, LingoFuse transport, protocol, and the single worker `workers/melotts.py`.
+- `engines/MeloTTS/`: vendored myshell-ai/MeloTTS upstream source (MIT, 90 files, with the lazy BERT import tweak).
+- `config/models.json`: model manifest for `melotts-zh` and `bert-base-multilingual-uncased` (8 files, sizes, SHA256, source `PassByYou888/tts-lf-melotts`).
+- `config/service.json`: service config for the single `melotts` engine (`device` defaults to `cpu`; set `cuda` for GPU).
+- `download_models.py`, `scripts/download_models.py`: model downloader and verifier.
+- `vendor/lingofuse/`: LingoFuse Python binding and HTTP Bridge (MIT; used by the service and WebUI to call the native DLLs).
+- `clients/pascal/`: Pascal client units (`TTS.Client.pas`, `TTS.Service.Manager.pas`, and related units, plus LingoFuse bindings).
+- `demos/pascal/_1511_ZTTS_MeloTTS_CLI/`: Pascal CLI demo source; build output is placed in `demos/pascal/Binary/` (executables and DLLs are ignored by Git).
+- `demos/web/_1512_ZTTS_MeloTTS_WebUI/`: responsive WebUI / mobile web demo (`index.html`, `serve_web_demo.py`, `start_web_demo.ps1`).
+- `demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/`: text-file batch demo (`text_file_demo.py`, `sample_en.txt`).
+- `demos/screenshots/`: real-run screenshots (JPG, embedded at the end of this README).
+- `source-data/`: real-run evidence (Pascal demo results, CPU/GPU self-test evidence, download verification logs).
+- `docs/`: dependency, model, demo, build/run, and API documentation.
+- `LICENSES/`, `THIRD_PARTY_NOTICES.md`, `LICENSE`: licenses and third-party notices.
 
-## Docs and licenses
+## Verified results
 
-- [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) (Chinese): dependencies, CPU/GPU install, troubleshooting.
-- [`docs/MODELS.md`](docs/MODELS.md) (Chinese): model repo, files, SHA256, download.
-- [`docs/DEMOS.md`](docs/DEMOS.md) (Chinese): all three demos with commands and results.
-- [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) (Chinese): build, startup, Pascal compilation.
-- [`docs/API.md`](docs/API.md) (Chinese): LingoFuse API and HTTP Bridge routes.
-- Repo code/docs: Apache-2.0 (`LICENSE`); third-party notices in `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
+- **Pascal demo:** `RESULT: 10/10 PASS` (exit 0). It covers `service_ready`, `client_connect`, `info`, `list_engines`, `list_voices_melotts`, `synth_melotts`, `error_unknown_engine`, `error_empty_text`, `workers_ready`, and `service_stopped`. The exact duration, synthesis time, and RTF from the latest run are recorded in `source-data/demo/_1511_ZTTS_MeloTTS_CLI_result.json`.
+- **Service self-test (CPU):** passes with `ok=true` and writes a 44.1 kHz mono WAV. Exact metrics are recorded in `source-data/demo/selftest_cpu_20261222.json`.
+- **Service self-test (CUDA):** passes with `ok=true` when `device=cuda`. Exact metrics are recorded in `source-data/demo/selftest_gpu_20261222.json`.
+- **WebUI demo:** `/api/health` returns `ok=true`; desktop and narrow-screen requests synthesize real WAV files and report duration, synthesis time, RTF, and file size in the page.
+- **File-batch demo:** synthesizes all paragraphs from the sample text file and writes numbered WAV files, `manifest.json`, and `report.html`.
+- **Model verification:** `download_models.py --dest <data-root> --check --hash` verifies both model groups (8 files total: `melotts-zh` 2 files at 198.1 MB; `bert-base-multilingual-uncased` 6 files at 1.3 GB).
+
+## Models and upstream
+
+- Model: MeloTTS Chinese (`myshell-ai/MeloTTS-Chinese`, MIT) and `bert-base-multilingual-uncased` (Apache-2.0). Upstream code: https://github.com/myshell-ai/MeloTTS .
+- Dedicated ModelScope repository: https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts (the default download source for this repository; collected as a convenient mirror; no new copyright is claimed over third-party weights).
+- This repository was split from the single-backend runtime portion of TTS-LF 0.1.0. It keeps only the service, worker, vendored upstream source, model manifest, and configuration needed by MeloTTS. The Pascal demo source was copied from the author's `TTSPascal_Demo` and adapted to a single backend. The WebUI and file-batch demos are new in this repository.
+
+## Known scope
+
+- Tested on Windows x64 only; Linux, macOS, and ARM are not verified.
+- Contains only the MeloTTS Chinese (PyTorch) backend; it does not include other TTS engines.
+- There is no native desktop GUI; the repository provides a Pascal CLI demo, a responsive WebUI for desktop/mobile browsers, and a text-file batch demo.
+- CPU inference is the default. GPU (CUDA 12.4 wheel + NVIDIA GPU) is also verified; sampling randomness may cause small variations in duration and RTF.
+- Model weights and LingoFuse native DLLs are not distributed through Git. `engines/MeloTTS` is vendored upstream source under the MIT license.
+
+## Documentation
+
+- [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md): dependencies, CPU/GPU support, installation, and troubleshooting.
+- [`docs/MODELS.md`](docs/MODELS.md): model repository, file list, SHA256 values, download, and offline BERT.
+- [`docs/DEMOS.md`](docs/DEMOS.md): architecture, startup, and verification for the 1511, 1512, and 1513 demos.
+- [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md): building from scratch, starting the service, and compiling/running the Pascal demo.
+- [`docs/API.md`](docs/API.md): LingoFuse API and HTTP Bridge routes.
+- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md): verified platform and compiler scope.
+
+## License
+
+- Original code and documentation in this repository: Apache-2.0, see `LICENSE`.
+- Third-party source, model weights, and dependency licenses: see `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
 
 ## Demo screenshots
 
@@ -164,3 +260,15 @@ Classified by source files:
 - Code files: 130
 - Language breakdown: Python 27,281 (82.4%); Pascal 5,182 (15.7%); HTML/CSS 383 (1.2%); Shell/Bat/PS 257 (0.8%)
 - Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and an average of 1.5 failed attempts (1 success + 1.5 failed retries = 2.5 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+
+- Source size: about 464,188 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 5,802,350 input tokens, about 2,320,940 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥115 ($16.18)
+- Claude (Claude Sonnet 5.5/5.6): about ¥247 ($34.81)
+- GPT (GPT-6.2 Sol): about ¥247 ($34.81)
