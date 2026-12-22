@@ -146,3 +146,21 @@ flowchart LR
 ### 1513 · Text-file batch report (`report.html`)
 
 ![File batch report](demos/screenshots/1513_file_batch.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Audio Codec & Speech (S16)
+- Cross-Language RPC & Distributed Systems (S07)
+- AI (S17)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 33,103
+- Physical lines: 42,118
+- Code files: 130
+- Language breakdown: Python 27,281 (82.4%); Pascal 5,182 (15.7%); HTML/CSS 383 (1.2%); Shell/Bat/PS 257 (0.8%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
