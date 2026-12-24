@@ -1,0 +1,450 @@
+object ZTTSDuelForm: TZTTSDuelForm
+  Left = 150
+  Top = 60
+  Width = 1280
+  Height = 860
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1180
+  BorderStyle = bsSingle
+  Caption = 'Melo Theatre - Bilingual Duel (Lazarus + FPC + LCL)'
+  ClientHeight = 860
+  ClientWidth = 1280
+  Color = 1969962
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  TextHeight = 24
+  object PnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 164
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 2625610
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object PaintBoxHeader: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 164
+      Align = alClient
+      OnPaint = PaintBoxHeaderPaint
+    end
+    object LblTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 980
+      Height = 42
+      Caption = 'Melo Theatre  ·  双语声线对决 / Bilingual Duel'
+      Font.Color = 9103101
+      Font.Height = -30
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object LblBadge: TLabel
+      Left = 860
+      Top = 18
+      Width = 396
+      Height = 26
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
+      Font.Color = 13154275
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object LblPurpose: TLabel
+      Left = 24
+      Top = 62
+      Width = 1232
+      Height = 94
+      AutoSize = False
+      Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：Melo Theatre A/B 声线对决台，同一句台词、同一端点，对比 melotts 两个音色的听感与 RTF。点击路径：1. 在 A/B 下拉框选不同音色；2. 修改台词；3. 点击 [开始 A/B 对决]；4. 分别点击 [播放 A] / [播放 B] 对比。命令行 --auto 自动跑完 A/B 两遍。'
+      Font.Color = 15722491
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object PnlMain: TPanel
+    Left = 0
+    Top = 164
+    Width = 1280
+    Height = 696
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 1969962
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object PnlLeft: TPanel
+      Left = 0
+      Top = 0
+      Width = 480
+      Height = 696
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = 2167346
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object LblTextCap: TLabel
+        Left = 20
+        Top = 16
+        Width = 420
+        Height = 26
+        Caption = '1. 同一句台词（A / B 共用）'
+        Font.Color = 15984636
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object MemoText: TMemo
+        Left = 20
+        Top = 48
+        Width = 440
+        Height = 150
+        Color = 16513023
+        Font.Color = 1774117
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+        WordWrap = True
+      end
+      object LblVACap: TLabel
+        Left = 20
+        Top = 212
+        Width = 200
+        Height = 24
+        Caption = '2. 声线 A'
+        Font.Color = 15984636
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object CmbVoiceA: TComboBox
+        Left = 20
+        Top = 242
+        Width = 440
+        Height = 34
+        Color = 16513023
+        Font.Color = 1774117
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Style = csDropDownList
+        TabOrder = 1
+      end
+      object LblVBCap: TLabel
+        Left = 20
+        Top = 288
+        Width = 200
+        Height = 24
+        Caption = '3. 声线 B'
+        Font.Color = 15984636
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object CmbVoiceB: TComboBox
+        Left = 20
+        Top = 318
+        Width = 440
+        Height = 34
+        Color = 16513023
+        Font.Color = 1774117
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Style = csDropDownList
+        TabOrder = 2
+      end
+      object LblSpeedCap: TLabel
+        Left = 20
+        Top = 364
+        Width = 90
+        Height = 24
+        Caption = '4. 语速'
+        Font.Color = 15984636
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object LblSpeedVal: TLabel
+        Left = 360
+        Top = 364
+        Width = 100
+        Height = 24
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '1.00x'
+        Font.Color = 9103101
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+      end
+      object TrkSpeed: TTrackBar
+        Left = 20
+        Top = 394
+        Width = 440
+        Height = 34
+        Max = 200
+        Min = 50
+        Position = 100
+        Frequency = 25
+        TabOrder = 3
+        OnChange = TrkSpeedChange
+      end
+      object BtnDuel: TButton
+        Left = 20
+        Top = 444
+        Width = 440
+        Height = 52
+        Caption = '开始 A/B 对决'
+        Default = True
+        TabOrder = 4
+        OnClick = BtnDuelClick
+      end
+      object BtnFolder: TButton
+        Left = 20
+        Top = 510
+        Width = 440
+        Height = 40
+        Caption = '打开输出目录'
+        TabOrder = 5
+        OnClick = BtnFolderClick
+      end
+      object ProgressBusy: TProgressBar
+        Left = 20
+        Top = 568
+        Width = 440
+        Height = 16
+        TabOrder = 6
+      end
+      object LblStatus: TLabel
+        Left = 20
+        Top = 592
+        Width = 440
+        Height = 54
+        AutoSize = False
+        Caption = '正在准备服务...'
+        Font.Color = 15984636
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+        WordWrap = True
+      end
+      object LblTip: TLabel
+        Left = 20
+        Top = 650
+        Width = 440
+        Height = 40
+        AutoSize = False
+        Caption = '提示：两句使用同一端点与同一台词，只改变声线；右侧并排显示时长、合成耗时与 RTF。'
+        Font.Color = 12232150
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+        WordWrap = True
+      end
+    end
+    object PnlRight: TPanel
+      Left = 480
+      Top = 0
+      Width = 800
+      Height = 696
+      Align = alClient
+      BevelOuter = bvNone
+      Color = 2692922
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object PnlA: TPanel
+        Left = 20
+        Top = 20
+        Width = 370
+        Height = 402
+        BevelOuter = bvNone
+        Color = 16513023
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object LblACap: TLabel
+          Left = 16
+          Top = 12
+          Width = 330
+          Height = 26
+          Caption = 'VOICE A  ·  声线 A 结果'
+          Font.Color = 1774117
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+          Transparent = True
+        end
+        object LblAVoice: TLabel
+          Left = 16
+          Top = 42
+          Width = 330
+          Height = 24
+          AutoSize = False
+          Caption = '等待选择音色'
+          Font.Color = 1774117
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          ParentFont = False
+          Transparent = True
+        end
+        object MemoA: TMemo
+          Left = 16
+          Top = 72
+          Width = 338
+          Height = 270
+          Color = 16513023
+          Font.Color = 1774117
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          ParentFont = False
+          ReadOnly = True
+          ScrollBars = ssAutoVertical
+          TabOrder = 0
+          WordWrap = True
+        end
+        object BtnPlayA: TButton
+          Left = 16
+          Top = 352
+          Width = 338
+          Height = 38
+          Caption = '播放 A'
+          TabOrder = 1
+          OnClick = BtnPlayAClick
+        end
+      end
+      object PnlB: TPanel
+        Left = 406
+        Top = 20
+        Width = 370
+        Height = 402
+        BevelOuter = bvNone
+        Color = 16513023
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object LblBCap: TLabel
+          Left = 16
+          Top = 12
+          Width = 330
+          Height = 26
+          Caption = 'VOICE B  ·  声线 B 结果'
+          Font.Color = 1774117
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+          Transparent = True
+        end
+        object LblBVoice: TLabel
+          Left = 16
+          Top = 42
+          Width = 330
+          Height = 24
+          AutoSize = False
+          Caption = '等待选择音色'
+          Font.Color = 1774117
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          ParentFont = False
+          Transparent = True
+        end
+        object MemoB: TMemo
+          Left = 16
+          Top = 72
+          Width = 338
+          Height = 270
+          Color = 16513023
+          Font.Color = 1774117
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          ParentFont = False
+          ReadOnly = True
+          ScrollBars = ssAutoVertical
+          TabOrder = 0
+          WordWrap = True
+        end
+        object BtnPlayB: TButton
+          Left = 16
+          Top = 352
+          Width = 338
+          Height = 38
+          Caption = '播放 B'
+          TabOrder = 1
+          OnClick = BtnPlayBClick
+        end
+      end
+      object LblDuelLogCap: TLabel
+        Left = 20
+        Top = 438
+        Width = 300
+        Height = 26
+        Caption = '对决日志'
+        Font.Color = 15984636
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object MemoLog: TMemo
+        Left = 20
+        Top = 470
+        Width = 756
+        Height = 200
+        Color = 16513023
+        Font.Color = 1774117
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 2
+        WordWrap = True
+      end
+    end
+  end
+  object TimerPoll: TTimer
+    Enabled = False
+    Interval = 250
+    OnTimer = TimerPollTimer
+    Left = 1080
+    Top = 30
+  end
+end

@@ -12,7 +12,7 @@ interface
 uses
   SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, ComCtrls, Graphics, Dialogs,
   Z.Core, Z.PascalStrings, Z.UPascalStrings,
-  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core;
+  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core, TTSGui.Theme;
 
 var
   GDemoExitCode: Integer = 1;
@@ -20,6 +20,7 @@ var
 type
   TZTTSPresetsForm = class(TForm)
     PnlHeader: TPanel;
+    PaintBoxHeader: TPaintBox;
     LblTitle: TLabel;
     LblBadge: TLabel;
     LblPurpose: TLabel;
@@ -80,6 +81,7 @@ type
     procedure BtnPlayLastClick(Sender: TObject);
     procedure BtnFolderClick(Sender: TObject);
     procedure TrkSpeedChange(Sender: TObject);
+    procedure PaintBoxHeaderPaint(Sender: TObject);
     private
     procedure LoadPreset(Idx: Integer);
     procedure InitService;
@@ -100,23 +102,21 @@ implementation
 
 const
   CEngineId = 'melotts';
-  CEngineTitle = 'MeloTTS Chinese (myshell-ai, PyTorch) - zTTS-MeloTTS standalone edition';
+  CEngineTitle = 'MeloTTS';
   CRepoName = 'zTTS-MeloTTS';
   CEngineShort = 'MeloTTS';
-  CPresetNames: array[0..5] of string = (
-    '产品发布 / Product Launch',
-    '科技快讯 / Tech News',
-    '睡前故事 / Bedtime Story',
-    '短视频开场 / Short Video Hook',
-    '客服问候 / Customer Greeting',
-    '教学片段 / Teaching Snippet');
-  CPresetTexts: array[0..5] of string = (
-    'Introducing our next-generation voice assistant, where every idea speaks up.',
-    'Today in tech: our standalone speech service is live over LingoFuse.',
-    'Moonlight rested on the sill as the story began with goodnight.',
-    'Turn ideas into voice, and give every word a little warmth.',
-    'Welcome to our voice service. How may I help you today?',
-    'Let us learn one new sentence today, and say it out loud.');
+  CPresetNames: array[0..4] of string = (
+      '开幕词 / Opening Curtain',
+      '双人对白 / Dialogue',
+      '独白 / Soliloquy',
+      '中文致辞 / Chinese Welcome',
+      '谢幕词 / Curtain Call');
+  CPresetTexts: array[0..4] of string = (
+      'Good evening and welcome to the Melo Theatre. Please take your seats.',
+      'Are you ready for the second act? I have been ready since sunrise.',
+      'To speak, or to stay silent; yet every heart still longs to be heard.',
+      '各位观众晚上好，欢迎来到双语舞台，演出即将开始。',
+      'Thank you for sharing this evening with us. Good night, and see you soon.');
 
 procedure TZTTSPresetsForm.FormCreate(Sender: TObject);
 var
@@ -165,7 +165,7 @@ procedure TZTTSPresetsForm.FormDestroy(Sender: TObject);
 begin
   if FWorker <> nil then FreeAndNil(FWorker);
   if FVoiceIds <> nil then FreeAndNil(FVoiceIds);
-  if FManager <> nil then
+  if (FManager <> nil) and (GetEnvironmentVariable('TTSGUI_KEEP_SERVICE') <> '1') then
     begin
       DisposeObject(FManager);
       FManager := nil;
@@ -184,7 +184,7 @@ end;
 procedure TZTTSPresetsForm.SetStatus(const S: string; AOk: Boolean);
 begin
   LblStatus.Caption := S;
-  if AOk then LblStatus.Font.Color := clGreen else LblStatus.Font.Color := clRed;
+  if AOk then LblStatus.Font.Color := 4891414 else LblStatus.Font.Color := 2500316;
   AddLog(S);
 end;
 
@@ -239,7 +239,7 @@ var
   C: TTTSClient;
 begin
   LblStatus.Caption := '正在查找或启动 ' + CRepoName + ' 服务...';
-  LblStatus.Font.Color := clNavy;
+  LblStatus.Font.Color := 15984636;
   if not TTSEnsureService(GuiExeDir, FEndpoint, FManager, FServiceMsg) then
     begin
       FServiceReady := False;
@@ -462,9 +462,9 @@ begin
   if FLastPath = '' then
     SetStatus('还没有可播放的 WAV。', False)
   else if PlayWav(FLastPath) then
-    AddLog('playing ' + FLastPath)
+    AddLog('playing ' + ExtractFileName(FLastPath))
   else
-    SetStatus('播放失败：' + FLastPath, False);
+    SetStatus('播放失败：' + ExtractFileName(FLastPath), False);
 end;
 
 procedure TZTTSPresetsForm.BtnFolderClick(Sender: TObject);
@@ -480,6 +480,12 @@ end;
 procedure TZTTSPresetsForm.TrkSpeedChange(Sender: TObject);
 begin
   LblSpeedVal.Caption := FormatFloat('0.00', TrkSpeed.Position / 100.0) + 'x';
+end;
+
+
+procedure TZTTSPresetsForm.PaintBoxHeaderPaint(Sender: TObject);
+begin
+  PaintTSHeader(PaintBoxHeader, C32(74, 16, 40), C32(107, 23, 55), C32(225, 29, 72), 1);
 end;
 
 end.

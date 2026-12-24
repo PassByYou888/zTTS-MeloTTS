@@ -205,15 +205,18 @@ flowchart LR
 
 ---
 
-## Lazarus GUI demos (5)
+## Lazarus GUI demos (8, distinct showcase themes)
 
-Besides the CLI self-test, this repository ships five Lazarus + FPC (LCL) native Windows GUI demos, all using the same LingoFuse `ipc:tts` protocol:
+Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **Melo Theatre** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1605_ZTTS_MeloTTS_Studio` (Speaker Studio): Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder.
-- `_1606_ZTTS_MeloTTS_Presets` (Preset Generator): Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click.
-- `_1607_ZTTS_MeloTTS_Batch` (Batch Reader): Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right.
-- `_1608_ZTTS_MeloTTS_Voices` (Voice Preview Room): Lists all voices exposed by the engine (default marked) and previews each voice with details.
-- `_1609_ZTTS_MeloTTS_Diag` (Service Diagnostics): Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready).
+- `_1605_ZTTS_MeloTTS_Studio` (Bilingual Stage Desk / 双语舞台工作台): Single-sentence voice workbench
+- `_1606_ZTTS_MeloTTS_Presets` (Playbill Presets / 剧目预设柜): Scene preset deck
+- `_1607_ZTTS_MeloTTS_Batch` (Rehearsal Queue / 排练台词队列): Batch reading queue
+- `_1608_ZTTS_MeloTTS_Voices` (Casting Call / 演员试音间): Voice audition room
+- `_1609_ZTTS_MeloTTS_Diag` (Stage Monitor / 舞台健康台): Engine health station
+- `_1643_ZTTS_MeloTTS_Story` (Act Storyboard / 三幕剧分镜): Storyboard sequencer
+- `_1644_ZTTS_MeloTTS_Duel` (Bilingual Duel / 双语声线对决): A/B voice duel
+- `_1645_ZTTS_MeloTTS_ScriptMaker` (Playbill Writer / 剧场文案工坊): Script builder
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 
@@ -221,7 +224,7 @@ Every form is a real `.lfm` design file paired with `.pas` event/business code (
 
 - Tested on Windows x64 only; Linux, macOS, and ARM are not verified.
 - Contains only the MeloTTS Chinese (PyTorch) backend; it does not include other TTS engines.
-- Desktop GUIs are provided as five Lazarus + FPC (LCL) programs (Studio / Presets / Batch / Voices / Diag) in `demos/pascal/`; in addition, the repository provides a Pascal CLI demo, a responsive WebUI for desktop/mobile browsers, and a text-file batch demo.
+- Desktop GUIs are provided as eight Lazarus + FPC (LCL) programs (5 core workbenches + 3 showcase roles) in `demos/pascal/`; in addition, the repository provides a Pascal CLI demo, a responsive WebUI for desktop/mobile browsers, and a text-file batch demo.
 - CPU inference is the default. GPU (CUDA 12.4 wheel + NVIDIA GPU) is also verified; sampling randomness may cause small variations in duration and RTF.
 - Model weights and LingoFuse native DLLs are not distributed through Git. `engines/MeloTTS` is vendored upstream source under the MIT license.
 
