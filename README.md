@@ -1,76 +1,77 @@
 # zTTS-MeloTTS
 
-> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capabilities.html?cat=voice](https://zpascal.net/capabilities.html?cat=voice) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zTTS-MeloTTS/issues)
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capabilities.html?cat=speech](https://zpascal.net/capabilities.html?cat=speech) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zTTS-MeloTTS/issues)
 
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
-> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+> **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
-**Standalone single-backend text-to-speech (TTS) project: MeloTTS Chinese (myshell-ai, PyTorch, MIT) + LingoFuse service + Pascal client and CLI demo + responsive WebUI / mobile web demo + text-file batch synthesis demo.**
+**单后端独立语音合成（TTS）项目：MeloTTS 中文（myshell-ai，PyTorch，MIT）+ LingoFuse 服务 + Pascal 客户端与 CLI 演示 + 自适应 WebUI / 移动端网页演示 + 文本文件批量合成演示。**
 
-The zTTS series splits every TTS backend into its own downloadable, runnable, independently published open-source repository. This is project 2 of the series: `zTTS-MeloTTS`. It contains only the MeloTTS Chinese backend and downloads its model weights and offline BERT model from the dedicated ModelScope repository `PassByYou888/tts-lf-melotts`. It does not depend on a multi-engine bundle.
-
----
-
-## Highlights
-
-- **Single-engine Python service:** `tts_lf_service.py` exposes LingoFuse App `TTS` (endpoint `ipc:tts`) and registers only the `melotts` engine. Model loading and synthesis are implemented in `src/ttslf/workers/melotts.py`.
-- **MeloTTS Chinese (PyTorch):** female voice `ZH`, 44.1 kHz. CPU inference is the default; GPU (CUDA) inference is also supported. Both modes have been tested on Windows x64.
-- **Vendored upstream source:** `engines/MeloTTS/` (myshell-ai/MeloTTS, MIT, 90 files) is shipped with the repository and does not require a network clone. A small Windows-friendly change in `melo/text/__init__.py` imports BERT modules lazily by language.
-- **Standalone model downloader:** `download_models.py` uses only the Python standard library and downloads 2 model groups (8 files in total) from `PassByYou888/tts-lf-melotts`: MeloTTS Chinese (198.1 MB) and `bert-base-multilingual-uncased` (1.3 GB). It supports size checks, SHA256 checks, and `.part` resume.
-- **Pascal client and CLI demo (1511):** client units live in `clients/pascal/`; `demos/pascal/_1511_ZTTS_MeloTTS_CLI/ztTTS_MeloTTS_demo_cli.lpr` was copied from `TTSPascal_Demo` and adapted into a single-backend, 10-check self-test.
-- **Responsive WebUI / mobile web demo (1512):** `demos/web/_1512_ZTTS_MeloTTS_WebUI/` lets desktop and mobile browsers submit text through the LingoFuse HTTP Bridge (`POST /TTS/tts.synthesize`), play the result, and download a WAV file.
-- **Text-file batch synthesis demo (1513):** `demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/` reads a `.txt` file, synthesizes each paragraph, and writes numbered WAV files, `manifest.json`, and a browser-ready `report.html` with audio players.
-- **Verified on Windows x64:** FPC 3.2.2 build succeeds; the Pascal demo reports `10/10 PASS`; service self-tests pass on both CPU and CUDA (`ok=true`); WebUI and file-batch demos synthesize real audio; model verification reports `2/2` model groups (8/8 files).
+zTTS 系列把每个 TTS 后端拆分为各自可下载、可运行、独立发布的开源仓库。本项目是该系列的第 2 个项目：`zTTS-MeloTTS`。它只包含 MeloTTS 中文后端，并从专用 ModelScope 仓库 `PassByYou888/tts-lf-melotts` 下载模型权重与离线 BERT 模型，不依赖任何多引擎套件。
 
 ---
 
-## Can it run on CPU and GPU?
+## 亮点
 
-- **CPU: yes, and it is the default.** `config/service.json` ships with `device` set to `cpu`. A CPU-only PyTorch wheel is sufficient. CPU self-tests pass with `ok=true`; RTF is roughly 0.7-2.5 depending on text length and warm-up.
-- **GPU: yes, and it has been verified.** The worker passes `device` to `melo.api.TTS(..., device=...)`; set it to `cuda` or `cuda:0`. On a Windows x64 CUDA environment with `torch 2.6.0+cu124`, `torch.cuda.is_available()` is `True`. For the same short test sentence, GPU and CPU both pass; GPU speedup is modest on older cards and short sentences, so CPU remains the default. Use `cuda` on newer GPUs or for long batches.
-- For installation steps, dependency groups, and troubleshooting, see [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
+- **单引擎 Python 服务**：`tts_lf_service.py` 暴露 LingoFuse App `TTS`（端点 `ipc:tts`），且只注册 `melotts` 一个引擎。模型加载与合成实现在 `src/ttslf/workers/melotts.py`。
+- **MeloTTS 中文（PyTorch）**：女声 `ZH`，44.1 kHz。默认使用 CPU 推理，也支持 GPU（CUDA）推理，两种模式均已在 Windows x64 上测试。
+- **随仓内置上游源码**：`engines/MeloTTS/`（myshell-ai/MeloTTS，MIT，90 个文件）随仓提供，无需联网克隆。`melo/text/__init__.py` 中有一处面向 Windows 的小改动：按语言惰性导入 BERT 模块。
+- **独立模型下载器**：`download_models.py` 只用 Python 标准库，从 `PassByYou888/tts-lf-melotts` 下载 2 个模型组（共 8 个文件）：MeloTTS 中文（198.1 MB）与 `bert-base-multilingual-uncased`（1.3 GB）。支持大小校验、SHA256 校验与 `.part` 断点续传。
+- **Pascal 客户端与 CLI 演示（1511）**：客户端单元在 `clients/pascal/`；`demos/pascal/_1511_ZTTS_MeloTTS_CLI/ztTTS_MeloTTS_demo_cli.lpr` 由 `TTSPascal_Demo` 复制并改造为单后端、10 项检查的自检。
+- **自适应 WebUI / 移动端网页演示（1512）**：`demos/web/_1512_ZTTS_MeloTTS_WebUI/` 让桌面与手机浏览器通过 LingoFuse HTTP Bridge（`POST /TTS/tts.synthesize`）提交文本、试听结果并下载 WAV 文件。
+- **文本文件批量合成演示（1513）**：`demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/` 读取 `.txt` 文件，逐段合成，写出带编号的 WAV 文件、`manifest.json` 以及带音频播放器的浏览器可直接打开的 `report.html`。
+- **已在 Windows x64 验证**：FPC 3.2.2 构建成功；Pascal 演示报告 `10/10 PASS`；服务自检在 CPU 与 CUDA 上均通过（`ok=true`）；WebUI 与文件批量演示都能合成真实音频；模型校验报告 `2/2` 模型组（8/8 文件）。
 
 ---
 
-## Where are the models downloaded from?
+## CPU 和 GPU 都能跑吗？
 
-- Dedicated ModelScope repository: https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts
-- Two model groups, eight files, about 1.55 GB:
-  - `melotts-zh`: `checkpoint.pth` (207,770,124 bytes) and `config.json` (2,296 bytes), stored under `%TTS_LAB_ROOT%\models\melotts-zh\`.
-  - `bert-base-multilingual-uncased`: `config.json`, `model.safetensors`, `pytorch_model.bin`, `tokenizer.json`, `tokenizer_config.json`, and `vocab.txt`, stored under `%TTS_LAB_ROOT%\models\bert-base-multilingual-uncased\`.
-- Download and verify:
+- **CPU：可以，而且是默认。** `config/service.json` 中 `device` 默认为 `cpu`，只装 CPU 版 PyTorch wheel 即可。CPU 自检以 `ok=true` 通过；RTF 大致在 0.7-2.5 之间，取决于文本长度与预热情况。
+- **GPU：可以，且已验证。** worker 会把 `device` 传给 `melo.api.TTS(..., device=...)`，设为 `cuda` 或 `cuda:0` 即可。在 Windows x64 的 CUDA 环境下安装 `torch 2.6.0+cu124`，`torch.cuda.is_available()` 为 `True`。同一句短测试文本在 GPU 与 CPU 上都能通过；在老显卡和短句上 GPU 加速有限，因此默认仍是 CPU。较新的 GPU 或大批量时请使用 `cuda`。
+- 安装步骤、依赖分组与故障排查见 [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md)。
+
+---
+
+## 模型从哪里下载？
+
+- 专用 ModelScope 仓库：https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts
+- 2 个模型组、8 个文件，约 1.55 GB：
+  - `melotts-zh`：`checkpoint.pth`（207,770,124 字节）与 `config.json`（2,296 字节），存放在 `%TTS_LAB_ROOT%\models\melotts-zh\`。
+  - `bert-base-multilingual-uncased`：`config.json`、`model.safetensors`、`pytorch_model.bin`、`tokenizer.json`、`tokenizer_config.json`、`vocab.txt`，存放在 `%TTS_LAB_ROOT%\models\bert-base-multilingual-uncased\`。
+- 下载与校验：
 
 ```powershell
 $env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
-python scripts\download_models.py --hash          # download with .part resume and size checks
-python scripts\download_models.py --check --hash  # verify local sizes and SHA256 only
+python scripts\download_models.py --hash          # 下载，支持 .part 续传与大小校验
+python scripts\download_models.py --check --hash  # 仅校验本地大小与 SHA256
 ```
 
-Expected result: `2 / 2 models complete, 0 missing files, 0 abnormal files`. Model weights are not committed to Git; `engines/MeloTTS` is vendored upstream source (MIT). See [`docs/MODELS.md`](docs/MODELS.md) for model sources and licenses.
+预期结果：`2 / 2 models complete, 0 missing files, 0 abnormal files`。模型权重不入 Git；`engines/MeloTTS` 为随仓上游源码（MIT）。模型来源与许可见 [`docs/MODELS.md`](docs/MODELS.md)。
 
 ---
 
-## Quick start (Windows x64)
+## 快速开始（Windows x64）
 
-### 1. Prepare the data root
+### 1. 准备数据根目录
 
-The service uses `TTS_LAB_ROOT` as its data root for models, the worker virtual environment, and output files. If it is not set, the default is `<repository>\data`. The examples below use a `data` folder inside the repository:
+服务用 `TTS_LAB_ROOT` 作为数据根目录，存放模型、worker 虚拟环境与输出文件。未设置时默认为 `<仓库>\data`。下面的示例使用仓库内的 `data` 文件夹：
 
 ```powershell
 cd <repository>
 $env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
 ```
 
-### 2. Download and verify the models
+### 2. 下载并校验模型
 
 ```powershell
 python scripts\download_models.py --hash
 python scripts\download_models.py --check --hash
 ```
 
-If models already exist in an existing data root, point `TTS_LAB_ROOT` at that root and run `--check --hash`.
+如果已有数据根目录里已有模型，把 `TTS_LAB_ROOT` 指向该根目录并运行 `--check --hash` 即可。
 
-### 3. Prepare the worker Python 3.11 environment
+### 3. 准备 worker 的 Python 3.11 环境
 
 ```powershell
 <Python>\python.exe -m venv "%TTS_LAB_ROOT%\envs\torchbase"
@@ -78,31 +79,31 @@ If models already exist in an existing data root, point `TTS_LAB_ROOT` at that r
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
 ```
 
-In `config\service.json`, the engine's `python` defaults to `${TTS_LAB_ROOT}\envs\torchbase\Scripts\python.exe`; change it if your virtual environment is elsewhere. The MeloTTS source path is `${REPO_ROOT}\engines\MeloTTS`, so no separate clone is required.
+`config\service.json` 中引擎的 `python` 默认为 `${TTS_LAB_ROOT}\envs\torchbase\Scripts\python.exe`；虚拟环境放在别处时请自行修改。MeloTTS 源码路径为 `${REPO_ROOT}\engines\MeloTTS`，无需另行克隆。
 
-### 4. Start the service and run a self-test
+### 4. 启动服务并运行自检
 
-The control process only needs the Python standard library (tested with Python 3.14.7):
+控制进程只需要 Python 标准库（已用 Python 3.14.7 测试）：
 
 ```powershell
 python -X utf8 tts_lf_service.py --engines
 python -X utf8 tts_lf_service.py --selftest --engine melotts --text "Hello from zTTS-MeloTTS."
-# Resident service: registers LingoFuse App TTS / endpoint ipc:tts
+# 常驻服务：注册 LingoFuse App TTS / 端点 ipc:tts
 python -X utf8 tts_lf_service.py --endpoint ipc:tts
-# Or use the helper script
+# 或使用辅助脚本
 powershell -ExecutionPolicy Bypass -File scripts\start_service.ps1 -Foreground
 ```
 
-### 5. Start the LingoFuse HTTP Bridge (required by the WebUI and file-batch demos)
+### 5. 启动 LingoFuse HTTP Bridge（WebUI 与文件批量演示需要）
 
 ```powershell
 python -m pip install flask requests
 python -X utf8 vendor\lingofuse\bridge.py --endpoint ipc:tts --app TTS --port 8081 --timeout 300000 --no-precheck
 ```
 
-The bridge translates HTTP `POST /TTS/tts.synthesize` into a LingoFuse Call to App `TTS` (`ipc:tts`).
+Bridge 会把 HTTP 的 `POST /TTS/tts.synthesize` 转换为对 App `TTS`（`ipc:tts`）的 LingoFuse Call。
 
-### 6. Start the WebUI / mobile web demo in one command (service + bridge + web server)
+### 6. 一条命令启动 WebUI / 移动端网页演示（服务 + Bridge + Web 服务器）
 
 ```powershell
 $env:TTS_LAB_ROOT = '<data-root>'
@@ -110,11 +111,11 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1512_ZTTS_MeloTTS_WebUI\start_web_demo.ps1
 ```
 
-- On the PC, open `http://127.0.0.1:8091/`. On a phone connected to the same Wi-Fi network, open the `http://<PC-LAN-IP>:8091/` address printed by the script.
-- Stop: append `-Stop` to the same command.
-- The default web port is 8091 to avoid conflicts with services on 8090. Change it with `-WebPort` or `-BridgePort`.
+- 在电脑上打开 `http://127.0.0.1:8091/`；手机连同一个 Wi-Fi 后，打开脚本打印的 `http://<PC-LAN-IP>:8091/` 地址。
+- 停止：在同一条命令后加 `-Stop`。
+- 默认 Web 端口为 8091，以避免与 8090 上的服务冲突。可用 `-WebPort` 或 `-BridgePort` 修改。
 
-### 7. Run the text-file batch demo
+### 7. 运行文本文件批量演示
 
 ```powershell
 python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py `
@@ -122,231 +123,219 @@ python -X utf8 demos\file_batch\_1513_ZTTS_MeloTTS_FileReader\text_file_demo.py 
   --out-dir <data-root>\out\file_demo_1513 --title "zTTS-MeloTTS File Batch Demo"
 ```
 
-Open `report.html` in the output directory to listen to and download the generated files. See [`demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md`](demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md).
+在输出目录打开 `report.html` 即可试听并下载生成的文件。详见 [`demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md`](demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/README.md)。
 
-### 8. Prepare LingoFuse native DLLs and build the Pascal demo
+### 8. 准备 LingoFuse 原生 DLL 并构建 Pascal 演示
 
-The Pascal demo requires four LingoFuse native DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, and `mimalloc-redirect.dll`). They are not distributed in the Git repository:
+Pascal 演示需要 4 个 LingoFuse 原生 DLL（`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`），它们不随 Git 仓库分发：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ```
 
-> Pascal Make: the .lpi project is generated/corrected by `demos\pascal\pmmake.pms`; build with `pmmake demos\pascal\pmmake.pms --build --mode=Release` (Z core units must be on the global FPC path).
+> Pascal Make：`.lpi` 工程由 `demos\pascal\pmmake.pms` 生成/校正；用 `pmmake demos\pascal\pmmake.pms --build --mode=Release` 构建（Z 核心单元须位于全局 FPC 路径上）。
 
-Building requires Lazarus 4.8 / FPC 3.2.2 (`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`), the Z core Pascal units (`<core-lib>` or `<workspace>\rootlink`), and the LingoFuse Pascal bindings (`<lingofuse-root>\pascal` or `<workspace>\rootlink\LingoFuse\pascal`). See [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) for full build instructions.
+构建需要 Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`）、Z 核心 Pascal 单元（`<core-lib>` 或 `<workspace>\rootlink`）以及 LingoFuse Pascal 绑定（`<lingofuse-root>\pascal` 或 `<workspace>\rootlink\LingoFuse\pascal`）。完整构建说明见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md)。
 
-### 9. Run the Pascal demo
+### 9. 运行 Pascal 演示
 
 ```powershell
-$env:TTS_LF_PYTHON = '<Python>\python.exe'   # optional: control-process Python
+$env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程所用的 Python
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --auto
 .\demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI.exe --synth --engine=melotts --text="Hello, world."
 ```
 
-`--auto` starts the single-engine service, runs 10 checks, and stops the service. Results are written to `demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI_result.json` and `_run.log`. Expected result: `RESULT: 10/10 PASS` (exit 0).
+`--auto` 会启动单引擎服务、执行 10 项检查并停止服务。结果写入 `demos\pascal\Binary\_1511_ZTTS_MeloTTS_CLI_result.json` 与 `_run.log`。预期结果：`RESULT: 10/10 PASS`（退出码 0）。
 
 ---
 
-## Architecture
+## 架构
 
 ```mermaid
 flowchart LR
-  P["Pascal CLI 1511"] -->|"LingoFuse ipc:tts (App TTS)"| S["tts_lf_service.py (Python control process)"]
-  W["WebUI 1512 (desktop / mobile browser)"] --> H["serve_web_demo.py :8091"]
-  F["File Batch 1513 (text_file_demo.py)"] -->|"POST /TTS/tts.synthesize"| B["LingoFuse HTTP Bridge :8081 (vendor/lingofuse/bridge.py)"]
+  P["Pascal CLI 1511"] -->|"LingoFuse ipc:tts (App TTS)"| S["tts_lf_service.py (Python 控制进程)"]
+  W["WebUI 1512 (桌面 / 手机浏览器)"] --> H["serve_web_demo.py :8091"]
+  F["文件批量 1513 (text_file_demo.py)"] -->|"POST /TTS/tts.synthesize"| B["LingoFuse HTTP Bridge :8081 (vendor/lingofuse/bridge.py)"]
   H -->|"POST /TTS/tts.synthesize"| B
   B --> S
-  S --> C["worker melotts.py (torchbase venv + PyTorch, CPU default / CUDA optional)"]
-  C --> D["engines/MeloTTS (vendored upstream source)"]
+  S --> C["worker melotts.py (torchbase 虚拟环境 + PyTorch，默认 CPU / 可选 CUDA)"]
+  C --> D["engines/MeloTTS (随仓上游源码)"]
   C --> E["models/melotts-zh + bert-base-multilingual-uncased"]
-  C --> O["44.1 kHz WAV output"]
+  C --> O["44.1 kHz WAV 输出"]
 ```
 
 ---
 
-## Repository layout
+## 仓库结构
 
-- `tts_lf_service.py`: service entry point (`--info`, `--engines`, `--selftest --engine melotts`, resident service).
-- `src/ttslf/`: service config, engine manager, LingoFuse transport, protocol, and the single worker `workers/melotts.py`.
-- `engines/MeloTTS/`: vendored myshell-ai/MeloTTS upstream source (MIT, 90 files, with the lazy BERT import tweak).
-- `config/models.json`: model manifest for `melotts-zh` and `bert-base-multilingual-uncased` (8 files, sizes, SHA256, source `PassByYou888/tts-lf-melotts`).
-- `config/service.json`: service config for the single `melotts` engine (`device` defaults to `cpu`; set `cuda` for GPU).
-- `download_models.py`, `scripts/download_models.py`: model downloader and verifier.
-- `vendor/lingofuse/`: LingoFuse Python binding and HTTP Bridge (MIT; used by the service and WebUI to call the native DLLs).
-- `clients/pascal/`: Pascal client units (`TTS.Client.pas`, `TTS.Service.Manager.pas`, and related units, plus LingoFuse bindings).
-- `demos/pascal/_1511_ZTTS_MeloTTS_CLI/`: Pascal CLI demo source; build output is placed in `demos/pascal/Binary/` (executables and DLLs are ignored by Git).
-- `demos/web/_1512_ZTTS_MeloTTS_WebUI/`: responsive WebUI / mobile web demo (`index.html`, `serve_web_demo.py`, `start_web_demo.ps1`).
-- `demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/`: text-file batch demo (`text_file_demo.py`, `sample_en.txt`).
-- `demos/screenshots/`: real-run screenshots (JPG, embedded at the end of this README).
-- `source-data/`: real-run evidence (Pascal demo results, CPU/GPU self-test evidence, download verification logs).
-- `docs/`: dependency, model, demo, build/run, and API documentation.
-- `LICENSES/`, `THIRD_PARTY_NOTICES.md`, `LICENSE`: licenses and third-party notices.
-
----
-
-## Verified results
-
-- **Pascal demo:** `RESULT: 10/10 PASS` (exit 0). It covers `service_ready`, `client_connect`, `info`, `list_engines`, `list_voices_melotts`, `synth_melotts`, `error_unknown_engine`, `error_empty_text`, `workers_ready`, and `service_stopped`. The exact duration, synthesis time, and RTF from the latest run are recorded in `source-data/demo/_1511_ZTTS_MeloTTS_CLI_result.json`.
-- **Service self-test (CPU):** passes with `ok=true` and writes a 44.1 kHz mono WAV. Exact metrics are recorded in `source-data/demo/selftest_cpu_20261222.json`.
-- **Service self-test (CUDA):** passes with `ok=true` when `device=cuda`. Exact metrics are recorded in `source-data/demo/selftest_gpu_20261222.json`.
-- **WebUI demo:** `/api/health` returns `ok=true`; desktop and narrow-screen requests synthesize real WAV files and report duration, synthesis time, RTF, and file size in the page.
-- **File-batch demo:** synthesizes all paragraphs from the sample text file and writes numbered WAV files, `manifest.json`, and `report.html`.
-- **Model verification:** `download_models.py --dest <data-root> --check --hash` verifies both model groups (8 files total: `melotts-zh` 2 files at 198.1 MB; `bert-base-multilingual-uncased` 6 files at 1.3 GB).
+- `tts_lf_service.py`：服务入口（`--info`、`--engines`、`--selftest --engine melotts`、常驻服务）。
+- `src/ttslf/`：服务配置、引擎管理、LingoFuse 传输、协议，以及唯一的 worker `workers/melotts.py`。
+- `engines/MeloTTS/`：随仓的 myshell-ai/MeloTTS 上游源码（MIT，90 个文件，含 BERT 惰性导入改动）。
+- `config/models.json`：`melotts-zh` 与 `bert-base-multilingual-uncased` 的模型清单（8 个文件、大小、SHA256，来源 `PassByYou888/tts-lf-melotts`）。
+- `config/service.json`：单一 `melotts` 引擎的服务配置（`device` 默认 `cpu`；GPU 设为 `cuda`）。
+- `download_models.py`、`scripts/download_models.py`：模型下载器与校验器。
+- `vendor/lingofuse/`：LingoFuse Python 绑定与 HTTP Bridge（MIT；供服务与 WebUI 调用原生 DLL）。
+- `clients/pascal/`：Pascal 客户端单元（`TTS.Client.pas`、`TTS.Service.Manager.pas` 等相关单元及 LingoFuse 绑定）。
+- `demos/pascal/_1511_ZTTS_MeloTTS_CLI/`：Pascal CLI 演示源码；构建产物放在 `demos/pascal/Binary/`（可执行文件与 DLL 被 Git 忽略）。
+- `demos/web/_1512_ZTTS_MeloTTS_WebUI/`：自适应 WebUI / 移动端网页演示（`index.html`、`serve_web_demo.py`、`start_web_demo.ps1`）。
+- `demos/file_batch/_1513_ZTTS_MeloTTS_FileReader/`：文本文件批量演示（`text_file_demo.py`、`sample_en.txt`）。
+- `demos/screenshots/`：真实运行截图（JPG，嵌在本 README 末尾）。
+- `source-data/`：真实运行证据（Pascal 演示结果、CPU/GPU 自检证据、下载校验日志）。
+- `docs/`：依赖、模型、演示、构建/运行与 API 文档。
+- `LICENSES/`、`THIRD_PARTY_NOTICES.md`、`LICENSE`：许可与第三方声明。
 
 ---
 
-## Models and upstream
+## 验证结果
 
-- Model: MeloTTS Chinese (`myshell-ai/MeloTTS-Chinese`, MIT) and `bert-base-multilingual-uncased` (Apache-2.0). Upstream code: https://github.com/myshell-ai/MeloTTS .
-- Dedicated ModelScope repository: https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts (the default download source for this repository; collected as a convenient mirror; no new copyright is claimed over third-party weights).
-- This repository was split from the single-backend runtime portion of TTS-LF 0.1.0. It keeps only the service, worker, vendored upstream source, model manifest, and configuration needed by MeloTTS. The Pascal demo source was copied from the author's `TTSPascal_Demo` and adapted to a single backend. The WebUI and file-batch demos are new in this repository.
-
----
-
-## Lazarus GUI demos (8, distinct showcase themes)
-
-Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **Melo Theatre** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
-
-- `_1605_ZTTS_MeloTTS_Studio` (Bilingual Stage Desk / 双语舞台工作台): Single-sentence voice workbench
-- `_1606_ZTTS_MeloTTS_Presets` (Playbill Presets / 剧目预设柜): Scene preset deck
-- `_1607_ZTTS_MeloTTS_Batch` (Rehearsal Queue / 排练台词队列): Batch reading queue
-- `_1608_ZTTS_MeloTTS_Voices` (Casting Call / 演员试音间): Voice audition room
-- `_1609_ZTTS_MeloTTS_Diag` (Stage Monitor / 舞台健康台): Engine health station
-- `_1643_ZTTS_MeloTTS_Story` (Act Storyboard / 三幕剧分镜): Storyboard sequencer
-- `_1644_ZTTS_MeloTTS_Duel` (Bilingual Duel / 双语声线对决): A/B voice duel
-- `_1645_ZTTS_MeloTTS_ScriptMaker` (Playbill Writer / 剧场文案工坊): Script builder
-
-Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
-
-## Known scope
-
-- Tested on Windows x64 only; Linux, macOS, and ARM are not verified.
-- Contains only the MeloTTS Chinese (PyTorch) backend; it does not include other TTS engines.
-- Desktop GUIs are provided as eight Lazarus + FPC (LCL) programs (5 core workbenches + 3 showcase roles) in `demos/pascal/`; in addition, the repository provides a Pascal CLI demo, a responsive WebUI for desktop/mobile browsers, and a text-file batch demo.
-- CPU inference is the default. GPU (CUDA 12.4 wheel + NVIDIA GPU) is also verified; sampling randomness may cause small variations in duration and RTF.
-- Model weights and LingoFuse native DLLs are not distributed through Git. `engines/MeloTTS` is vendored upstream source under the MIT license.
+- **Pascal 演示**：`RESULT: 10/10 PASS`（退出码 0）。覆盖 `service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_melotts`、`synth_melotts`、`error_unknown_engine`、`error_empty_text`、`workers_ready` 与 `service_stopped`。最近一次运行的时长、合成耗时与 RTF 记录在 `source-data/demo/_1511_ZTTS_MeloTTS_CLI_result.json`。
+- **服务自检（CPU）**：以 `ok=true` 通过，写出 44.1 kHz 单声道 WAV。确切指标记录在 `source-data/demo/selftest_cpu_20261222.json`。
+- **服务自检（CUDA）**：`device=cuda` 时以 `ok=true` 通过。确切指标记录在 `source-data/demo/selftest_gpu_20261222.json`。
+- **WebUI 演示**：`/api/health` 返回 `ok=true`；桌面与窄屏请求都能合成真实 WAV 文件，并在页面上报告时长、合成耗时、RTF 与文件大小。
+- **文件批量演示**：把样例文本文件的所有段落合成完毕，写出带编号的 WAV 文件、`manifest.json` 与 `report.html`。
+- **模型校验**：`download_models.py --dest <data-root> --check --hash` 校验两个模型组（共 8 个文件：`melotts-zh` 2 个文件 198.1 MB；`bert-base-multilingual-uncased` 6 个文件 1.3 GB）。
 
 ---
 
-## Documentation
+## 模型与上游
 
-- [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md): dependencies, CPU/GPU support, installation, and troubleshooting.
-- [`docs/MODELS.md`](docs/MODELS.md): model repository, file list, SHA256 values, download, and offline BERT.
-- [`docs/DEMOS.md`](docs/DEMOS.md): architecture, startup, and verification for the 1511, 1512, and 1513 demos.
-- [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md): building from scratch, starting the service, and compiling/running the Pascal demo.
-- [`docs/API.md`](docs/API.md): LingoFuse API and HTTP Bridge routes.
-- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md): verified platform and compiler scope.
+- 模型：MeloTTS 中文（`myshell-ai/MeloTTS-Chinese`，MIT）与 `bert-base-multilingual-uncased`（Apache-2.0）。上游代码：https://github.com/myshell-ai/MeloTTS 。
+- 专用 ModelScope 仓库：https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts （本仓库的默认下载源；作为便捷镜像收集，不对第三方权重主张新版权）。
+- 本仓库由 TTS-LF 0.1.0 的单后端运行时部分拆分而来，只保留 MeloTTS 所需的服务、worker、随仓上游源码、模型清单与配置。Pascal 演示源码由作者的 `TTSPascal_Demo` 复制并适配为单后端；WebUI 与文件批量演示为本仓库新增。
 
 ---
 
-## License
+## Lazarus GUI 演示（8 个，各有独立展示主题）
 
-- Original code and documentation in this repository: Apache-2.0, see `LICENSE`.
-- Third-party source, model weights, and dependency licenses: see `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
+除 CLI 自检外，本仓库还在 **Melo Theatre** 主题下提供 8 个 Lazarus + FPC（LCL）原生 Windows GUI 演示，全部使用同一个 LingoFuse `TTS` / `ipc:tts` 端点：
+
+- `_1605_ZTTS_MeloTTS_Studio`（Bilingual Stage Desk）：单句语音工作台
+- `_1606_ZTTS_MeloTTS_Presets`（Playbill Presets）：场景预设卡组
+- `_1607_ZTTS_MeloTTS_Batch`（Rehearsal Queue）：批量朗读队列
+- `_1608_ZTTS_MeloTTS_Voices`（Casting Call）：音色试听室
+- `_1609_ZTTS_MeloTTS_Diag`（Stage Monitor）：引擎健康站
+- `_1643_ZTTS_MeloTTS_Story`（Act Storyboard）：分镜串联器
+- `_1644_ZTTS_MeloTTS_Duel`（Bilingual Duel）：A/B 音色对决
+- `_1645_ZTTS_MeloTTS_ScriptMaker`（Playbill Writer）：脚本构建器
+
+每个窗体都是真实的 `.lfm` 设计文件与 `.pas` 事件/业务代码成对实现（不在代码里批量创建标准控件），正文不小于 12pt，窗口顶部写明用途与具体点击路径。每个程序支持 `--auto` 与 `--shot`。点击路径、运行/构建命令见 `demos/pascal/README.md`，编号台账见 `demos/pascal/LEDGER.md`。
+
+## 已知范围
+
+- 仅在 Windows x64 测试；Linux、macOS 与 ARM 未验证。
+- 只包含 MeloTTS 中文（PyTorch）后端；不包含其他 TTS 引擎。
+- 桌面 GUI 以 8 个 Lazarus + FPC（LCL）程序提供（5 个核心工作台 + 3 个展示角色），位于 `demos/pascal/`；此外还提供 Pascal CLI 演示、面向桌面/手机浏览器的自适应 WebUI 与文本文件批量演示。
+- 默认使用 CPU 推理。GPU（CUDA 12.4 wheel + NVIDIA GPU）也已验证；采样的随机性会使时长与 RTF 略有波动。
+- 模型权重与 LingoFuse 原生 DLL 不通过 Git 分发。`engines/MeloTTS` 为 MIT 许可的随仓上游源码。
 
 ---
 
-## Python dependencies
+## 文档
 
-The project uses three separate Python environments. Do not mix them into one environment.
+- [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md)：依赖、CPU/GPU 支持、安装与故障排查。
+- [`docs/MODELS.md`](docs/MODELS.md)：模型仓库、文件清单、SHA256、下载与离线 BERT。
+- [`docs/DEMOS.md`](docs/DEMOS.md)：演示 1511、1512、1513 的架构、启动与验证。
+- [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md)：从零构建、启动服务、编译并运行 Pascal 演示。
+- [`docs/API.md`](docs/API.md)：LingoFuse API 与 HTTP Bridge 路由。
+- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md)：已验证的平台与编译器范围。
 
-1. **Control process and tools** (`tts_lf_service.py`, `download_models.py`, `src/ttslf/`): Python 3.10+ (tested with 3.14.7), standard library plus the vendored `vendor/lingofuse` binding. No third-party packages are required.
-2. **MeloTTS worker inference environment** (`src/ttslf/workers/melotts.py`): Python 3.11 (tested with 3.11.18). Install `torch==2.6.0` and `torchaudio==2.6.0`, then install the 97 pinned packages in `requirements/engine-melotts-py311.txt`:
-   - Text and multilingual frontend: `transformers==4.27.4`, `tokenizers==0.13.3`, `cn2an==0.5.24`, `pypinyin==0.56.0`, `jieba==0.42.1`, `g2p-en==2.1.0`, `eng_to_ipa==0.0.2`, `fugashi==1.3.0`, `unidic-lite==1.0.8`, `mecab-python3==1.0.9`, `langid==1.1.6`, `num2words==0.5.14`, and related packages.
-   - Audio I/O and resampling: `soundfile==0.14.0`, `librosa==0.9.1`, `pydub==0.25.1`, `resampy==0.4.3`, `scipy==1.17.1`, `numpy==2.4.6`, `numba==0.68.1`, and related packages.
-   - Model/cache helpers: `huggingface_hub==0.36.2`, `cached_path==1.8.10`, `requests==2.34.2`, and related packages.
-   - `engines/MeloTTS` is already vendored; **`pip install melo` is not needed**. BERT is loaded from a local directory and never from HuggingFace at runtime.
-3. **LingoFuse HTTP Bridge and optional demos:** install `flask` and `requests` in the control-process Python (tested with Flask 3.1.3 and requests 2.34.2). `serve_web_demo.py` and `text_file_demo.py` themselves use only the standard library. The Pascal demo does not need Flask or requests.
+---
 
-CPU and GPU worker installation commands:
+## 许可
+
+- 本仓库原创代码与文档：Apache-2.0，见 `LICENSE`。
+- 第三方源码、模型权重与依赖许可：见 `THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
+
+---
+
+## Python 依赖
+
+本项目使用三个相互独立的 Python 环境，请不要合并成一个环境。
+
+1. **控制进程与工具**（`tts_lf_service.py`、`download_models.py`、`src/ttslf/`）：Python 3.10+（已用 3.14.7 测试），标准库加随仓的 `vendor/lingofuse` 绑定，无需第三方包。
+2. **MeloTTS worker 推理环境**（`src/ttslf/workers/melotts.py`）：Python 3.11（已用 3.11.18 测试）。先安装 `torch==2.6.0` 与 `torchaudio==2.6.0`，再安装 `requirements/engine-melotts-py311.txt` 中锁定的 97 个包：
+   - 文本与多语言前端：`transformers==4.27.4`、`tokenizers==0.13.3`、`cn2an==0.5.24`、`pypinyin==0.56.0`、`jieba==0.42.1`、`g2p-en==2.1.0`、`eng_to_ipa==0.0.2`、`fugashi==1.3.0`、`unidic-lite==1.0.8`、`mecab-python3==1.0.9`、`langid==1.1.6`、`num2words==0.5.14` 及相关包。
+   - 音频 IO 与重采样：`soundfile==0.14.0`、`librosa==0.9.1`、`pydub==0.25.1`、`resampy==0.4.3`、`scipy==1.17.1`、`numpy==2.4.6`、`numba==0.68.1` 及相关包。
+   - 模型/缓存辅助：`huggingface_hub==0.36.2`、`cached_path==1.8.10`、`requests==2.34.2` 及相关包。
+   - `engines/MeloTTS` 已随仓提供，**不需要 `pip install melo`**。BERT 从本地目录加载，运行时从不访问 HuggingFace。
+3. **LingoFuse HTTP Bridge 与可选演示**：在控制进程所用的 Python 中安装 `flask` 与 `requests`（已用 Flask 3.1.3 与 requests 2.34.2 测试）。`serve_web_demo.py` 与 `text_file_demo.py` 本身只用标准库。Pascal 演示不需要 Flask 或 requests。
+
+CPU 与 GPU worker 的安装命令：
 
 ```powershell
-# CPU worker (default; recommended first)
+# CPU worker（默认；建议先跑这个）
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install -r requirements\engine-melotts-py311.txt
 
-# GPU worker (CUDA 12.4 wheel; then set "device": "cuda" in config\service.json)
+# GPU worker（CUDA 12.4 wheel；随后把 config\service.json 的 "device" 设为 "cuda"）
 & "%TTS_LAB_ROOT%\envs\torchbase\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 ```
 
 ---
 
-## Technology Systems
+## 技术体系构成
 
-Classified by source files:
+按源码文件归类：
 
-- Audio Codec & Speech (S16)
-- Cross-Language RPC & Distributed Systems (S07)
-- AI (S17)
-
----
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 33,103
-- Physical lines: 42,118
-- Code files: 130
-- Language breakdown: Python 27,281 (82.4%); Pascal 5,182 (15.7%); HTML/CSS 383 (1.2%); Shell/Bat/PS 257 (0.8%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+- 音频编解码与语音体系（S16）
+- 跨语言 RPC 与分布式体系（S07）
+- AI 体系（S17）
 
 ---
 
-## Hypothetical AI Regeneration Cost Estimate
+## 代码量统计
 
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+- 代码行（非空、非注释）：33,103 行
+- 物理行：42,118 行
+- 代码文件：130 个
+- 语言构成：Python 27,281 行（82.4%）；Pascal 5,182 行（15.7%）；HTML/CSS 383 行（1.2%）；Shell/Bat/PS 257 行（0.8%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
 >
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
 
-- Source size: about 464,188 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 9,283,760 input tokens, about 3,713,504 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥184 ($25.89)
-- Claude (Claude Sonnet 5.5/5.6): about ¥395 ($55.70)
-- GPT (GPT-6.2 Sol): about ¥395 ($55.70)
-
----
-
-## Demo screenshots
-
-### 1511 · Pascal CLI (`10/10 PASS`)
-
-![Pascal CLI 10/10 PASS](demos/screenshots/1511_pascal_cli.jpg)
-
-### 1512 · WebUI desktop (LingoFuse HTTP Bridge -> ipc:tts)
-
-![WebUI desktop](demos/screenshots/1512_webui_desktop.jpg)
-
-### 1512 · WebUI narrow / mobile layout
-
-![WebUI mobile](demos/screenshots/1512_webui_mobile.jpg)
-
-### 1513 · Text-file batch report (`report.html`)
-
-![File batch report](demos/screenshots/1513_file_batch.jpg)
+- 源码规模：约 464,188 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 9,283,760 tokens、输出约 3,713,504 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥184（$25.89）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥395（$55.70）
+- GPT（GPT-6.2 Sol）：约 ¥395（$55.70）
 
 ---
 
-## 授权与法律风险自评清单
+## 演示截图
 
-> 本清单为工程自评，不构成法律意见，也不构成权利无瑕疵担保；使用或分发前请阅读根 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
+### 1511 · Pascal CLI 自检（`10/10 PASS`）
 
-- **根许可**：Apache-2.0（见根目录 `LICENSE`）；第三方组件保留其原许可。
-- **源码再分发**：保留根 `LICENSE`、版权声明、源文件头归属与第三方许可提示；修改第三方文件须保留原声明并注明修改。
-- **二进制与模型分发**：随包附带本仓库的许可与第三方声明；若 Release 附件包含第三方库/模型，按上游要求附带其许可全文与归属。
-- **商业/闭源分发**：核对根许可与全部第三方许可的署名、源代码提供、专利及再分发义务。
-- **专利与标准**：如涉及编解码、算法、模型或行业标准，仓库许可不授予专利许可，商业分发前自行做 FTO/专利评估。
-- **无担保**：软件按“现状”提供，不附带适销性、特定用途适用性或不侵权担保，使用风险自担。
-- **结论**：如不能接受上述任一残余风险，请先替换相关组件、取得授权或停止使用/分发。
+![Pascal CLI 10/10 全部通过](demos/screenshots/1511_pascal_cli.jpg)
 
-## About the author
+### 1512 · WebUI 桌面端（LingoFuse HTTP Bridge 转发至 ipc:tts）
 
-**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
+![WebUI 桌面端](demos/screenshots/1512_webui_desktop.jpg)
+
+### 1512 · WebUI 窄屏 / 移动端布局
+
+![WebUI 移动端](demos/screenshots/1512_webui_mobile.jpg)
+
+### 1513 · 文本文件批量报告（`report.html`）
+
+![文件批量报告](demos/screenshots/1513_file_batch.jpg)
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。
 
 <!-- ZMODELS:START -->
-## 可用大模型（ModelScope PassByYou888）
+## 可用模型（ModelScope PassByYou888）
 
-本项目的本地大模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope，共 3 个适用模型；每个模型在本项目中的作用、原始发源地（上游）、许可与下载命令见 [MODELS.md](MODELS.md)，网站存档见 [zpascal.net/models.html](https://zpascal.net/models.html)。
+本项目使用的本地模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope（共 3 个适用模型）。各模型在本项目中的角色、上游来源、许可与下载命令见 [MODELS.md](MODELS.md)。网页存档：[zpascal.net/models.html](https://zpascal.net/models.html)。
 
-适用模型：`moss-tts-nano-100m`、`vibevoice-1.5b`、`moss-ttsd-v0.5`
+适用模型：`moss-tts-nano-100m`, `vibevoice-1.5b`, `moss-ttsd-v0.5`
 <!-- ZMODELS:END -->
