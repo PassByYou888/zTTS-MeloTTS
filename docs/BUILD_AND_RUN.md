@@ -1,5 +1,8 @@
 # Build and Run (zTTS-MeloTTS)
 
+> **Z core units are bundled**: the complete Z core Pascal source copy ships in `demos\pascal\zcore`; `-ZCoreDir` / `Z_CORE_DIR` defaults to that folder, so no external Z core path is required.
+
+
 This page covers preparing a new machine, downloading models, installing the CPU or GPU worker, starting the service and HTTP Bridge, running the three demos, and building and verifying the Pascal demo. See `docs/DEPENDENCIES.md` for dependency details and troubleshooting, `docs/MODELS.md` for model details, and `docs/DEMOS.md` for demo details.
 
 ## Verified environment (L1 runtime)

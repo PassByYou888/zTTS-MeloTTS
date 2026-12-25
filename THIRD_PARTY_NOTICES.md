@@ -20,7 +20,7 @@ Original code and documentation in zTTS-MeloTTS (`tts_lf_service.py`, `src/ttslf
 ## 3. Third-party runtime dependencies (not distributed in the repository)
 
 - PyTorch 2.6.0 / torchaudio 2.6.0 (BSD-3-Clause, https://github.com/pytorch/pytorch ); the full list of other Python dependencies (cn2an, pypinyin, jieba, transformers 4.27.4, librosa, soundfile, etc.) is in `requirements/engine-melotts-py311.txt`.
-- Python, Lazarus/FPC, and the Z core library (Z.Core and related units) follow their respective upstream licenses; this repository does not distribute Z source code or the FPC compiler.
+- Python, Lazarus/FPC, and the Z core library (Z.Core and related units) follow their respective upstream licenses; the complete Z core source copy is bundled in demos\pascal\zcore; this repository does not distribute the FPC compiler.
 - PowerShell scripts copy the runtime and build the demo; they depend only on Windows PowerShell.
 
 ## 4. Notes
