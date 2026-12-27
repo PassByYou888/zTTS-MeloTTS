@@ -10,6 +10,7 @@ uses
   cthreads,
   {$ENDIF}
   SysUtils, Interfaces, Forms, ZTTSVoices.Form;
+{$R *.res}
 
 var
   ZTTSVoicesForm: TZTTSVoicesForm;

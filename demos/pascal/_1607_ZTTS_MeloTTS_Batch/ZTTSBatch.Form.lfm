@@ -13,6 +13,7 @@ object ZTTSBatchForm: TZTTSBatchForm
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -48,6 +49,7 @@ object ZTTSBatchForm: TZTTSBatchForm
       Caption = 'Melo Theatre  ·  排练台词队列 / Rehearsal Queue'
       Font.Color = 9103101
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -63,6 +65,7 @@ object ZTTSBatchForm: TZTTSBatchForm
       Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
       Font.Color = 13154275
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -75,6 +78,7 @@ object ZTTSBatchForm: TZTTSBatchForm
       AutoSize = False
       Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：Melo Theatre 批量朗读队列，演示 melotts 逐行生成独立 WAV。点击路径：1. 左侧逐行输入文案；2. 选音色与语速；3. 点击 [开始批量合成]；4. 右侧查看队列状态与日志，完成后播放或打开目录。命令行 --auto 自动跑完示例队列。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -120,6 +124,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Width = 520
         Height = 360
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ScrollBars = ssAutoVertical
@@ -249,6 +254,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Caption = '0/0 条完成'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Layout = tlCenter
@@ -262,6 +268,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Caption = '正在准备服务...'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Layout = tlCenter
@@ -294,6 +301,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Width = 680
         Height = 250
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 0
@@ -316,6 +324,7 @@ object ZTTSBatchForm: TZTTSBatchForm
         Width = 680
         Height = 378
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True

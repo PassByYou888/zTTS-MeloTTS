@@ -10,6 +10,7 @@ uses
   cthreads,
   {$ENDIF}
   SysUtils, Interfaces, Forms, ZTTSBatch.Form;
+{$R *.res}
 
 var
   ZTTSBatchForm: TZTTSBatchForm;

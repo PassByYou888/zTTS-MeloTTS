@@ -13,6 +13,7 @@ object ZTTSStudioForm: TZTTSStudioForm
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -48,6 +49,7 @@ object ZTTSStudioForm: TZTTSStudioForm
       Caption = 'Melo Theatre  ·  双语舞台工作台 / Bilingual Stage Desk'
       Font.Color = 9103101
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -63,6 +65,7 @@ object ZTTSStudioForm: TZTTSStudioForm
       Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
       Font.Color = 13154275
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -75,6 +78,7 @@ object ZTTSStudioForm: TZTTSStudioForm
       AutoSize = False
       Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：Melo Theatre 主创作台，围绕 melotts 单引擎完成一次可回放的语音合成。点击路径：1. 选音色并调节语速；2. 点击 [换一段示例] 或直接编辑文案；3. 点击 [开始合成]；4. 点击 [播放结果] 试听，右侧查看参数与日志。命令行 --auto 自动合成首条示例。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -120,6 +124,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Width = 660
         Height = 186
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ScrollBars = ssAutoVertical
@@ -235,6 +240,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Caption = '正在准备服务...'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Layout = tlCenter
@@ -255,6 +261,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Width = 660
         Height = 214
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True
@@ -292,6 +299,7 @@ object ZTTSStudioForm: TZTTSStudioForm
         Width = 540
         Height = 670
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True

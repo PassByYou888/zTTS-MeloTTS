@@ -10,6 +10,7 @@ uses
   cthreads,
   {$ENDIF}
   SysUtils, Interfaces, Forms, ZTTSScriptMaker.Form;
+{$R *.res}
 
 var
   ZTTSScriptMakerForm: TZTTSScriptMakerForm;

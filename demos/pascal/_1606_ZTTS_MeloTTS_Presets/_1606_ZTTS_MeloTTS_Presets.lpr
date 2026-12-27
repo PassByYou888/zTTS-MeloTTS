@@ -10,6 +10,7 @@ uses
   cthreads,
   {$ENDIF}
   SysUtils, Interfaces, Forms, ZTTSPresets.Form;
+{$R *.res}
 
 var
   ZTTSPresetsForm: TZTTSPresetsForm;

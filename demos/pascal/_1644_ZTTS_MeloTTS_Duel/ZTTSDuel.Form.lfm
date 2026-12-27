@@ -13,6 +13,7 @@ object ZTTSDuelForm: TZTTSDuelForm
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -48,6 +49,7 @@ object ZTTSDuelForm: TZTTSDuelForm
       Caption = 'Melo Theatre  ·  双语声线对决 / Bilingual Duel'
       Font.Color = 9103101
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -63,6 +65,7 @@ object ZTTSDuelForm: TZTTSDuelForm
       Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
       Font.Color = 13154275
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -76,6 +79,7 @@ object ZTTSDuelForm: TZTTSDuelForm
       Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：Melo Theatre A/B 声线对决台，同一句台词、同一端点，对比 melotts 两个音色的听感与 RTF。点击路径：1. 在 A/B 下拉框选不同音色；2. 修改台词；3. 点击 [开始 A/B 对决]；4. 分别点击 [播放 A] / [播放 B] 对比。命令行 --auto 自动跑完 A/B 两遍。'
       Font.Color = 15722491
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -112,6 +116,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '1. 同一句台词（A / B 共用）'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -125,6 +130,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ScrollBars = ssAutoVertical
@@ -139,6 +145,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '2. 声线 A'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -152,6 +159,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Style = csDropDownList
@@ -165,6 +173,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '3. 声线 B'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -178,6 +187,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Style = csDropDownList
@@ -191,6 +201,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '4. 语速'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -206,6 +217,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '1.00x'
         Font.Color = 9103101
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -257,6 +269,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '正在准备服务...'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -271,6 +284,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '提示：两句使用同一端点与同一台词，只改变声线；右侧并排显示时长、合成耗时与 RTF。'
         Font.Color = 12232150
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -306,6 +320,7 @@ object ZTTSDuelForm: TZTTSDuelForm
           Caption = 'VOICE A  ·  声线 A 结果'
           Font.Color = 1774117
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -320,6 +335,7 @@ object ZTTSDuelForm: TZTTSDuelForm
           Caption = '等待选择音色'
           Font.Color = 1774117
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           ParentFont = False
           Transparent = True
@@ -332,6 +348,7 @@ object ZTTSDuelForm: TZTTSDuelForm
           Color = 16513023
           Font.Color = 1774117
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           ParentFont = False
           ReadOnly = True
@@ -367,6 +384,7 @@ object ZTTSDuelForm: TZTTSDuelForm
           Caption = 'VOICE B  ·  声线 B 结果'
           Font.Color = 1774117
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -381,6 +399,7 @@ object ZTTSDuelForm: TZTTSDuelForm
           Caption = '等待选择音色'
           Font.Color = 1774117
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           ParentFont = False
           Transparent = True
@@ -393,6 +412,7 @@ object ZTTSDuelForm: TZTTSDuelForm
           Color = 16513023
           Font.Color = 1774117
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           ParentFont = False
           ReadOnly = True
@@ -418,6 +438,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Caption = '对决日志'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -431,6 +452,7 @@ object ZTTSDuelForm: TZTTSDuelForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True

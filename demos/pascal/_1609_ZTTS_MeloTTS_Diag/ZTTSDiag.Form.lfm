@@ -13,6 +13,7 @@ object ZTTSDiagForm: TZTTSDiagForm
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -48,6 +49,7 @@ object ZTTSDiagForm: TZTTSDiagForm
       Caption = 'Melo Theatre  ·  舞台健康台 / Stage Monitor'
       Font.Color = 9103101
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -63,6 +65,7 @@ object ZTTSDiagForm: TZTTSDiagForm
       Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
       Font.Color = 13154275
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -75,6 +78,7 @@ object ZTTSDiagForm: TZTTSDiagForm
       AutoSize = False
       Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：对 Melo Theatre 的 LingoFuse 服务做 8 项端到端体检。点击路径：1. 点击 [运行全部自检]；2. 左侧查看逐项 PASS/FAIL；3. 右侧查看服务信息；4. 可点击 [Ping 服务] 或 [复制诊断摘要]。命令行 --auto 自动完成 8 项检查并截图。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -120,6 +124,7 @@ object ZTTSDiagForm: TZTTSDiagForm
         Width = 600
         Height = 370
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True
@@ -182,6 +187,7 @@ object ZTTSDiagForm: TZTTSDiagForm
         Caption = '准备就绪：点击 [运行全部自检]。'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         WordWrap = True
@@ -214,6 +220,7 @@ object ZTTSDiagForm: TZTTSDiagForm
         Width = 600
         Height = 666
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True

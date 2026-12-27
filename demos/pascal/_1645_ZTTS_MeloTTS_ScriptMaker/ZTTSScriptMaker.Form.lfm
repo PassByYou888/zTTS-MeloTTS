@@ -13,6 +13,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -48,6 +49,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
       Caption = 'Melo Theatre  ·  剧场文案工坊 / Playbill Writer'
       Font.Color = 9103101
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -63,6 +65,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
       Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
       Font.Color = 13154275
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -76,6 +79,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
       Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：Melo Theatre 文案工坊，把标题、品牌、卖点、行动号召拼成完整配音稿，再交给 melotts 朗读。点击路径：1. 修改左侧四个字段；2. 点击 [生成配音稿] 预览；3. 选音色与语速；4. 点击 [合成这段文案] 后播放。命令行 --auto 自动填入示例并完成合成。'
       Font.Color = 15722491
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -112,6 +116,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '1. 四格文案字段（改完点下方生成）'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -125,6 +130,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '标题 / Title'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -138,6 +144,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 0
@@ -150,6 +157,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '品牌 / Brand'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -163,6 +171,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 1
@@ -175,6 +184,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '卖点 / Feature'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -188,6 +198,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 2
@@ -200,6 +211,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '行动号召 / Call to action'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -213,6 +225,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 3
@@ -235,6 +248,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '提示：这里不调用任何额外模型，只把四个字段拼成一段顺口文案；点击 [生成配音稿] 后可在右侧继续修改，再点击 [合成这段文案] 交给 LingoFuse 单引擎朗读。'
         Font.Color = 12232150
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -260,6 +274,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '2. 配音稿预览（可直接修改）'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -273,6 +288,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ScrollBars = ssAutoVertical
@@ -287,6 +303,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '3. 音色'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -300,6 +317,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Style = csDropDownList
@@ -313,6 +331,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '4. 语速'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -328,6 +347,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '1.00x'
         Font.Color = 9103101
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -388,6 +408,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '正在准备服务...'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -401,6 +422,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Caption = '5. 本次合成结果'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -414,6 +436,7 @@ object ZTTSScriptMakerForm: TZTTSScriptMakerForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True

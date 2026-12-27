@@ -13,6 +13,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -48,6 +49,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
       Caption = 'Melo Theatre  ·  演员试音间 / Casting Call'
       Font.Color = 9103101
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -63,6 +65,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
       Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
       Font.Color = 13154275
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -75,6 +78,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
       AutoSize = False
       Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：Melo Theatre 试音间，列出 melotts 当前可用音色并逐条试听。点击路径：1. 左侧选择音色；2. 右侧修改试听样本；3. 点击 [试听所选音色]；4. 点击 [播放上次试听] 回放。命令行 --auto 选择默认音色完成一次试听。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -120,6 +124,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Width = 380
         Height = 300
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 0
@@ -189,6 +194,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Caption = '正在准备服务...'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Layout = tlCenter
@@ -202,6 +208,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Caption = '提示：单引擎项目通常提供一个或少量音色；试听使用当前 LingoFuse 服务，生成后的 WAV 保存在可执行文件同目录（自动模式）或服务输出目录（手动模式）。'
         Font.Color = 12232150
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         WordWrap = True
@@ -234,6 +241,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Width = 820
         Height = 220
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True
@@ -259,6 +267,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Width = 820
         Height = 150
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ScrollBars = ssAutoVertical
@@ -285,6 +294,7 @@ object ZTTSVoicesForm: TZTTSVoicesForm
         Width = 820
         Height = 206
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True

@@ -13,6 +13,7 @@ object ZTTSStoryForm: TZTTSStoryForm
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -48,6 +49,7 @@ object ZTTSStoryForm: TZTTSStoryForm
       Caption = 'Melo Theatre  ·  三幕剧分镜 / Act Storyboard'
       Font.Color = 9103101
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -63,6 +65,7 @@ object ZTTSStoryForm: TZTTSStoryForm
       Caption = 'MELOTTS  ·  LingoFuse ipc:tts'
       Font.Color = 13154275
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -76,6 +79,7 @@ object ZTTSStoryForm: TZTTSStoryForm
       Caption = '【双语舞台声线 · 一句台词也有聚光灯】用途：Melo Theatre 分镜配音台，把长文案按场景拆成镜头逐条生成。点击路径：1. 左侧用 [Scene] 或空行分隔场景；2. 点击 [拆分分镜]；3. 选音色与语速；4. 点击 [渲染全部分镜]，右侧查看每镜状态。命令行 --auto 自动拆分并渲染 3 个示例分镜。'
       Font.Color = 15722491
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       Transparent = True
@@ -112,6 +116,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '1. 分镜脚本（用 [Scene] 或空行分隔场景）'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -125,6 +130,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ScrollBars = ssAutoVertical
@@ -139,6 +145,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '2. 音色'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -152,6 +159,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Style = csDropDownList
@@ -165,6 +173,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '3. 语速'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -180,6 +189,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '1.00x'
         Font.Color = 9103101
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -249,6 +259,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '正在准备服务...'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -264,6 +275,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '提示：每个分镜输出独立 WAV；渲染完成后右侧时间线会标记 [OK]。'
         Font.Color = 12232150
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         Transparent = True
@@ -289,6 +301,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '4. 分镜时间线（自动拆分结果）'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -302,6 +315,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         TabOrder = 0
@@ -314,6 +328,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Caption = '5. 渲染日志'
         Font.Color = 15984636
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -327,6 +342,7 @@ object ZTTSStoryForm: TZTTSStoryForm
         Color = 16513023
         Font.Color = 1774117
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
         ReadOnly = True

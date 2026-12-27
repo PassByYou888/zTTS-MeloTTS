@@ -10,6 +10,7 @@ uses
   cthreads,
   {$ENDIF}
   SysUtils, Interfaces, Forms, ZTTSDuel.Form;
+{$R *.res}
 
 var
   ZTTSDuelForm: TZTTSDuelForm;
